@@ -76,7 +76,13 @@ class BrowserStore implements SnapshotStore {
   /** Retain one checked descriptor and the caller's optional fetch implementation. */
   constructor(snapshot: SnapshotManifest, options: ClientOptions) {
     this.snapshot = freeze(snapshot);
-    this.fetcher = options.fetch ?? globalThis.fetch;
+    // Browsers reject fetch called as a method of another object ("Illegal
+    // invocation"), so the default must call it on the global, not on this store.
+    this.fetcher =
+      options.fetch ??
+      (typeof globalThis.fetch === "function"
+        ? (input, init) => globalThis.fetch(input, init)
+        : (undefined as unknown as FetchFunction));
     this.initialSignal = options.signal;
     if (typeof this.fetcher !== "function" || !globalThis.crypto?.subtle)
       throw new TCGError(
@@ -189,7 +195,7 @@ class BrowserStore implements SnapshotStore {
             );
           throw new TCGError(
             "FETCH_FAILED",
-            `Could not fetch snapshot file ${path}`,
+            `Could not fetch snapshot file ${path}: ${cause instanceof Error ? cause.message : String(cause)}`,
             { cause },
           );
         } finally {
