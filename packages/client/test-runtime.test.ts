@@ -125,6 +125,26 @@ describe("universal client", () => {
     await client.close();
   });
 
+  test("browser default fetch is called on the global, not as a store method", async () => {
+    const data = await fixture();
+    const original = globalThis.fetch;
+    // Mirror Chromium: fetch throws "Illegal invocation" unless `this` is the global.
+    globalThis.fetch = function (this: unknown, input, init) {
+      if (this !== undefined && this !== globalThis)
+        throw new TypeError("Illegal invocation");
+      return data.fetcher(input as string | URL, init);
+    } as typeof fetch;
+    try {
+      const client = await BrowserClient.createClientAsync({
+        snapshot: data.snapshot,
+      });
+      expect((await client.cards.get("old-2"))?.name).toBe("Pikáchu");
+      await client.close();
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
+
   test("direct lookup chooses the longest hyphenated set prefix without loading search", async () => {
     const data = await fixture();
     const set = fixtureSet("old-promo", 1);

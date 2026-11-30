@@ -1,0 +1,136 @@
+{
+  "name": "N's Zoroark ex",
+  "cards": [
+    {
+      "id": "sv9-97",
+      "quantity": 4,
+      "name": "N's Zorua"
+    },
+    {
+      "id": "sv9-98",
+      "quantity": 4,
+      "name": "N's Zoroark ex"
+    },
+    {
+      "id": "me2pt5-155",
+      "quantity": 2,
+      "name": "N's Zekrom"
+    },
+    {
+      "id": "sv9-116",
+      "quantity": 1,
+      "name": "N's Reshiram"
+    },
+    {
+      "id": "sv9-64",
+      "quantity": 1,
+      "name": "N's Sigilyph"
+    },
+    {
+      "id": "me2-67",
+      "quantity": 3,
+      "name": "Toxel"
+    },
+    {
+      "id": "me2-68",
+      "quantity": 2,
+      "name": "Toxtricity"
+    },
+    {
+      "id": "sv6pt5-39",
+      "quantity": 1,
+      "name": "Pecharunt ex"
+    },
+    {
+      "id": "sv6-95",
+      "quantity": 1,
+      "name": "Munkidori"
+    },
+    {
+      "id": "sv8pt5-4",
+      "quantity": 1,
+      "name": "Budew"
+    },
+    {
+      "id": "sv6pt5-38",
+      "quantity": 1,
+      "name": "Fezandipiti ex"
+    },
+    {
+      "id": "me3-62",
+      "quantity": 1,
+      "name": "Meowth ex"
+    },
+    {
+      "id": "me1-119",
+      "quantity": 4,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "me1-114",
+      "quantity": 2,
+      "name": "Boss's Orders"
+    },
+    {
+      "id": "sv8-170",
+      "quantity": 2,
+      "name": "Cyrano"
+    },
+    {
+      "id": "sv9-143",
+      "quantity": 1,
+      "name": "Black Belt's Training"
+    },
+    {
+      "id": "zsv10pt5-83",
+      "quantity": 1,
+      "name": "N's Plan"
+    },
+    {
+      "id": "sv6-165",
+      "quantity": 1,
+      "name": "Unfair Stamp"
+    },
+    {
+      "id": "sv5-144",
+      "quantity": 4,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "me1-131",
+      "quantity": 3,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "me2pt5-198",
+      "quantity": 3,
+      "name": "Poké Pad"
+    },
+    {
+      "id": "sv9-153",
+      "quantity": 3,
+      "name": "N's PP Up"
+    },
+    {
+      "id": "sv6pt5-61",
+      "quantity": 2,
+      "name": "Night Stretcher"
+    },
+    {
+      "id": "sv6pt5-55",
+      "quantity": 2,
+      "name": "Binding Mochi"
+    },
+    {
+      "id": "sv9-152",
+      "quantity": 2,
+      "name": "N's Castle"
+    },
+    {
+      "id": "sve-7",
+      "quantity": 8,
+      "name": "Basic Darkness Energy"
+    }
+  ],
+  "missingInDb": []
+}

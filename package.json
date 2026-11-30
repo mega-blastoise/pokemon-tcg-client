@@ -14,7 +14,7 @@
     "build": "bun scripts/build.ts",
     "check": "bun run build && tsc -p tsconfig.check.json && biome check .",
     "format": "biome check --write .",
-    "test": "bun test ./packages/client ./packages/tools ./packages/agent ./tests",
+    "test": "bun test ./packages/client ./packages/decklist ./packages/tools ./packages/agent ./tests",
     "smoke": "bun scripts/smoke.ts",
     "audit:baseline": "bun packages/tools/dist/cli.js audit --source ../pokemon-tcg-data --output .local/baseline-audit",
     "test:catalog": "bun scripts/audit-baseline.ts",

@@ -1,0 +1,136 @@
+{
+  "name": "Ethan's Typhlosion / Dragapult ex",
+  "cards": [
+    {
+      "id": "sv6-128",
+      "quantity": 3,
+      "name": "Dreepy"
+    },
+    {
+      "id": "sv6-129",
+      "quantity": 3,
+      "name": "Drakloak"
+    },
+    {
+      "id": "sv6-130",
+      "quantity": 2,
+      "name": "Dragapult ex"
+    },
+    {
+      "id": "sv10-32",
+      "quantity": 4,
+      "name": "Ethan's Cyndaquil"
+    },
+    {
+      "id": "sv10-33",
+      "quantity": 4,
+      "name": "Ethan's Quilava"
+    },
+    {
+      "id": "sv10-34",
+      "quantity": 3,
+      "name": "Ethan's Typhlosion"
+    },
+    {
+      "id": "sv8pt5-87",
+      "quantity": 1,
+      "name": "Shaymin"
+    },
+    {
+      "id": "sv6pt5-38",
+      "quantity": 1,
+      "name": "Fezandipiti ex"
+    },
+    {
+      "id": "me2pt5-39",
+      "quantity": 1,
+      "name": "Psyduck"
+    },
+    {
+      "id": "sv10-165",
+      "quantity": 4,
+      "name": "Ethan's Adventure"
+    },
+    {
+      "id": "me1-119",
+      "quantity": 3,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "me1-114",
+      "quantity": 2,
+      "name": "Boss's Orders"
+    },
+    {
+      "id": "sv7-133",
+      "quantity": 1,
+      "name": "Crispin"
+    },
+    {
+      "id": "rsv10pt5-84",
+      "quantity": 1,
+      "name": "Hilda"
+    },
+    {
+      "id": "sv6-155",
+      "quantity": 1,
+      "name": "Lana's Aid"
+    },
+    {
+      "id": "sv6pt5-57",
+      "quantity": 1,
+      "name": "Colress's Tenacity"
+    },
+    {
+      "id": "me3-84",
+      "quantity": 1,
+      "name": "Rosa's Encouragement"
+    },
+    {
+      "id": "sv5-144",
+      "quantity": 4,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "me1-131",
+      "quantity": 3,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "me1-125",
+      "quantity": 3,
+      "name": "Rare Candy"
+    },
+    {
+      "id": "me2pt5-198",
+      "quantity": 3,
+      "name": "Poké Pad"
+    },
+    {
+      "id": "sv6pt5-61",
+      "quantity": 1,
+      "name": "Night Stretcher"
+    },
+    {
+      "id": "sv7-136",
+      "quantity": 1,
+      "name": "Grand Tree"
+    },
+    {
+      "id": "rsv10pt5-80",
+      "quantity": 1,
+      "name": "Brave Bangle"
+    },
+    {
+      "id": "sve-2",
+      "quantity": 5,
+      "name": "Basic Fire Energy"
+    },
+    {
+      "id": "sve-5",
+      "quantity": 3,
+      "name": "Basic Psychic Energy"
+    }
+  ],
+  "missingInDb": []
+}

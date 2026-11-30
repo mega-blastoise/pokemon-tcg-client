@@ -1,0 +1,33 @@
+Pokémon: 22
+3 Dreepy TWM 128
+3 Drakloak TWM 129
+2 Dragapult ex TWM 130
+4 Ethan's Cyndaquil DRI 32
+4 Ethan's Quilava DRI 33
+3 Ethan's Typhlosion DRI 34
+1 Shaymin PRE 87
+1 Fezandipiti ex SFA 38
+1 Psyduck ASC 39
+
+Trainer: 30
+4 Ethan's Adventure DRI 165
+3 Lillie's Determination MEG 119
+2 Boss's Orders MEG 114
+1 Crispin SCR 133
+1 Hilda WHT 84
+1 Lana's Aid TWM 155
+1 Colress's Tenacity SFA 57
+1 Rosa's Encouragement POR 84
+4 Buddy-Buddy Poffin TEF 144
+3 Ultra Ball MEG 131
+3 Rare Candy MEG 125
+3 Poké Pad ASC 198
+1 Night Stretcher SFA 61
+1 Grand Tree SCR 136
+1 Brave Bangle WHT 80
+
+Energy: 8
+5 Basic {R} Energy SVE 2
+3 Basic {P} Energy SVE 5
+
+Total Cards: 60

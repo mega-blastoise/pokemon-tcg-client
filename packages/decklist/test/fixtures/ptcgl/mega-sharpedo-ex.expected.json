@@ -1,0 +1,141 @@
+{
+  "name": "Mega Sharpedo ex",
+  "cards": [
+    {
+      "id": "me2-60",
+      "quantity": 3,
+      "name": "Carvanha"
+    },
+    {
+      "id": "me2-61",
+      "quantity": 3,
+      "name": "Mega Sharpedo ex"
+    },
+    {
+      "id": "me2pt5-125",
+      "quantity": 2,
+      "name": "Mega Gengar ex"
+    },
+    {
+      "id": "me2-67",
+      "quantity": 3,
+      "name": "Toxel"
+    },
+    {
+      "id": "me2-68",
+      "quantity": 2,
+      "name": "Toxtricity"
+    },
+    {
+      "id": "sv6-95",
+      "quantity": 3,
+      "name": "Munkidori"
+    },
+    {
+      "id": "sv6pt5-39",
+      "quantity": 1,
+      "name": "Pecharunt ex"
+    },
+    {
+      "id": "sv6pt5-38",
+      "quantity": 1,
+      "name": "Fezandipiti ex"
+    },
+    {
+      "id": "me3-62",
+      "quantity": 1,
+      "name": "Meowth ex"
+    },
+    {
+      "id": "me2pt5-39",
+      "quantity": 1,
+      "name": "Psyduck"
+    },
+    {
+      "id": "sv6-163",
+      "quantity": 1,
+      "name": "Secret Box"
+    },
+    {
+      "id": "me1-119",
+      "quantity": 4,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "sv5-160",
+      "quantity": 3,
+      "name": "Salvatore"
+    },
+    {
+      "id": "me1-114",
+      "quantity": 2,
+      "name": "Boss's Orders"
+    },
+    {
+      "id": "sv10-176",
+      "quantity": 1,
+      "name": "Team Rocket's Petrel"
+    },
+    {
+      "id": "me1-132",
+      "quantity": 1,
+      "name": "Wally's Compassion"
+    },
+    {
+      "id": "me2-90",
+      "quantity": 1,
+      "name": "Grimsley's Move"
+    },
+    {
+      "id": "sv6pt5-59",
+      "quantity": 1,
+      "name": "Janine's Secret Art"
+    },
+    {
+      "id": "sv5-144",
+      "quantity": 4,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "me2pt5-198",
+      "quantity": 3,
+      "name": "Poké Pad"
+    },
+    {
+      "id": "me1-131",
+      "quantity": 3,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "sv6pt5-61",
+      "quantity": 2,
+      "name": "Night Stretcher"
+    },
+    {
+      "id": "sv10-164",
+      "quantity": 1,
+      "name": "Energy Recycler"
+    },
+    {
+      "id": "sv6pt5-55",
+      "quantity": 1,
+      "name": "Binding Mochi"
+    },
+    {
+      "id": "sv6pt5-54",
+      "quantity": 1,
+      "name": "Academy at Night"
+    },
+    {
+      "id": "me1-127",
+      "quantity": 1,
+      "name": "Risky Ruins"
+    },
+    {
+      "id": "sve-7",
+      "quantity": 8,
+      "name": "Basic Darkness Energy"
+    }
+  ],
+  "missingInDb": []
+}

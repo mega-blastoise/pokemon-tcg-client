@@ -1,0 +1,32 @@
+Pokémon: 18
+3 Carvanha PFL 60
+3 Mega Sharpedo ex PFL 61
+2 Duskull PRE 35
+2 Dusclops PRE 36
+1 Dusknoir PRE 37
+3 Toxel PFL 67
+2 Toxtricity PFL 68
+1 Budew PRE 4
+1 Shaymin PRE 87
+
+Trainer: 33
+1 Maximum Belt PRE 117
+4 Lillie's Determination MEG 119
+3 Boss's Orders MEG 114
+3 Salvatore TEF 160
+2 Janine's Secret Art SFA 59
+1 Dawn PFL 87
+4 Buddy-Buddy Poffin TEF 144
+4 Poké Pad ASC 198
+4 Ultra Ball MEG 131
+2 Night Stretcher SFA 61
+1 Binding Mochi SFA 55
+1 Mega Signal MEG 121
+1 Switch MEG 130
+1 Rare Candy MEG 125
+1 Energy Recycler DRI 164
+
+Energy: 7
+7 Basic {D} Energy SVE 7
+
+Total Cards: 58

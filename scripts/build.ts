@@ -3,6 +3,7 @@
 // the chat apps read the agent's.
 for (const path of [
   "packages/client",
+  "packages/decklist",
   "packages/tools",
   "packages/data",
   "packages/agent",
