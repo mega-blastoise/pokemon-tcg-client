@@ -12,3 +12,4 @@ packages/data/data/manifest.json
 playwright-report/
 test-results/
 .env
+.xscs/

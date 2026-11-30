@@ -1,0 +1,156 @@
+{
+  "name": "Ethan's Typhlosion",
+  "cards": [
+    {
+      "id": "me2pt5-16",
+      "quantity": 1,
+      "name": "Budew"
+    },
+    {
+      "id": "sv10-190",
+      "quantity": 1,
+      "name": "Ethan's Typhlosion"
+    },
+    {
+      "id": "sv5-129",
+      "quantity": 2,
+      "name": "Dudunsparce"
+    },
+    {
+      "id": "sv9-120",
+      "quantity": 2,
+      "name": "Dunsparce"
+    },
+    {
+      "id": "sv10-32",
+      "quantity": 4,
+      "name": "Ethan's Cyndaquil"
+    },
+    {
+      "id": "sv10-33",
+      "quantity": 3,
+      "name": "Ethan's Quilava"
+    },
+    {
+      "id": "sv10-34",
+      "quantity": 2,
+      "name": "Ethan's Typhlosion"
+    },
+    {
+      "id": "sv8-21",
+      "quantity": 2,
+      "name": "Victini"
+    },
+    {
+      "id": "sv10-10",
+      "quantity": 1,
+      "name": "Shaymin"
+    },
+    {
+      "id": "me2pt5-39",
+      "quantity": 1,
+      "name": "Psyduck"
+    },
+    {
+      "id": "sv6-165",
+      "quantity": 1,
+      "name": "Unfair Stamp"
+    },
+    {
+      "id": "me1-169",
+      "quantity": 1,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "me3-81",
+      "quantity": 3,
+      "name": "Poké Pad"
+    },
+    {
+      "id": "sv10-176",
+      "quantity": 3,
+      "name": "Team Rocket's Petrel"
+    },
+    {
+      "id": "me1-167",
+      "quantity": 1,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "me3-108",
+      "quantity": 1,
+      "name": "Energy Recycler"
+    },
+    {
+      "id": "me2-85",
+      "quantity": 2,
+      "name": "Battle Cage"
+    },
+    {
+      "id": "sv6pt5-61",
+      "quantity": 2,
+      "name": "Night Stretcher"
+    },
+    {
+      "id": "me1-125",
+      "quantity": 3,
+      "name": "Rare Candy"
+    },
+    {
+      "id": "me2pt5-192",
+      "quantity": 1,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "me1-114",
+      "quantity": 2,
+      "name": "Boss's Orders"
+    },
+    {
+      "id": "sv10-168",
+      "quantity": 1,
+      "name": "Sacred Ash"
+    },
+    {
+      "id": "sv6-155",
+      "quantity": 1,
+      "name": "Lana's Aid"
+    },
+    {
+      "id": "me4-113",
+      "quantity": 1,
+      "name": "Special Red Card"
+    },
+    {
+      "id": "sv5-144",
+      "quantity": 3,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "rsv10pt5-80",
+      "quantity": 2,
+      "name": "Brave Bangle"
+    },
+    {
+      "id": "me1-119",
+      "quantity": 1,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "sv10-165",
+      "quantity": 4,
+      "name": "Ethan's Adventure"
+    },
+    {
+      "id": "me1-131",
+      "quantity": 2,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "sve-2",
+      "quantity": 6,
+      "name": "Basic Fire Energy"
+    }
+  ],
+  "missingInDb": []
+}

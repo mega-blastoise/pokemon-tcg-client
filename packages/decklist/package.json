@@ -1,0 +1,34 @@
+{
+  "name": "@johto-ai/decklist",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Parse, resolve and validate Pokémon TCG decklists (TCG Live exports and RK9 lists).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mega-blastoise/pokemon-tcg-client.git",
+    "directory": "packages/decklist"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=24.6.0",
+    "bun": ">=1.4.3"
+  },
+  "scripts": {
+    "build": "bun build.ts"
+  },
+  "devDependencies": {
+    "@johto-ai/tcg-client": "workspace:*"
+  }
+}

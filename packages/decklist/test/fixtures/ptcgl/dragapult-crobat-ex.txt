@@ -1,0 +1,35 @@
+Pokémon: 21
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+3 Dragapult ex TWM 130
+2 Team Rocket's Zubat DRI 120
+2 Team Rocket's Golbat DRI 121
+2 Team Rocket's Crobat ex DRI 122
+2 Munkidori TWM 95
+1 Fezandipiti ex SFA 38
+1 Psyduck ASC 39
+
+Trainer: 30
+4 Lillie's Determination MEG 119
+2 Boss's Orders MEG 114
+2 Crispin SCR 133
+2 Hilda WHT 84
+1 Team Rocket's Petrel DRI 176
+1 Dawn PFL 87
+1 Rosa's Encouragement POR 84
+4 Buddy-Buddy Poffin TEF 144
+4 Poké Pad ASC 198
+3 Ultra Ball MEG 131
+2 Rare Candy MEG 125
+1 Tera Orb SSP 189
+1 Night Stretcher SFA 61
+1 Jamming Tower TWM 153
+1 Risky Ruins MEG 127
+
+Energy: 9
+1 Neo Upper Energy TEF 162
+3 Basic {P} Energy SVE 5
+3 Basic {R} Energy SVE 2
+2 Basic {D} Energy SVE 7
+
+Total Cards: 60

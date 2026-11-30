@@ -1,0 +1,33 @@
+Pokémon: 22
+4 N's Zorua JTG 97
+4 N's Zoroark ex JTG 98
+2 N's Zekrom ASC 155
+1 N's Reshiram JTG 116
+1 N's Sigilyph JTG 64
+3 Toxel PFL 67
+2 Toxtricity PFL 68
+1 Pecharunt ex SFA 39
+1 Munkidori TWM 95
+1 Budew PRE 4
+1 Fezandipiti ex SFA 38
+1 Meowth ex POR 62
+
+Trainer: 30
+4 Lillie's Determination MEG 119
+2 Boss's Orders MEG 114
+2 Cyrano SSP 170
+1 Black Belt's Training JTG 143
+1 N's Plan BLK 83
+1 Unfair Stamp TWM 165
+4 Buddy-Buddy Poffin TEF 144
+3 Ultra Ball MEG 131
+3 Poké Pad ASC 198
+3 N's PP Up JTG 153
+2 Night Stretcher SFA 61
+2 Binding Mochi SFA 55
+2 N's Castle JTG 152
+
+Energy: 8
+8 Basic {D} Energy SVE 7
+
+Total Cards: 60

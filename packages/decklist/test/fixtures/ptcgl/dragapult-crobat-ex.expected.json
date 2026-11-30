@@ -1,0 +1,146 @@
+{
+  "name": "Dragapult ex / Team Rocket's Crobat ex",
+  "cards": [
+    {
+      "id": "sv6-128",
+      "quantity": 4,
+      "name": "Dreepy"
+    },
+    {
+      "id": "sv6-129",
+      "quantity": 4,
+      "name": "Drakloak"
+    },
+    {
+      "id": "sv6-130",
+      "quantity": 3,
+      "name": "Dragapult ex"
+    },
+    {
+      "id": "sv10-120",
+      "quantity": 2,
+      "name": "Team Rocket's Zubat"
+    },
+    {
+      "id": "sv10-121",
+      "quantity": 2,
+      "name": "Team Rocket's Golbat"
+    },
+    {
+      "id": "sv10-122",
+      "quantity": 2,
+      "name": "Team Rocket's Crobat ex"
+    },
+    {
+      "id": "sv6-95",
+      "quantity": 2,
+      "name": "Munkidori"
+    },
+    {
+      "id": "sv6pt5-38",
+      "quantity": 1,
+      "name": "Fezandipiti ex"
+    },
+    {
+      "id": "me2pt5-39",
+      "quantity": 1,
+      "name": "Psyduck"
+    },
+    {
+      "id": "me1-119",
+      "quantity": 4,
+      "name": "Lillie's Determination"
+    },
+    {
+      "id": "me1-114",
+      "quantity": 2,
+      "name": "Boss's Orders"
+    },
+    {
+      "id": "sv7-133",
+      "quantity": 2,
+      "name": "Crispin"
+    },
+    {
+      "id": "rsv10pt5-84",
+      "quantity": 2,
+      "name": "Hilda"
+    },
+    {
+      "id": "sv10-176",
+      "quantity": 1,
+      "name": "Team Rocket's Petrel"
+    },
+    {
+      "id": "me2-87",
+      "quantity": 1,
+      "name": "Dawn"
+    },
+    {
+      "id": "me3-84",
+      "quantity": 1,
+      "name": "Rosa's Encouragement"
+    },
+    {
+      "id": "sv5-144",
+      "quantity": 4,
+      "name": "Buddy-Buddy Poffin"
+    },
+    {
+      "id": "me2pt5-198",
+      "quantity": 4,
+      "name": "Poké Pad"
+    },
+    {
+      "id": "me1-131",
+      "quantity": 3,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "me1-125",
+      "quantity": 2,
+      "name": "Rare Candy"
+    },
+    {
+      "id": "sv8-189",
+      "quantity": 1,
+      "name": "Tera Orb"
+    },
+    {
+      "id": "sv6pt5-61",
+      "quantity": 1,
+      "name": "Night Stretcher"
+    },
+    {
+      "id": "sv6-153",
+      "quantity": 1,
+      "name": "Jamming Tower"
+    },
+    {
+      "id": "me1-127",
+      "quantity": 1,
+      "name": "Risky Ruins"
+    },
+    {
+      "id": "sv5-162",
+      "quantity": 1,
+      "name": "Neo Upper Energy"
+    },
+    {
+      "id": "sve-5",
+      "quantity": 3,
+      "name": "Basic Psychic Energy"
+    },
+    {
+      "id": "sve-2",
+      "quantity": 3,
+      "name": "Basic Fire Energy"
+    },
+    {
+      "id": "sve-7",
+      "quantity": 2,
+      "name": "Basic Darkness Energy"
+    }
+  ],
+  "missingInDb": []
+}

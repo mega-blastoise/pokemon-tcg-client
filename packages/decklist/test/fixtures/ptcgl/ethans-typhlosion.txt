@@ -1,0 +1,37 @@
+Pokémon: 19
+1 Budew ASC 16
+1 Ethan's Typhlosion DRI 190
+2 Dudunsparce TEF 129
+2 Dunsparce JTG 120
+4 Ethan's Cyndaquil DRI 32
+3 Ethan's Quilava DRI 33
+2 Ethan's Typhlosion DRI 34
+2 Victini SSP 21
+1 Shaymin DRI 10
+1 Psyduck ASC 39
+
+Trainer: 35
+1 Unfair Stamp TWM 165
+1 Lillie's Determination MEG 169
+3 Poké Pad POR 81
+3 Team Rocket's Petrel DRI 176
+1 Buddy-Buddy Poffin MEG 167
+1 Energy Recycler POR 108
+2 Battle Cage PFL 85
+2 Night Stretcher SFA 61
+3 Rare Candy MEG 125
+1 Lillie's Determination ASC 192
+2 Boss's Orders MEG 114
+1 Sacred Ash DRI 168
+1 Lana's Aid TWM 155
+1 Special Red Card CRI 113
+3 Buddy-Buddy Poffin TEF 144
+2 Brave Bangle WHT 80
+1 Lillie's Determination MEG 119
+4 Ethan's Adventure DRI 165
+2 Ultra Ball MEG 131
+
+Energy: 6
+6 Basic {R} Energy SVE 2
+
+Total Cards: 60
