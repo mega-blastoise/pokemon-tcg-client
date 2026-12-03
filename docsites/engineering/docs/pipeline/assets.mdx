@@ -1,0 +1,60 @@
+---
+title: Owned Assets
+description: Content-addressed image acquisition, verification, URL rewriting, and publication.
+---
+
+# Owned assets
+
+Card images, set symbols, and logos must be served from **owned, immutable** hosting: private S3 behind CloudFront OAC. Image bytes never go into Git or npm.
+
+## Asset manifest
+
+```ts
+interface AssetManifest {
+  schemaVersion: 1;
+  origin: string | null;                 // e.g. "https://dxxxx.cloudfront.net"
+  review: { approved; reviewedBy; reviewedAt };
+  entries: AssetEntry[];                 // acquired + checked
+  missing: string[];                     // source URLs not yet acquired
+}
+interface AssetEntry {
+  sourceUrl: string;                     // original provider URL (provenance)
+  key: string;                           // "assets/sha256/<hash>.<ext>"
+  file: string;                          // relative path in the assets dir
+  sha256: string; contentType: string;
+  published: { url; sha256; verifiedAt } | null;
+}
+```
+
+Keys match `^assets/sha256/<64-hex>\.(png|jpg|webp|gif|avif)$`. Formats are detected from **magic bytes**, never from the URL or `Content-Type`. Changed bytes produce a new key, so an existing URL never changes content.
+
+## `prepareAssets({ baseline, outputDir, allowNetwork, origin? })`
+
+- Collects `requiredAssetUrls(baseline)`: the deduplicated, present image, symbol, and logo URLs. The full baseline has **41,622** of them.
+- Reuses already checked local bytes and re-verifies each against its hash and format.
+- Fetches missing URLs **only** when `--acquire` is passed. Responses are read as a stream with a size limit, enforced even when `Content-Length` is missing or wrong, and the format is checked from the bytes.
+- Checkpoints atomically every 32 downloads and on failure. A retry resumes the remaining URLs, and a successful download is kept even if the next one fails.
+- Resets `review.approved` when the inventory, origin, or bytes change.
+- Writes `assets/manifest.json` and a deduplicated `assets/uploads.json` (`{ key, file, sha256, contentType }[]`).
+
+`safeAssetFile` keeps every manifest path inside its directory, including symlink targets. `normalizeAssetOrigin` accepts only a pure `https://host[:port]` origin with no path, query, or credentials.
+
+## Build-time behavior
+
+`buildSnapshot` never fetches. It copies checked bytes into `staging/assets`, rewrites URLs for mapped entries, and raises issues for unmapped or `null` required images.
+
+## Publication (release job only)
+
+In `scripts/release.ts publish --execute` for data:
+
+1. For each upload, `aws s3api head-object --checksum-mode ENABLED`. If the object exists, require a matching base64 `ChecksumSHA256`, `ContentType`, and `Metadata.sha256`. If it does not, `put-object` with `--checksum-sha256`, `--cache-control`, `--metadata sha256=…`, and `--if-none-match '*'`, so a concurrent creator is detected and then re-verified.
+2. Fetch each object **through CloudFront** and hash the response against the accepted bytes.
+3. Only then publish the npm data package.
+
+The publisher IAM role has no delete permission. Objects are served with one-year immutable caching and read-only CORS. No invalidations are needed, because new bytes get new URLs.
+
+`tcg-tools assets --verify-published --asset-manifest FILE` performs the same CloudFront verification ad hoc.
+
+## Current state
+
+Zero assets have been acquired or approved. `.local/asset-plan/` holds the inventory. Choosing and deploying hosting, acquiring, and reviewing are owner tasks. See [Status & Priorities](/assessment).

@@ -1,0 +1,99 @@
+---
+title: Overview
+description: What this system is, how it is composed, and where to start reading.
+---
+
+# Engineering overview
+
+This repository is a **small data platform**, not just an SDK. It turns a curated Git repository of Pokémon TCG card JSON into **immutable, hash-pinned snapshots**. It serves those snapshots through one typed client that behaves the same on Bun, Node.js, and browsers.
+
+<Callout variant="warning">
+**Status (Nov 2026):** the software is implemented and passes local checks, but **nothing has been published**. No npm packages, data release, owned image hosting, or reviewed catalog exist yet. [Status & Priorities](/assessment) covers what blocks the first release and which refactors are worth doing first.
+</Callout>
+
+## The system in one picture
+
+```text
+ mega-blastoise/pokemon-tcg-data  (canonical card JSON, pinned by full commit SHA)
+            │
+            │  git show / clean checkout @ dataset-source.json commit
+            ▼
+ ┌─────────────────────── @johto-ai/tcg-tools (Bun-only CLI) ───────────────────────┐
+ │ loadBaseline → normalize → inventories/receipts → buildSnapshot → verifySnapshot │
+ │ importTCGdex → validateBatch → prepareReview → submitDraftPR   (new sets)         │
+ │ prepareAssets (content-hashed images)   extractPrintedFields (local Ollama)       │
+ └──────────────────────────────────────────────────────────────────────────────────┘
+            │ one normalized record set, two storage formats
+            ├──────────────► pokemon-data.sqlite3.db + manifest.json  → @johto-ai/tcg-data (npm)
+            └──────────────► generated/v1/*.json (committed to the fork) → GitHub raw @ commit
+                                         │
+                       ┌─────────────────┴──────────────────┐
+                       ▼                                    ▼
+          @johto-ai/tcg-client (bun / node)       @johto-ai/tcg-client/browser
+          bun:sqlite / node:sqlite read-only      fetch + SHA-256 verify, lazy per set
+                       └──────────── same CardResource / SetResource API ────────────┘
+                                         │
+                           @johto-ai/tcg-agent (private) → apps/cli (Ink TUI), apps/web
+```
+
+## Workspace packages
+
+| Package | Path | Published | Role |
+| --- | --- | --- | --- |
+| `@johto-ai/tcg-client` | `packages/client` | Yes, code stream | Public model, Zod schemas, query semantics, Bun/Node/browser adapters |
+| `@johto-ai/tcg-data` | `packages/data` | Yes, data stream | SQLite file, `manifest.json`, and a tiny descriptor module |
+| `@johto-ai/tcg-tools` | `packages/tools` | Yes, code stream | Maintainer CLI: audit, build, verify, import, review, assets, Ollama |
+| `@johto-ai/tcg-agent` | `packages/agent` | No (private) | Claude-over-ACP host, MCP bridge, card tools, diagnostics suite |
+| `@johto-ai/tcg-chat` | `apps/cli` | No | Ink TUI on Bun and Node, for interactive verification |
+| `@johto-ai/tcg-chat-web` | `apps/web` | No | Bun server and React page that runs the **browser** client in the tab |
+
+The repository is about 16k lines of TypeScript. The client is about 1.9k lines, tools about 4.5k, agent about 1.3k, apps about 2.3k, and release/smoke scripts about 2k.
+
+## Design themes
+
+The same ideas recur in every package:
+
+1. **Pinned, never "latest".** Every dataset is identified by a full 40-character fork commit and SHA-256 hashes of every artifact. Browser URLs must embed that commit, or the client refuses them.
+2. **One normalization, two formats.** SQLite and browser JSON are produced from the *same* normalized records in one pass. Query semantics live in one shared module (`query.ts`), so the two runtimes cannot drift apart.
+3. **Drafts are never approvals.** The tools write drafts, candidates, and reports. Only human review receipts with a reviewer and timestamp count toward release readiness. No command can approve its own output.
+4. **Fail typed, never fail empty.** A missing record is `null`. A valid query with no matches is an empty page. Everything else is a `TCGError` with a stable `code`.
+5. **Built JS only.** Every package ships `dist/*.js` plus `.d.ts`. TypeScript sources are never exported, even for Bun.
+
+## Reading map
+
+<CardGrid>
+  <Card title="Architecture" icon="layers" href="/architecture">
+    Data flow, the two manifests, runtime isolation, and release streams.
+  </Card>
+  <Card title="Invariants" icon="shield" href="/invariants">
+    The rules every change must preserve, and why.
+  </Card>
+  <Card title="Client internals" icon="code" href="/client/design">
+    Factory, resources, stores, query engine, and caching.
+  </Card>
+  <Card title="Data pipeline" icon="database" href="/pipeline/overview">
+    From fork JSON to a verified snapshot, and how new sets enter.
+  </Card>
+  <Card title="Extension recipes" icon="wrench" href="/extending">
+    Step-by-step guides for adding filters, fields, tools, and commands.
+  </Card>
+  <Card title="Status & priorities" icon="list" href="/assessment">
+    Release blockers, technical debt, and a ranked refactor list.
+  </Card>
+</CardGrid>
+
+## First hour in the repo
+
+```sh
+mise install                      # Bun 1.4.3 + Node 24.6.0 from .mise.toml
+bun install --frozen-lockfile
+bun run check                     # build all packages → tsc → biome
+bun run test                      # unit + integration tests
+# Optional, needs ../pokemon-tcg-data checked out at the pinned commit:
+bun run test:catalog              # full 176-set, 20,635-card cross-adapter parity run
+bun run chat                      # talk to the catalog through the Bun client
+```
+
+<Callout variant="tip">
+Always run `bun run build` after editing source. Workspace consumers import each other's **`dist/`** output, so a stale build makes tests exercise old code.
+</Callout>
