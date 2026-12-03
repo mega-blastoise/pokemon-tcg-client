@@ -2,11 +2,11 @@
 
 Code tags `tcg/vX.Y.Z` release `@johto-ai/tcg-client`, `@johto-ai/tcg-tools` and `@johto-ai/decklist` together. Data tags `tcg/data-vX.Y.Z` independently release `@johto-ai/tcg-data`. Source package versions stay `0.0.0`; helpers stamp copies in fresh release staging directories. Only compiled `dist` JavaScript, declarations, package notices, and the data package's finalized SQLite/manifest are packed. Images remain outside npm and Git.
 
-No 1.0 release has been published; until then, packages ship as [previews](#preview-releases). The initial 1.0 data release is blocked until all baseline sets have complete reviewed inventories, accepted printed fields, provenance, generated browser outputs, and owned, verified card/set assets. Neither these workflows nor the release helper creates review approval or ownership evidence.
+No 1.0 release has been published; until then, packages ship as [previews](#preview-releases). The first, `0.1.0-preview.1` of all four packages, was published on 2026-12-03 from `f8aa846` with data from fork commit `39a26a1`. The initial 1.0 data release is blocked until all baseline sets have complete reviewed inventories, accepted printed fields, provenance, generated browser outputs, and owned, verified card/set assets. Neither these workflows nor the release helper creates review approval or ownership evidence.
 
 ## Preview releases
 
-Before 1.0, tags of the form `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N` publish previews under npm's `preview` dist-tag; `latest` is never moved. `-preview.N` is the only accepted prerelease, and only below 1.0.
+Before 1.0, tags of the form `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N` publish previews under npm's `preview` dist-tag. npm always sets `latest` on a package's first publish and won't delete it, so `latest` also points at `0.1.0-preview.1`; later previews leave `latest` alone, and 1.0 replaces it. `-preview.N` is the only accepted prerelease, and only below 1.0.
 
 A preview skips only the 1.0 acceptance gates:
 
