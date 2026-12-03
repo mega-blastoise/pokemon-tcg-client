@@ -51,7 +51,7 @@
     "zod": "^4.1.0"
   },
   "peerDependencies": {
-    "@johto-ai/tcg-data": "^1.0.0"
+    "@johto-ai/tcg-data": "workspace:^"
   },
   "peerDependenciesMeta": {
     "@johto-ai/tcg-data": {

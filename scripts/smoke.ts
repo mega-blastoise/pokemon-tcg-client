@@ -60,6 +60,8 @@ await mkdir(consumer);
 await mkdir(artifact);
 const fixture = await createFixture();
 let version = "1.0.0";
+// The data version the code's sibling peer range was stamped against.
+let dataVersion = "1.0.0";
 // Package name -> exact archive installed below, including locked runtime dependencies.
 const tarballs: Record<string, string> = {};
 if (process.env.TCG_RELEASE_DIR) {
@@ -72,6 +74,8 @@ if (process.env.TCG_RELEASE_DIR) {
     "TCG_RELEASE_DIR must contain exact code release artifacts",
   );
   version = plan.version;
+  dataVersion = (await Bun.file(join(root, "release-pairing.json")).json())
+    .data;
   for (const item of plan.packages)
     tarballs[item.name] = resolve(directory, item.file);
 } else {
@@ -80,6 +84,7 @@ if (process.env.TCG_RELEASE_DIR) {
     output: join(temporary, "code"),
     stream: "code",
     tag: "tcg/v1.0.0",
+    otherVersion: dataVersion,
   })) {
     const manifest = await Bun.file(join(directory, "package.json")).json();
     tarballs[manifest.name] = await pack(
@@ -95,8 +100,9 @@ const [dataDirectory] = await stagePackages({
   root,
   output: join(temporary, "fixture-data"),
   stream: "data",
-  // Same version line as the code under test, so stamped sibling peer ranges agree.
-  tag: `tcg/data-v${version}`,
+  // Stamped at the paired data version, so the code's sibling peer range accepts it.
+  tag: `tcg/data-v${dataVersion}`,
+  otherVersion: version,
 });
 assert.ok(dataDirectory);
 await mkdir(join(dataDirectory, "data"), { recursive: true });

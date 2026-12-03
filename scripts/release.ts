@@ -370,6 +370,33 @@ async function verifySourceIdentity(stream: ReleaseStream, tag: string) {
   return head;
 }
 
+/** Read the reviewed code/data version pairing; this stream's entry must equal its tag.
+ * Sibling `workspace:` ranges are stamped from the other stream's entry. */
+export async function readPairing(
+  root: string,
+  stream: ReleaseStream,
+  version: string,
+): Promise<string> {
+  const pairing = (await Bun.file(
+    resolve(root, "release-pairing.json"),
+  ).json()) as Partial<Record<ReleaseStream, string>>;
+  const other: ReleaseStream = stream === "code" ? "data" : "code";
+  if (pairing[stream] !== version)
+    throw new Error(
+      `release-pairing.json ${stream} is ${JSON.stringify(pairing[stream])}; commit ${version} there before tagging`,
+    );
+  const otherVersion = pairing[other];
+  if (
+    !otherVersion ||
+    parseReleaseTag(
+      other,
+      `${other === "code" ? "tcg/v" : "tcg/data-v"}${otherVersion}`,
+    ) !== otherVersion
+  )
+    throw new Error(`release-pairing.json ${other} must be a release version`);
+  return otherVersion;
+}
+
 /** Stage, stamp, pack, and hash local artifacts; this never publishes them. */
 async function prepare(options: {
   stream: ReleaseStream;
@@ -377,13 +404,13 @@ async function prepare(options: {
   output: string;
   source?: string;
   snapshot?: string;
-  otherVersion?: string;
   notes: string;
 }) {
   const root = process.cwd();
   const version = parseReleaseTag(options.stream, options.tag);
   const preview = isPreview(version);
   const builderCommit = await verifySourceIdentity(options.stream, options.tag);
+  const otherVersion = await readPairing(root, options.stream, version);
   await mkdir(options.output, { recursive: true });
   // Everything the publish job needs is copied under this fresh handoff directory.
   const artifact = resolve(options.output, "artifact");
@@ -443,7 +470,7 @@ async function prepare(options: {
     output: resolve(options.output, "staged"),
     stream: options.stream,
     tag: options.tag,
-    ...(options.otherVersion ? { otherVersion: options.otherVersion } : {}),
+    otherVersion,
   });
   if (options.stream === "data") {
     const dataPackage = staged[0];
@@ -793,7 +820,6 @@ if (import.meta.main) {
         snapshot: { type: "string" },
         directory: { type: "string" },
         notes: { type: "string", default: "docs/releases.md" },
-        "other-version": { type: "string" },
         write: { type: "boolean", default: false },
         execute: { type: "boolean", default: false },
       },
@@ -836,9 +862,6 @@ if (import.meta.main) {
           notes: values.notes,
           ...(values.source ? { source: values.source } : {}),
           ...(values.snapshot ? { snapshot: values.snapshot } : {}),
-          ...(values["other-version"]
-            ? { otherVersion: values["other-version"] }
-            : {}),
         });
     } else if (
       (action === "verify" || action === "publish") &&

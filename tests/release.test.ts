@@ -5,7 +5,7 @@ import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { verifyRelease } from "../scripts/release.js";
+import { readPairing, verifyRelease } from "../scripts/release.js";
 import {
   isPreview,
   parseReleaseTag,
@@ -272,33 +272,59 @@ describe("release safeguards", () => {
     expect(() => parseReleaseTag("code", "tcg/v0.1.0-rc.1")).toThrow();
   });
 
-  test("preview stamps accept the same line's sibling prereleases as peers", () => {
-    const stamped = stampManifest(
-      {
-        name: "@johto-ai/tcg-client",
-        version: "0.0.0",
-        peerDependencies: { "@johto-ai/tcg-data": "^1.0.0", other: "^2.0.0" },
+  test("sibling workspace peers are stamped from the other stream's version", () => {
+    const manifest = {
+      name: "@johto-ai/tcg-client" as const,
+      version: "0.0.0",
+      peerDependencies: {
+        "@johto-ai/tcg-data": "workspace:^",
+        other: "^2.0.0",
       },
-      "code",
+    };
+    const peers = (version: string, otherVersion?: string) =>
+      stampManifest(structuredClone(manifest), "code", version, otherVersion)
+        .peerDependencies as Record<string, string>;
+    expect(peers("0.1.0-preview.2", "0.1.0-preview.1")).toEqual({
+      "@johto-ai/tcg-data": "^0.1.0-preview.1",
+      other: "^2.0.0",
+    });
+    expect(peers("1.0.0", "1.0.0")["@johto-ai/tcg-data"]).toBe("^1.0.0");
+    expect(Bun.semver.satisfies("0.1.0-preview.3", "^0.1.0-preview.1")).toBe(
+      true,
+    );
+    // The code tag never chooses the independent dataset version.
+    expect(() => peers("1.0.0")).toThrow("provide --other-version");
+    // Only real package keys count as siblings, never inherited object properties.
+    expect(() =>
+      stampManifest(
+        {
+          ...manifest,
+          peerDependencies: { constructor: "workspace:^" },
+        },
+        "code",
+        "1.0.0",
+        "1.0.0",
+      ),
+    ).toThrow("Unknown workspace package");
+  });
+
+  test("release pairing must match the tag and name a valid other version", async () => {
+    const directory = join(root, "pairing");
+    await mkdir(directory);
+    const write = (value: unknown) =>
+      Bun.write(join(directory, "release-pairing.json"), JSON.stringify(value));
+    await write({ code: "0.1.0-preview.2", data: "0.1.0-preview.1" });
+    expect(await readPairing(directory, "code", "0.1.0-preview.2")).toBe(
+      "0.1.0-preview.1",
+    );
+    expect(await readPairing(directory, "data", "0.1.0-preview.1")).toBe(
       "0.1.0-preview.2",
     );
-    const peers = stamped.peerDependencies as Record<string, string>;
-    expect(peers["@johto-ai/tcg-data"]).toBe("^0.1.0-0");
-    expect(peers.other).toBe("^2.0.0");
-    expect(Bun.semver.satisfies("0.1.0-preview.7", "^0.1.0-0")).toBe(true);
-    expect(
-      (
-        stampManifest(
-          {
-            name: "@johto-ai/tcg-client",
-            version: "0.0.0",
-            peerDependencies: { "@johto-ai/tcg-data": "^1.0.0" },
-          },
-          "code",
-          "1.0.0",
-        ).peerDependencies as Record<string, string>
-      )["@johto-ai/tcg-data"],
-    ).toBe("^1.0.0");
+    await expect(
+      readPairing(directory, "code", "0.1.0-preview.3"),
+    ).rejects.toThrow("before tagging");
+    await write({ code: "1.0.0", data: "1.0.0-beta.1" });
+    await expect(readPairing(directory, "code", "1.0.0")).rejects.toThrow();
   });
 
   test("stamps copies, rewrites workspace versions and strips lifecycle hooks", async () => {

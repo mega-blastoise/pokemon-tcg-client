@@ -6,7 +6,7 @@ No 1.0 release has been published; until then, packages ship as [previews](#prev
 
 ## Preview releases
 
-Before 1.0, tags of the form `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N` publish previews under npm's `preview` dist-tag; `latest` is never moved. `-preview.N` is the only accepted prerelease, and only below 1.0. A preview package's peer range on its sibling stream is stamped as `^0.Y.0-0`, so code and data previews pair within the same `0.Y` line.
+Before 1.0, tags of the form `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N` publish previews under npm's `preview` dist-tag; `latest` is never moved. `-preview.N` is the only accepted prerelease, and only below 1.0.
 
 A preview skips only the 1.0 acceptance gates:
 
@@ -23,7 +23,7 @@ The client still refuses a draft snapshot by default: consumers of preview data 
 The generated browser views are not yet committed to the fork, so the browser adapter cannot load a preview snapshot from GitHub. Use the Bun or Node adapters.
 
 ```sh
-# from a clean checkout of main, after the release commit is merged
+# from a clean checkout of main, after the release commit (including release-pairing.json) is merged
 git tag tcg/v0.1.0-preview.1
 bun run check && bun run test && bun run build
 bun scripts/release.ts prepare code --tag tcg/v0.1.0-preview.1 --output .release/code-0.1.0-preview.1 --write
@@ -72,7 +72,11 @@ TCG_RELEASE_DIR=.release/code-1.0.0/artifact bun run smoke
 bun scripts/release.ts publish --directory .release/code-1.0.0/artifact
 ```
 
-The last command still prints a plan. Actual publication requires `--execute` and the matching GitHub Actions tag/OIDC context. No helper creates tags, pushes branches, publishes PRs, or deploys infrastructure. A cross-stream `workspace:` dependency requires `--other-version X.Y.Z`; never stamp the independent dataset version from a code tag.
+The last command still prints a plan. Actual publication requires `--execute` and the matching GitHub Actions tag/OIDC context. No helper creates tags, pushes branches, publishes PRs, or deploys infrastructure.
+
+## Version pairing
+
+`release-pairing.json` records the code and data versions that belong together, for example `{ "code": "0.1.0-preview.1", "data": "0.1.0-preview.1" }`. The client's optional peer on `@johto-ai/tcg-data`, and the data package's peer on `@johto-ai/tcg-client`, are `workspace:^` in source. A release stamps each one as `^` plus the other stream's version from this file, so a code tag never picks the dataset version itself. `prepare` refuses a tag whose version differs from this stream's entry: commit the new pairing first, then tag that commit. `stamp-release.ts` also accepts `--other-version X.Y.Z` for ad hoc staging.
 
 ## Data preparation
 

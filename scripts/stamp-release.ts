@@ -75,7 +75,7 @@ export function stampManifest(
     if (!dependencies) continue;
     for (const [name, range] of Object.entries(dependencies)) {
       if (!range.startsWith("workspace:")) continue;
-      if (!(name in PACKAGE_PATHS))
+      if (!Object.hasOwn(PACKAGE_PATHS, name))
         throw new Error(`Unknown workspace package ${name}`);
       // A code tag must not silently choose a version for the independent dataset.
       const target = releasePackages(stream).includes(name as PackageName)
@@ -93,17 +93,6 @@ export function stampManifest(
             ? `~${target}`
             : target;
     }
-  }
-  // Sibling peer ranges are written for 1.0 (`^1.0.0`). A preview package pairs with the
-  // other stream's previews of the same X.Y line, so its peers accept that line's prereleases.
-  if (isPreview(version)) {
-    const peers = manifest.peerDependencies as
-      | Record<string, string>
-      | undefined;
-    const [major, minor] = version.split(".");
-    for (const name of Object.keys(peers ?? {}))
-      if (peers && name in PACKAGE_PATHS)
-        peers[name] = `^${major}.${minor}.0-0`;
   }
   const exportsText = JSON.stringify(manifest.exports ?? {});
   if (

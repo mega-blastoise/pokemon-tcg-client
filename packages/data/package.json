@@ -29,7 +29,7 @@
     "build": "bun build.ts"
   },
   "peerDependencies": {
-    "@johto-ai/tcg-client": "^1.0.0"
+    "@johto-ai/tcg-client": "workspace:^"
   },
   "peerDependenciesMeta": {
     "@johto-ai/tcg-client": {
