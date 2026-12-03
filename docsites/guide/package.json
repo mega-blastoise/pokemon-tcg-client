@@ -1,0 +1,14 @@
+{
+  "name": "@johto-ai/tcg-docs-guide",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "dxdocs dev 3002",
+    "build": "dxdocs build",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@bundt/dxdocs": "0.4.0"
+  }
+}

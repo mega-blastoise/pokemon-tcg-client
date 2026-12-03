@@ -1,0 +1,134 @@
+---
+title: Repository & Build
+description: Layout, toolchain pins, build pipeline, and project conventions.
+---
+
+# Repository & build
+
+## Layout
+
+<FileTree>
+  <Dir name="packages">
+    <Dir name="client">
+      <Dir name="src">
+        <File name="client.ts — PokemonTCGClient, CardResource, SetResource" />
+        <File name="bun.ts / node.ts / browser.ts / index.ts — runtime entries" />
+        <File name="native-store.ts / browser-store.ts — SnapshotStore impls" />
+        <File name="query.ts — shared filter/sort/paginate + SQL plan" />
+        <File name="schema.ts — Zod models (Card, CardSet, manifests)" />
+        <File name="sqlite-schema.ts — DDL shared with the builder" />
+        <File name="store.ts / lifecycle.ts / validation.ts / errors.ts" />
+      </Dir>
+      <File name="test-runtime.test.ts, test-query.test.ts, test-fixtures.ts" />
+    </Dir>
+    <Dir name="data">
+      <File name="src/index.ts — databasePath, manifestPath, loadSnapshot()" />
+      <File name="data/ — release-only .db + manifest.json (gitignored)" />
+    </Dir>
+    <Dir name="tools">
+      <Dir name="src">
+        <File name="cli.ts — command dispatch" />
+        <File name="baseline.ts / normalize.ts — load and normalize the fork" />
+        <File name="inventory.ts — inventory and printed-field receipt gates" />
+        <File name="snapshot.ts — buildSnapshot / verifySnapshot" />
+        <File name="tcgdex.ts / review.ts — import, validate, prepare, submit" />
+        <File name="assets.ts — content-hashed image acquisition" />
+        <File name="ollama.ts — local extraction and qualification" />
+        <File name="files.ts — hashing, atomic JSON, git helpers" />
+      </Dir>
+      <File name="test-ingestion.test.ts, test-ollama.test.ts, test/snapshot.test.ts" />
+    </Dir>
+    <Dir name="agent">
+      <File name="src/host.ts, mcp.ts, tools.ts, diagnostics.ts, protocol.ts, snapshot.ts" />
+    </Dir>
+  </Dir>
+  <Dir name="apps">
+    <File name="cli/ — Ink TUI (bun.ts, node.ts, app/*.tsx)" />
+    <File name="web/ — Bun server + React client (server.ts, client/*)" />
+  </Dir>
+  <Dir name="scripts">
+    <File name="build.ts, build-package.ts — workspace build" />
+    <File name="audit-baseline.ts — full-catalog parity (test:catalog)" />
+    <File name="smoke.ts, smoke-browser.ts — packed tarball and Chromium smoke" />
+    <File name="stamp-release.ts, release.ts — release staging and publishing" />
+  </Dir>
+  <File name="tests/release.test.ts — release guard tests" />
+  <File name="infra/assets.cfn.json — S3 + CloudFront OAC + OIDC role" />
+  <File name=".github/workflows/ci.yml, release-code.yml, release-data.yml" />
+  <File name="dataset-source.json — pinned fork commit (+ asset bundle pin)" />
+  <File name="SPEC.md, RESEARCH.md, IMPLEMENTATION.md, docs/*.md" />
+  <File name="docsites/ — these dxdocs sites" />
+</FileTree>
+
+## Toolchain
+
+| Tool | Pin | Where |
+| --- | --- | --- |
+| Bun | `1.4.3` exactly (dev, CI, builds) | `.mise.toml`, `packageManager`, workflows |
+| Node | `24.6.0` minimum; CI also runs `26.x` | `.mise.toml`, `engines`, CI matrix |
+| TypeScript | `~5.9.3` | root devDependencies |
+| Biome | `^2.3.0` (lint and format) | `biome.json` |
+| npm | `11.5.1` (publish jobs only, for OIDC) | release workflows |
+
+<Callout variant="warning">
+The Bun adapter rejects Bun versions below 1.4.3 at runtime with `UNSUPPORTED_RUNTIME`. A shell outside the repo may resolve an older global Bun. Use `mise exec -- bun …` when in doubt.
+</Callout>
+
+## Root scripts
+
+| Script | Does |
+| --- | --- |
+| `bun run build` | `scripts/build.ts`: builds client → tools → data → agent → apps/cli → apps/web, in that order |
+| `bun run check` | build, then `tsc -p tsconfig.check.json` (no emit, all TS), then `biome check .` |
+| `bun run test` | `bun test` over client, tools, agent, and `tests/` |
+| `bun run test:catalog` | `scripts/audit-baseline.ts`: two full builds plus three-adapter parity over the real catalog |
+| `bun run smoke` | Packs tarballs, installs into a temp project, runs Bun/Node imports and Chromium checks |
+| `bun run audit:baseline` | Runs the built CLI's `audit` against `../pokemon-tcg-data` |
+| `bun run chat` / `chat:node` / `web` | Verification apps |
+
+## How a package builds
+
+Each package has a `build.ts` that calls the shared `buildPackage(dir, entries)`:
+
+```ts
+// packages/client/build.ts
+await buildPackage(import.meta.dir, [
+  { name: "index", target: "browser" },
+  { name: "bun", target: "bun" },
+  { name: "node", target: "node" },
+  { name: "browser", target: "browser" },
+  { name: "schema", target: "browser" },
+  { name: "query", target: "browser" },
+  { name: "sqlite-schema", target: "browser" },
+]);
+```
+
+`buildPackage` runs one `Bun.build` per entry (`format: "esm"`, `packages: "external"`, no sourcemaps, no minify, `naming: "[name].js"`). It then runs `tsc -p <pkg>/tsconfig.json` for declarations. Package `exports` point only at `dist/`.
+
+Build order matters because downstream packages type-check against upstream `dist/*.d.ts`. Tools, data, and agent depend on the client's build, and the apps depend on the agent's.
+
+## TypeScript settings that bite
+
+`tsconfig.json` enables `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, and `verbatimModuleSyntax`. Practical consequences:
+
+- Optional properties cannot be assigned `undefined` explicitly. The codebase spreads conditionally instead: `...(x ? { key: x } : {})`.
+- Array index access is `T | undefined`, which explains the `as Card` and `if (!entry) throw` guards in loops.
+- Type-only imports must use `import type`.
+
+## Code conventions
+
+- Every handwritten file starts with `/** @module module_name purpose */`.
+- Function comments state the **contract**, such as "Return null only when the canonical card is absent". Variable comments explain non-obvious state.
+- Imports between source files use `.js` extensions (`./errors.js`), since the output is ESM.
+- Errors that cross the public boundary are `TCGError`. Tools throw plain `Error` or `SnapshotValidationError`, and the CLI maps them to exit codes.
+- Deterministic JSON uses `stableJSON` (recursively sorted keys) for anything that is hashed.
+
+## Local state directories (gitignored)
+
+| Path | Contents |
+| --- | --- |
+| `.local/catalog-check-<uuid>/` | One `test:catalog` run: `first/` and `second/` snapshots plus `summary.json`. The chat apps auto-discover the newest one. |
+| `.local/baseline-audit/` | Output of `audit`: `audit.json` plus **unapproved** candidate inventories and provenance |
+| `.local/asset-plan/` | Asset inventory without acquisition: 41,622 required URLs |
+| `.release/` | Release staging directories from `scripts/release.ts` |
+| `source-fork/`, `accepted-assets/` | CI checkout locations |
