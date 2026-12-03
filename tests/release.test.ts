@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyRelease } from "../scripts/release.js";
 import {
+  isPreview,
   parseReleaseTag,
   stagePackages,
   stampManifest,
@@ -16,7 +17,7 @@ import {
 const root = await mkdtemp(join(tmpdir(), "tcg-release-test-"));
 const source = join(root, "source");
 await mkdir(source);
-for (const name of ["client", "tools"]) {
+for (const name of ["client", "tools", "decklist"]) {
   const directory = join(source, "packages", name);
   await mkdir(join(directory, "dist"), { recursive: true });
   await Bun.write(
@@ -31,7 +32,8 @@ for (const name of ["client", "tools"]) {
   await Bun.write(
     join(directory, "package.json"),
     JSON.stringify({
-      name: `@johto-ai/tcg-${name}`,
+      name:
+        name === "decklist" ? "@johto-ai/decklist" : `@johto-ai/tcg-${name}`,
       version: "0.0.0",
       type: "module",
       files: ["dist"],
@@ -120,6 +122,98 @@ const plan = {
 };
 await Bun.write(join(artifact, "release-plan.json"), JSON.stringify(plan));
 
+/** Pack staged directories into a fresh artifact and return its plan entries. */
+async function packAll(directories: string[], output: string) {
+  const result: typeof packages = [];
+  const hashes: Record<string, string> = {};
+  for (const directory of directories) {
+    const child = Bun.spawn(
+      [
+        "npm",
+        "pack",
+        "--offline",
+        "--json",
+        "--ignore-scripts",
+        "--pack-destination",
+        output,
+      ],
+      {
+        cwd: directory,
+        stdout: "pipe",
+        stderr: "pipe",
+        env: { ...process.env, npm_config_cache: join(root, "npm-cache") },
+      },
+    );
+    const [out, error, code] = await Promise.all([
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+      child.exited,
+    ]);
+    if (code) throw new Error(error);
+    const [item] = JSON.parse(out) as {
+      name: string;
+      version: string;
+      filename: string;
+    }[];
+    if (!item) throw new Error("No fixture package packed");
+    const bytes = new Uint8Array(
+      await Bun.file(join(output, item.filename)).arrayBuffer(),
+    );
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    result.push({
+      name: item.name,
+      version: item.version,
+      file: item.filename,
+      sha256,
+      integrity: `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
+    });
+    hashes[item.filename] = sha256;
+  }
+  return { packages: result, files: hashes };
+}
+
+/** Run release.ts publish --execute against a directory with an explicit environment. */
+async function runPublish(directory: string, env: Record<string, string>) {
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      join(import.meta.dir, "../scripts/release.ts"),
+      "publish",
+      "--directory",
+      directory,
+      "--execute",
+    ],
+    { stdout: "pipe", stderr: "pipe", env: { ...process.env, ...env } },
+  );
+  const [error, code] = await Promise.all([
+    new Response(child.stderr).text(),
+    child.exited,
+  ]);
+  return { error, code };
+}
+
+// A preview code artifact, staged and packed the same way as the 1.2.3 fixture.
+const previewArtifact = join(root, "preview-artifact");
+await mkdir(previewArtifact);
+const previewPacked = await packAll(
+  await stagePackages({
+    root: source,
+    output: join(root, "preview-staged"),
+    stream: "code",
+    tag: "tcg/v0.1.0-preview.1",
+  }),
+  previewArtifact,
+);
+await Bun.write(
+  join(previewArtifact, "release-plan.json"),
+  JSON.stringify({
+    ...plan,
+    tag: "tcg/v0.1.0-preview.1",
+    version: "0.1.0-preview.1",
+    ...previewPacked,
+  }),
+);
+
 describe("release safeguards", () => {
   test("preparation refuses dirty builder source before staging artifacts", async () => {
     const directory = join(root, "dirty-builder");
@@ -161,6 +255,50 @@ describe("release safeguards", () => {
     expect(() => parseReleaseTag("code", "tcg/data-v1.2.3")).toThrow();
     expect(() => parseReleaseTag("data", "tcg/data-v01.2.3")).toThrow();
     expect(() => parseReleaseTag("code", "tcg/v1.2.3-beta.1")).toThrow();
+  });
+
+  test("only pre-1.0 -preview.N prereleases are accepted", () => {
+    expect(parseReleaseTag("code", "tcg/v0.1.0-preview.1")).toBe(
+      "0.1.0-preview.1",
+    );
+    expect(parseReleaseTag("data", "tcg/data-v0.1.0-preview.0")).toBe(
+      "0.1.0-preview.0",
+    );
+    expect(isPreview("0.1.0-preview.1")).toBe(true);
+    expect(isPreview("1.2.3")).toBe(false);
+    expect(() => parseReleaseTag("code", "tcg/v1.0.0-preview.1")).toThrow();
+    expect(() => parseReleaseTag("code", "tcg/v0.1.0-preview.01")).toThrow();
+    expect(() => parseReleaseTag("code", "tcg/v0.1.0-preview")).toThrow();
+    expect(() => parseReleaseTag("code", "tcg/v0.1.0-rc.1")).toThrow();
+  });
+
+  test("preview stamps accept the same line's sibling prereleases as peers", () => {
+    const stamped = stampManifest(
+      {
+        name: "@johto-ai/tcg-client",
+        version: "0.0.0",
+        peerDependencies: { "@johto-ai/tcg-data": "^1.0.0", other: "^2.0.0" },
+      },
+      "code",
+      "0.1.0-preview.2",
+    );
+    const peers = stamped.peerDependencies as Record<string, string>;
+    expect(peers["@johto-ai/tcg-data"]).toBe("^0.1.0-0");
+    expect(peers.other).toBe("^2.0.0");
+    expect(Bun.semver.satisfies("0.1.0-preview.7", "^0.1.0-0")).toBe(true);
+    expect(
+      (
+        stampManifest(
+          {
+            name: "@johto-ai/tcg-client",
+            version: "0.0.0",
+            peerDependencies: { "@johto-ai/tcg-data": "^1.0.0" },
+          },
+          "code",
+          "1.0.0",
+        ).peerDependencies as Record<string, string>
+      )["@johto-ai/tcg-data"],
+    ).toBe("^1.0.0");
   });
 
   test("stamps copies, rewrites workspace versions and strips lifecycle hooks", async () => {
@@ -220,12 +358,19 @@ describe("release safeguards", () => {
   });
 
   test("exact packed artifacts pass independent verification", async () => {
-    expect((await verifyRelease(artifact)).packages).toHaveLength(2);
+    expect((await verifyRelease(artifact)).packages).toHaveLength(3);
   });
 
-  test("data artifacts resolve the pinned browser path and verify AVIF bytes", async () => {
-    const output = join(root, "data-artifact");
-    const packageDir = join(root, "data-package");
+  /** Build a data artifact; previews may carry a draft snapshot and no owned assets. */
+  async function dataArtifact(options: {
+    name: string;
+    version: string;
+    releaseReady: boolean;
+    issues: string[];
+    withAsset: boolean;
+  }) {
+    const output = join(root, `${options.name}-artifact`);
+    const packageDir = join(root, `${options.name}-package`);
     await mkdir(join(output, "snapshot/generated/v1"), { recursive: true });
     await mkdir(join(output, "snapshot/assets/sha256"), { recursive: true });
     await mkdir(join(packageDir, "dist"), { recursive: true });
@@ -245,7 +390,7 @@ describe("release safeguards", () => {
     };
     const snapshot = {
       schemaVersion: 1,
-      dataVersion: "1.2.3",
+      dataVersion: options.version,
       source,
       builder: { commit: plan.builderCommit, bunVersion: "1.4.3" },
       database: { path: "pokemon-data.sqlite3.db", sha256: hash(database) },
@@ -255,29 +400,35 @@ describe("release safeguards", () => {
         manifestSha256: hash(browserManifest),
       },
       assets: {
-        origin: "https://assets.example.test",
+        origin: options.withAsset ? "https://assets.example.test" : null,
         manifestPath: "assets/manifest.json",
         manifestSha256: hash(assetManifest),
       },
-      releaseReady: true,
-      issues: [],
+      releaseReady: options.releaseReady,
+      issues: options.issues,
     };
     const snapshotBytes = JSON.stringify(snapshot);
-    const uploads = JSON.stringify([
-      {
-        key: `assets/sha256/${imageHash}.avif`,
-        file: `sha256/${imageHash}.avif`,
-        sha256: imageHash,
-        contentType: "image/avif",
-      },
-    ]);
+    const uploads = JSON.stringify(
+      options.withAsset
+        ? [
+            {
+              key: `assets/sha256/${imageHash}.avif`,
+              file: `sha256/${imageHash}.avif`,
+              sha256: imageHash,
+              contentType: "image/avif",
+            },
+          ]
+        : [],
+    );
     const inputs: Record<string, string> = {
       "snapshot/pokemon-data.sqlite3.db": database,
       "snapshot/manifest.json": snapshotBytes,
       "snapshot/generated/v1/manifest.json": browserManifest,
       "snapshot/assets/manifest.json": assetManifest,
       "snapshot/assets/uploads.json": uploads,
-      [`snapshot/assets/sha256/${imageHash}.avif`]: bytes,
+      ...(options.withAsset
+        ? { [`snapshot/assets/sha256/${imageHash}.avif`]: bytes }
+        : {}),
     };
     const dataFiles: Record<string, string> = {};
     for (const [file, contents] of Object.entries(inputs)) {
@@ -298,65 +449,64 @@ describe("release safeguards", () => {
       join(packageDir, "package.json"),
       JSON.stringify({
         name: "@johto-ai/tcg-data",
-        version: "1.2.3",
+        version: options.version,
         files: ["dist", "data"],
       }),
     );
-    const child = Bun.spawn(
-      [
-        "npm",
-        "pack",
-        "--offline",
-        "--json",
-        "--ignore-scripts",
-        "--pack-destination",
-        output,
-      ],
-      {
-        cwd: packageDir,
-        stdout: "pipe",
-        stderr: "pipe",
-        env: { ...process.env, npm_config_cache: join(root, "npm-cache") },
-      },
-    );
-    const [packed, error, code] = await Promise.all([
-      new Response(child.stdout).text(),
-      new Response(child.stderr).text(),
-      child.exited,
-    ]);
-    if (code !== 0) throw new Error(error);
-    const item = (JSON.parse(packed) as { filename: string }[])[0];
-    if (!item) throw new Error("Missing fixture data package");
-    const archive = new Uint8Array(
-      await Bun.file(join(output, item.filename)).arrayBuffer(),
-    );
-    const sha256 = createHash("sha256").update(archive).digest("hex");
-    dataFiles[item.filename] = sha256;
+    const packed = await packAll([packageDir], output);
     await Bun.write(
       join(output, "release-plan.json"),
       JSON.stringify({
         ...plan,
         stream: "data",
-        tag: "tcg/data-v1.2.3",
+        tag: `tcg/data-v${options.version}`,
+        version: options.version,
         source,
-        files: dataFiles,
-        packages: [
-          {
-            name: "@johto-ai/tcg-data",
-            version: "1.2.3",
-            file: item.filename,
-            sha256,
-            integrity: `sha512-${createHash("sha512").update(archive).digest("base64")}`,
-          },
-        ],
+        files: { ...dataFiles, ...packed.files },
+        packages: packed.packages,
       }),
     );
+    return { output, imageHash };
+  }
+
+  test("data artifacts resolve the pinned browser path and verify AVIF bytes", async () => {
+    const { output, imageHash } = await dataArtifact({
+      name: "data",
+      version: "1.2.3",
+      releaseReady: true,
+      issues: [],
+      withAsset: true,
+    });
     expect((await verifyRelease(output)).stream).toBe("data");
     await Bun.write(
       join(output, `snapshot/assets/sha256/${imageHash}.avif`),
       "tampered",
     );
     await expect(verifyRelease(output)).rejects.toThrow("checksum mismatch");
+  });
+
+  test("a draft snapshot without owned assets verifies only as a preview", async () => {
+    const draft = {
+      releaseReady: false,
+      issues: ["sv1 inventory: UNREVIEWED; obtain maintainer approval"],
+      withAsset: false,
+    };
+    const preview = await dataArtifact({
+      ...draft,
+      name: "data-preview",
+      version: "0.1.0-preview.1",
+    });
+    expect((await verifyRelease(preview.output)).version).toBe(
+      "0.1.0-preview.1",
+    );
+    const release = await dataArtifact({
+      ...draft,
+      name: "data-draft-release",
+      version: "1.2.4",
+    });
+    await expect(verifyRelease(release.output)).rejects.toThrow(
+      "not approved/release-ready",
+    );
   });
 
   test("actual publication is refused outside matching GitHub OIDC", async () => {
@@ -387,6 +537,22 @@ describe("release safeguards", () => {
     ]);
     expect(code).toBe(1);
     expect(error).toContain("matching GitHub tag job with trusted OIDC");
+  });
+
+  test("preview code artifacts verify and refuse CI or tokenless publication", async () => {
+    expect((await verifyRelease(previewArtifact)).packages).toHaveLength(3);
+    const ci = await runPublish(previewArtifact, {
+      GITHUB_ACTIONS: "true",
+      NPM_TOKEN: "fixture",
+    });
+    expect(ci.code).toBe(1);
+    expect(ci.error).toContain("published locally, not from CI");
+    const tokenless = await runPublish(previewArtifact, {
+      GITHUB_ACTIONS: "false",
+      NPM_TOKEN: "",
+    });
+    expect(tokenless.code).toBe(1);
+    expect(tokenless.error).toContain("requires NPM_TOKEN");
   });
 
   test("out-of-root artifact references are rejected", async () => {

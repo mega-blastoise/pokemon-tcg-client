@@ -61,11 +61,14 @@ try { console.log(await tcg.cards.get("me1-3")); }
 finally { await tcg.close(); }
 ```
 
-The three packages have separate responsibilities:
+The four published packages have separate responsibilities:
 
 - `@johto-ai/tcg-client`: public models, queries, runtime adapters.
 - `@johto-ai/tcg-data`: independently versioned SQLite and snapshot descriptor.
 - `@johto-ai/tcg-tools`: Bun maintainer CLI, review drafts, assets, and deterministic builds.
+- `@johto-ai/decklist`: parse, resolve and validate TCG Live and RK9 decklists.
+
+Until 1.0, packages are published as previews: `npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview`. Preview data is a draft snapshot; see [releases](docs/releases.md#preview-releases).
 
 ## Conversational verification apps
 

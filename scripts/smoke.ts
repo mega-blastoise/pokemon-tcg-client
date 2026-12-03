@@ -95,7 +95,8 @@ const [dataDirectory] = await stagePackages({
   root,
   output: join(temporary, "fixture-data"),
   stream: "data",
-  tag: "tcg/data-v1.0.0",
+  // Same version line as the code under test, so stamped sibling peer ranges agree.
+  tag: `tcg/data-v${version}`,
 });
 assert.ok(dataDirectory);
 await mkdir(join(dataDirectory, "data"), { recursive: true });
@@ -225,7 +226,22 @@ const tools = await run(
   consumer,
 );
 assert.match(tools, /tcg-tools/);
-console.log(`Packed native imports: ${bun}; ${node}; tools CLI passed`);
+await Bun.write(
+  join(consumer, "decklist.mjs"),
+  `import assert from "node:assert/strict";
+import { parseDecklist } from "@johto-ai/decklist";
+const deck = parseDecklist("Pokémon: 1\\n4 Pikachu ex SVI 57\\n");
+assert.equal(deck.lines.length, 1);
+assert.equal(deck.lines[0].quantity, 4);
+assert.equal(deck.lines[0].setCode, "SVI");
+console.log("decklist");
+`,
+);
+await run([process.execPath, "decklist.mjs"], consumer);
+await run([process.env.NODE_BINARY ?? "node", "decklist.mjs"], consumer);
+console.log(
+  `Packed native imports: ${bun}; ${node}; tools CLI and decklist passed`,
+);
 await runBrowserSmoke({
   consumer,
   snapshot: fixture.snapshot,

@@ -1,8 +1,41 @@
 # Releases
 
-Code tags `tcg/vX.Y.Z` release `@johto-ai/tcg-client` and `@johto-ai/tcg-tools` together. Data tags `tcg/data-vX.Y.Z` independently release `@johto-ai/tcg-data`. Source package versions stay `0.0.0`; helpers stamp copies in fresh release staging directories. Only compiled `dist` JavaScript, declarations, package notices, and the data package's finalized SQLite/manifest are packed. Images remain outside npm and Git.
+Code tags `tcg/vX.Y.Z` release `@johto-ai/tcg-client`, `@johto-ai/tcg-tools` and `@johto-ai/decklist` together. Data tags `tcg/data-vX.Y.Z` independently release `@johto-ai/tcg-data`. Source package versions stay `0.0.0`; helpers stamp copies in fresh release staging directories. Only compiled `dist` JavaScript, declarations, package notices, and the data package's finalized SQLite/manifest are packed. Images remain outside npm and Git.
 
-No release has been published. The initial data release is blocked until all baseline sets have complete reviewed inventories, accepted printed fields, provenance, generated browser outputs, and owned, verified card/set assets. Neither these workflows nor the release helper creates review approval or ownership evidence.
+No 1.0 release has been published; until then, packages ship as [previews](#preview-releases). The initial 1.0 data release is blocked until all baseline sets have complete reviewed inventories, accepted printed fields, provenance, generated browser outputs, and owned, verified card/set assets. Neither these workflows nor the release helper creates review approval or ownership evidence.
+
+## Preview releases
+
+Before 1.0, tags of the form `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N` publish previews under npm's `preview` dist-tag; `latest` is never moved. `-preview.N` is the only accepted prerelease, and only below 1.0. A preview package's peer range on its sibling stream is stamped as `^0.Y.0-0`, so code and data previews pair within the same `0.Y` line.
+
+A preview skips only the 1.0 acceptance gates:
+
+- The snapshot is built and verified without `--release-ready`. Its manifest keeps `releaseReady: false` and the full list of open `issues` (unreviewed inventories, unresolved artist/rarity fields, uncommitted generated browser files), so a consumer can see that it is a draft.
+- Owned assets are optional. With an empty `assets/uploads.json`, image URLs stay as the source's upstream URLs and nothing is uploaded.
+- `dataset-source.json` needs no `assetBundle` pin.
+
+Everything else still applies: the clean tagged builder checkout reachable from `origin/main`, the pinned Bun, the clean fork checkout at the pinned commit, source/snapshot parity in `verify-snapshot`, the artifact hash list, packed-bytes checks, and the registry integrity preflight.
+
+Previews are published from a maintainer machine, never from CI. The release workflows ignore `-preview.` tags, `publish --execute` refuses to run under GitHub Actions for a preview, and it requires `NPM_TOKEN` in the environment. npm reads the token through a throwaway `--userconfig` that references `${NPM_TOKEN}`, so the token is never written to disk. Preview packages carry no npm provenance, because that needs a CI identity.
+
+The generated browser views are not yet committed to the fork, so the browser adapter cannot load a preview snapshot from GitHub. Use the Bun or Node adapters.
+
+```sh
+# from a clean checkout of main, after the release commit is merged
+git tag tcg/v0.1.0-preview.1
+bun run check && bun run test && bun run build
+bun scripts/release.ts prepare code --tag tcg/v0.1.0-preview.1 --output .release/code-0.1.0-preview.1 --write
+TCG_RELEASE_DIR=.release/code-0.1.0-preview.1/artifact bun run smoke
+NPM_TOKEN=... bun scripts/release.ts publish --directory .release/code-0.1.0-preview.1/artifact --execute
+
+# data: build a draft snapshot from the clean fork checkout at the pinned commit
+git tag tcg/data-v0.1.0-preview.1
+bun packages/tools/dist/cli.js build-snapshot --source ../pokemon-tcg-data --output .local/snapshot-0.1.0-preview.1 --release-version 0.1.0-preview.1 --builder-version 0.0.0 --builder-commit "$(git rev-parse HEAD)"
+bun scripts/release.ts prepare data --tag tcg/data-v0.1.0-preview.1 --source ../pokemon-tcg-data --snapshot .local/snapshot-0.1.0-preview.1 --output .release/data-0.1.0-preview.1 --write
+NPM_TOKEN=... bun scripts/release.ts publish --directory .release/data-0.1.0-preview.1/artifact --execute
+```
+
+Push the tags after publishing so the released commits stay identifiable.
 
 ## Before enabling publication
 
