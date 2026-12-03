@@ -18,6 +18,8 @@ Everything else still applies: the clean tagged builder checkout reachable from 
 
 Previews are published from a maintainer machine, never from CI. The release workflows ignore `-preview.` tags, `publish --execute` refuses to run under GitHub Actions for a preview, and it requires `NPM_TOKEN` in the environment. npm reads the token through a throwaway `--userconfig` that references `${NPM_TOKEN}`, so the token is never written to disk. Preview packages carry no npm provenance, because that needs a CI identity.
 
+The client still refuses a draft snapshot by default: consumers of preview data pass `allowDraft: true` to `createClientAsync()` to accept it explicitly.
+
 The generated browser views are not yet committed to the fork, so the browser adapter cannot load a preview snapshot from GitHub. Use the Bun or Node adapters.
 
 ```sh

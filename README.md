@@ -68,7 +68,7 @@ The four published packages have separate responsibilities:
 - `@johto-ai/tcg-tools`: Bun maintainer CLI, review drafts, assets, and deterministic builds.
 - `@johto-ai/decklist`: parse, resolve and validate TCG Live and RK9 decklists.
 
-Until 1.0, packages are published as previews: `npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview`. Preview data is a draft snapshot; see [releases](docs/releases.md#preview-releases).
+Until 1.0, packages are published as previews: `npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview`. Preview data is a draft snapshot, so pass `allowDraft: true` to `createClientAsync()`; see [releases](docs/releases.md#preview-releases).
 
 ## Conversational verification apps
 
