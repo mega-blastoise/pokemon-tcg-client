@@ -20,7 +20,10 @@
     "test:catalog": "bun scripts/audit-baseline.ts",
     "chat": "bun apps/cli/dist/bun.js",
     "chat:node": "node apps/cli/dist/node.js",
-    "web": "bun apps/web/dist/server.js"
+    "web": "bun apps/web/dist/server.js",
+    "docs:engineering": "cd docsites/engineering && bun install && bun run dev",
+    "docs:guide": "cd docsites/guide && bun install && bun run dev",
+    "docs:build": "(cd docsites/engineering && bun install && bun run build) && (cd docsites/guide && bun install && bun run build)"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.0",

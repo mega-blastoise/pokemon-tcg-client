@@ -1,0 +1,98 @@
+---
+title: Installation
+description: Supported runtimes, the client and data packages, and running before the first release.
+---
+
+# Installation
+
+## Requirements
+
+| Runtime | Minimum | Notes |
+| --- | --- | --- |
+| Bun | **1.4.3** | Older versions throw `UNSUPPORTED_RUNTIME` |
+| Node.js | **24.6** | `node:sqlite` is experimental in Node 24 and prints an `ExperimentalWarning` once. Tested on 24.6.0 and 26.x |
+| Browsers | Modern ESM browsers | Needs `fetch` and Web Crypto (`crypto.subtle`), so the page must be **HTTPS or localhost** |
+
+The packages are ESM-only.
+
+## Packages
+
+| Package | You need it when |
+| --- | --- |
+| `@johto-ai/tcg-client` | Always. The API, types, and runtime adapters |
+| `@johto-ai/tcg-data` | On Bun and Node, for zero-config use. It contains the SQLite database (about 87 MB) and its manifest. It is versioned **separately** from the client |
+
+<Tabs items={["Bun", "Node.js (npm)", "Browser app"]}>
+  <Tab>
+
+```sh
+bun add @johto-ai/tcg-client @johto-ai/tcg-data
+```
+
+  </Tab>
+  <Tab>
+
+```sh
+npm install @johto-ai/tcg-client @johto-ai/tcg-data
+```
+
+  </Tab>
+  <Tab>
+
+```sh
+npm install @johto-ai/tcg-client
+# Optional: also install tcg-data to import its manifest JSON at build time
+npm install --save-dev @johto-ai/tcg-data
+```
+
+Browsers do not use the SQLite file. They need only the snapshot **descriptor**. See [Using in the Browser](/guides/browser).
+
+  </Tab>
+</Tabs>
+
+`@johto-ai/tcg-data` is an *optional peer* of the client. If you would rather ship the database yourself, skip it and pass `manifestPath` / `databasePath`. See [Choosing a Snapshot](/guides/snapshots).
+
+## Code and data versions are independent
+
+- `@johto-ai/tcg-client` versions follow API changes.
+- `@johto-ai/tcg-data` versions follow catalog changes, such as new sets or corrections.
+
+Upgrading one never silently upgrades the other. Pin `@johto-ai/tcg-data` exactly if you need fully reproducible results across deploys:
+
+```json
+{ "dependencies": { "@johto-ai/tcg-data": "1.0.0" } }
+```
+
+At runtime the client checks that the data's `schemaVersion` is one it understands. Otherwise it throws `UNSUPPORTED_SCHEMA`.
+
+## Before the first release
+
+Until the packages are on npm, use the workspace directly. You need the [client repository](https://github.com/mega-blastoise/pokemon-tcg-client) and a checkout of [`pokemon-tcg-data`](https://github.com/mega-blastoise/pokemon-tcg-data) at the pinned commit in `dataset-source.json`.
+
+```sh
+git clone https://github.com/mega-blastoise/pokemon-tcg-client
+git clone https://github.com/mega-blastoise/pokemon-tcg-data
+cd pokemon-tcg-data && git checkout 39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11 && cd ..
+
+cd pokemon-tcg-client
+mise install                       # Bun 1.4.3 + Node 24.6.0
+bun install --frozen-lockfile
+bun run build
+bun packages/tools/dist/cli.js build-snapshot \
+  --source ../pokemon-tcg-data --output .local/dev-snapshot --release-version 0.0.0
+```
+
+Then point the client at the local snapshot. It is a **draft** (unreviewed), so you must opt in with `allowDraft`:
+
+```ts
+import { PokemonTCGClient } from "./packages/client/dist/bun.js";
+
+const tcg = await PokemonTCGClient.createClientAsync({
+  manifestPath: ".local/dev-snapshot/manifest.json",
+  allowDraft: true, // development only — never ship this
+});
+```
+
+<Callout variant="info">
+Development snapshots still point card images at their original upstream URLs, because owned image hosting is not live yet.
+</Callout>
