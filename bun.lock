@@ -61,7 +61,7 @@
         "zod": "^4.1.0",
       },
       "peerDependencies": {
-        "@johto-ai/tcg-data": "^1.0.0",
+        "@johto-ai/tcg-data": "workspace:^",
       },
       "optionalPeers": [
         "@johto-ai/tcg-data",
@@ -71,7 +71,7 @@
       "name": "@johto-ai/tcg-data",
       "version": "0.0.0",
       "peerDependencies": {
-        "@johto-ai/tcg-client": "^1.0.0",
+        "@johto-ai/tcg-client": "workspace:^",
       },
       "optionalPeers": [
         "@johto-ai/tcg-client",

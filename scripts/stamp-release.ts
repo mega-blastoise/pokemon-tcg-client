@@ -10,6 +10,7 @@ export const PACKAGE_PATHS = {
   "@johto-ai/tcg-client": "packages/client",
   "@johto-ai/tcg-tools": "packages/tools",
   "@johto-ai/tcg-data": "packages/data",
+  "@johto-ai/decklist": "packages/decklist",
 } as const;
 type PackageName = keyof typeof PACKAGE_PATHS;
 type PackageManifest = Record<string, unknown> & {
@@ -18,20 +19,32 @@ type PackageManifest = Record<string, unknown> & {
   scripts?: Record<string, string>;
 };
 
-/** Accept only the selected stream's X.Y.Z tag; no prereleases or leading zeros. */
+// X.Y.Z with no leading zeros, optionally a pre-1.0 `-preview.N` (the only prerelease form).
+const VERSION =
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-preview\.(0|[1-9]\d*))?$/;
+
+/** Accept only the selected stream's X.Y.Z or 0.Y.Z-preview.N tag; no other prereleases or leading zeros. */
 export function parseReleaseTag(stream: ReleaseStream, tag: string): string {
   const prefix = stream === "code" ? "tcg/v" : "tcg/data-v";
   const version = tag.startsWith(prefix) ? tag.slice(prefix.length) : "";
-  if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
-    throw new Error(`Expected ${prefix}X.Y.Z; received ${JSON.stringify(tag)}`);
+  const match = VERSION.exec(version);
+  if (!match || (match[4] !== undefined && match[1] !== "0")) {
+    throw new Error(
+      `Expected ${prefix}X.Y.Z or ${prefix}0.Y.Z-preview.N; received ${JSON.stringify(tag)}`,
+    );
   }
   return version;
+}
+
+/** Preview versions skip the 1.0 data-acceptance gates and publish locally under the `preview` dist-tag. */
+export function isPreview(version: string): boolean {
+  return version.includes("-preview.");
 }
 
 /** Return exactly the packages this tag is allowed to publish. */
 export function releasePackages(stream: ReleaseStream): PackageName[] {
   return stream === "code"
-    ? ["@johto-ai/tcg-client", "@johto-ai/tcg-tools"]
+    ? ["@johto-ai/tcg-client", "@johto-ai/tcg-tools", "@johto-ai/decklist"]
     : ["@johto-ai/tcg-data"];
 }
 
@@ -62,16 +75,13 @@ export function stampManifest(
     if (!dependencies) continue;
     for (const [name, range] of Object.entries(dependencies)) {
       if (!range.startsWith("workspace:")) continue;
-      if (!(name in PACKAGE_PATHS))
+      if (!Object.hasOwn(PACKAGE_PATHS, name))
         throw new Error(`Unknown workspace package ${name}`);
       // A code tag must not silently choose a version for the independent dataset.
       const target = releasePackages(stream).includes(name as PackageName)
         ? version
         : otherVersion;
-      if (
-        !target ||
-        !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(target)
-      ) {
+      if (!target || !VERSION.test(target)) {
         throw new Error(
           `${name} has an independent release stream; provide --other-version`,
         );

@@ -2,7 +2,8 @@ name: Release code
 
 on:
   push:
-    tags: [tcg/v*]
+    # Previews are published locally (docs/releases.md); only X.Y.Z tags release from CI.
+    tags: ["tcg/v*", "!tcg/v*-preview.*"]
 
 permissions:
   contents: read

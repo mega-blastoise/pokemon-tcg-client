@@ -1,9 +1,11 @@
 /** @module release_artifacts Prepares checked tarballs and publishes those same bytes after explicit approval. */
 import { createHash } from "node:crypto";
-import { cp, mkdir, readdir } from "node:fs/promises";
-import { basename, relative, resolve, sep } from "node:path";
+import { cp, mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import {
+  isPreview,
   parseReleaseTag,
   type ReleaseStream,
   releasePackages,
@@ -243,12 +245,16 @@ export async function verifyRelease(directory: string): Promise<ReleasePlan> {
           `Packed data differs from verified snapshot: ${file}; ${error.trim()}`,
         );
     }
-    await verifyUploads(resolve(directory, "snapshot/assets"));
+    await verifyUploads(
+      resolve(directory, "snapshot/assets"),
+      isPreview(plan.version),
+    );
   }
   return plan;
 }
 
-/** Match source/builder versions and hashes before trusting a release-eligible snapshot. */
+/** Match source/builder versions and hashes before trusting a release-eligible snapshot.
+ * A preview may carry an unapproved draft snapshot; its open issues stay in the packed manifest. */
 async function snapshotManifest(
   directory: string,
   plan: ReleasePlan,
@@ -259,9 +265,9 @@ async function snapshotManifest(
   if (
     manifest.schemaVersion !== 1 ||
     manifest.dataVersion !== plan.version ||
-    manifest.releaseReady !== true ||
     !Array.isArray(manifest.issues) ||
-    manifest.issues.length !== 0 ||
+    (!isPreview(plan.version) &&
+      (manifest.releaseReady !== true || manifest.issues.length !== 0)) ||
     manifest.source.repository !== plan.source?.repository ||
     manifest.source.commit !== plan.source?.commit ||
     manifest.builder.commit !== plan.builderCommit ||
@@ -297,12 +303,16 @@ async function snapshotManifest(
   return manifest;
 }
 
-/** Validate immutable keys and local hashes before any asset upload is attempted. */
-async function verifyUploads(directory: string): Promise<Upload[]> {
+/** Validate immutable keys and local hashes before any asset upload is attempted.
+ * Only a preview may ship without owned assets; it then keeps the source's upstream image URLs. */
+async function verifyUploads(
+  directory: string,
+  allowEmpty = false,
+): Promise<Upload[]> {
   const uploads = (await Bun.file(
     resolve(directory, "uploads.json"),
   ).json()) as Upload[];
-  if (!Array.isArray(uploads) || uploads.length === 0)
+  if (!Array.isArray(uploads) || (uploads.length === 0 && !allowEmpty))
     throw new Error("Owned asset upload inventory is missing/empty");
   const seen = new Set<string>();
   for (const entry of uploads) {
@@ -360,6 +370,33 @@ async function verifySourceIdentity(stream: ReleaseStream, tag: string) {
   return head;
 }
 
+/** Read the reviewed code/data version pairing; this stream's entry must equal its tag.
+ * Sibling `workspace:` ranges are stamped from the other stream's entry. */
+export async function readPairing(
+  root: string,
+  stream: ReleaseStream,
+  version: string,
+): Promise<string> {
+  const pairing = (await Bun.file(
+    resolve(root, "release-pairing.json"),
+  ).json()) as Partial<Record<ReleaseStream, string>>;
+  const other: ReleaseStream = stream === "code" ? "data" : "code";
+  if (pairing[stream] !== version)
+    throw new Error(
+      `release-pairing.json ${stream} is ${JSON.stringify(pairing[stream])}; commit ${version} there before tagging`,
+    );
+  const otherVersion = pairing[other];
+  if (
+    !otherVersion ||
+    parseReleaseTag(
+      other,
+      `${other === "code" ? "tcg/v" : "tcg/data-v"}${otherVersion}`,
+    ) !== otherVersion
+  )
+    throw new Error(`release-pairing.json ${other} must be a release version`);
+  return otherVersion;
+}
+
 /** Stage, stamp, pack, and hash local artifacts; this never publishes them. */
 async function prepare(options: {
   stream: ReleaseStream;
@@ -367,12 +404,13 @@ async function prepare(options: {
   output: string;
   source?: string;
   snapshot?: string;
-  otherVersion?: string;
   notes: string;
 }) {
   const root = process.cwd();
   const version = parseReleaseTag(options.stream, options.tag);
+  const preview = isPreview(version);
   const builderCommit = await verifySourceIdentity(options.stream, options.tag);
+  const otherVersion = await readPairing(root, options.stream, version);
   await mkdir(options.output, { recursive: true });
   // Everything the publish job needs is copied under this fresh handoff directory.
   const artifact = resolve(options.output, "artifact");
@@ -416,11 +454,12 @@ async function prepare(options: {
         resolve(options.source),
         "--snapshot",
         resolve(options.snapshot),
-        "--release-ready",
+        // A preview still proves source/snapshot parity; only the approval gates are skipped.
+        ...(preview ? [] : ["--release-ready"]),
       ],
       { timeoutMs: 600_000 },
     );
-    await verifyUploads(resolve(options.snapshot, "assets"));
+    await verifyUploads(resolve(options.snapshot, "assets"), preview);
     await cp(resolve(options.snapshot), resolve(artifact, "snapshot"), {
       recursive: true,
     });
@@ -431,7 +470,7 @@ async function prepare(options: {
     output: resolve(options.output, "staged"),
     stream: options.stream,
     tag: options.tag,
-    ...(options.otherVersion ? { otherVersion: options.otherVersion } : {}),
+    otherVersion,
   });
   if (options.stream === "data") {
     const dataPackage = staged[0];
@@ -633,12 +672,18 @@ async function publishAssets(directory: string) {
 /** Publish only verified archives; require the matching Actions identity and upload assets first. */
 async function publish(directory: string, execute: boolean) {
   const plan = await verifyRelease(directory);
+  const preview = isPreview(plan.version);
+  // npm requires a dist-tag for prereleases; previews must never move `latest`.
+  const distTag = preview ? ["--tag", "preview"] : [];
+  // Provenance needs a CI identity; local previews publish without it.
+  const provenance = preview ? [] : ["--provenance"];
   if (!execute) {
     console.log(
       JSON.stringify(
         {
           dryRun: true,
           tag: plan.tag,
+          preview,
           assetsFirst: plan.stream === "data",
           commands: plan.packages.map((item) => [
             "npm",
@@ -646,7 +691,8 @@ async function publish(directory: string, execute: boolean) {
             item.file,
             "--access",
             "public",
-            "--provenance",
+            ...provenance,
+            ...distTag,
             "--ignore-scripts",
           ]),
         },
@@ -656,7 +702,13 @@ async function publish(directory: string, execute: boolean) {
     );
     return;
   }
-  if (
+  // Previews are published from a maintainer machine with NPM_TOKEN; 1.0+ only from tag CI via OIDC.
+  if (preview) {
+    if (process.env.GITHUB_ACTIONS === "true")
+      throw new Error("Preview releases are published locally, not from CI");
+    if (!process.env.NPM_TOKEN)
+      throw new Error("Preview publication requires NPM_TOKEN");
+  } else if (
     process.env.GITHUB_ACTIONS !== "true" ||
     process.env.GITHUB_REF !== `refs/tags/${plan.tag}` ||
     process.env.GITHUB_SHA !== plan.builderCommit ||
@@ -673,9 +725,10 @@ async function publish(directory: string, execute: boolean) {
     .split(".")
     .map(Number);
   if (
-    ![major, minor, patch].every(Number.isInteger) ||
-    major < 11 ||
-    (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))
+    !preview &&
+    (![major, minor, patch].every(Number.isInteger) ||
+      major < 11 ||
+      (major === 11 && (minor < 5 || (minor === 5 && patch < 1))))
   )
     throw new Error("Trusted publishing requires npm >=11.5.1");
   // Identical published versions make retries safe; differing existing bytes stop the release.
@@ -707,25 +760,48 @@ async function publish(directory: string, execute: boolean) {
   }
   if (plan.stream === "data") {
     const manifest = await snapshotManifest(directory, plan);
-    if (
-      manifest.assets.origin?.replace(/\/$/, "") !==
-      process.env.ASSET_ORIGIN?.replace(/\/$/, "")
-    )
-      throw new Error("ASSET_ORIGIN disagrees with the validated snapshot");
-    await publishAssets(resolve(directory, "snapshot/assets"));
+    const uploads = await verifyUploads(
+      resolve(directory, "snapshot/assets"),
+      preview,
+    );
+    // A preview without owned assets has nothing to upload and references upstream images.
+    if (uploads.length > 0) {
+      if (
+        manifest.assets.origin?.replace(/\/$/, "") !==
+        process.env.ASSET_ORIGIN?.replace(/\/$/, "")
+      )
+        throw new Error("ASSET_ORIGIN disagrees with the validated snapshot");
+      await publishAssets(resolve(directory, "snapshot/assets"));
+    }
   }
-  for (const item of pending)
-    await command([
-      "npm",
-      "publish",
-      inside(directory, item.file),
-      "--registry",
-      REGISTRY,
-      "--access",
-      "public",
-      "--provenance",
-      "--ignore-scripts",
-    ]);
+  // The token stays in the environment: npm expands ${NPM_TOKEN} from this throwaway config.
+  const npmConfig = preview
+    ? await mkdtemp(join(tmpdir(), "tcg-preview-npmrc-"))
+    : undefined;
+  try {
+    const userconfig: string[] = [];
+    if (npmConfig) {
+      const file = join(npmConfig, ".npmrc");
+      await Bun.write(file, `//registry.npmjs.org/:_authToken=\${NPM_TOKEN}\n`);
+      userconfig.push("--userconfig", file);
+    }
+    for (const item of pending)
+      await command([
+        "npm",
+        "publish",
+        inside(directory, item.file),
+        "--registry",
+        REGISTRY,
+        "--access",
+        "public",
+        ...provenance,
+        ...distTag,
+        ...userconfig,
+        "--ignore-scripts",
+      ]);
+  } finally {
+    if (npmConfig) await rm(npmConfig, { recursive: true, force: true });
+  }
   console.log(
     `Published/verified ${plan.tag}; prior assets and snapshots were retained.`,
   );
@@ -744,7 +820,6 @@ if (import.meta.main) {
         snapshot: { type: "string" },
         directory: { type: "string" },
         notes: { type: "string", default: "docs/releases.md" },
-        "other-version": { type: "string" },
         write: { type: "boolean", default: false },
         execute: { type: "boolean", default: false },
       },
@@ -787,9 +862,6 @@ if (import.meta.main) {
           notes: values.notes,
           ...(values.source ? { source: values.source } : {}),
           ...(values.snapshot ? { snapshot: values.snapshot } : {}),
-          ...(values["other-version"]
-            ? { otherVersion: values["other-version"] }
-            : {}),
         });
     } else if (
       (action === "verify" || action === "publish") &&
