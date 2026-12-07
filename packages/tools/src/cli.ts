@@ -188,6 +188,8 @@ export async function main(args: string[]): Promise<number> {
             baseline: await baseline(),
             outputDir: required("output"),
             allowNetwork: values.acquire,
+            onUnavailable: (url, status) =>
+              console.error(`Unavailable upstream (HTTP ${status}): ${url}`),
             ...(values["asset-origin"]
               ? { origin: values["asset-origin"] }
               : {}),

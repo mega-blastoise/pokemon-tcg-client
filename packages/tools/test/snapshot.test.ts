@@ -513,6 +513,49 @@ describe("explicit content-addressed asset preparation", () => {
     expect(invalid.review.approved).toBe(false);
     expect(invalid.missing).toHaveLength(2);
   });
+  test("skips provider images that are gone (404/410) and keeps them missing", async () => {
+    const { root, baseline } = await fixture();
+    const card = baseline.cards[0];
+    const set = baseline.sets[0];
+    if (!card || !set) throw new Error("Fixture records missing");
+    const urls = [
+      "https://images.example.test/a.png",
+      "https://images.example.test/b.png",
+      "https://images.example.test/c.png",
+    ];
+    card.images = { small: urls[0] as string, large: urls[1] as string };
+    set.images = { symbol: urls[0] as string, logo: urls[2] as string };
+    const calls: string[] = [];
+    const unavailable: [string, number][] = [];
+    const assets = await prepareAssets({
+      baseline,
+      outputDir: root,
+      origin: "https://cards.example.test",
+      allowNetwork: true,
+      onUnavailable: (url, status) => unavailable.push([url, status]),
+      fetch: (async (url: string | URL | Request) => {
+        calls.push(String(url));
+        if (String(url).endsWith("/a.png"))
+          return new Response("Not Found", { status: 404 });
+        if (String(url).endsWith("/b.png"))
+          return new Response("Gone", { status: 410 });
+        return new Response(png);
+      }) as unknown as typeof fetch,
+    });
+    expect(calls).toEqual(urls);
+    expect(unavailable).toEqual([
+      [urls[0] as string, 404],
+      [urls[1] as string, 410],
+    ]);
+    expect(assets.entries.map((entry) => entry.sourceUrl)).toEqual([
+      urls[2] as string,
+    ]);
+    expect(assets.missing).toEqual(urls.slice(0, 2));
+    const saved = parseAssetManifest(
+      await Bun.file(join(root, "assets/manifest.json")).json(),
+    );
+    expect(saved.missing).toEqual(urls.slice(0, 2));
+  });
   test("does not fetch by default; verifies acquisition/publication bytes without approving review", async () => {
     const { root, baseline } = await fixture();
     let calls = 0;
