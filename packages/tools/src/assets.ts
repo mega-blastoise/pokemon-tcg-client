@@ -265,6 +265,8 @@ export async function prepareAssets(options: {
   origin?: string;
   fetch?: typeof fetch;
   allowNetwork?: boolean;
+  /** Called for each source URL the provider reports as gone (404/410); it stays in `missing`. */
+  onUnavailable?: (sourceUrl: string, status: number) => void;
 }): Promise<AssetManifest> {
   const directory = join(options.outputDir, "assets");
   mkdirSync(directory, { recursive: true });
@@ -335,12 +337,18 @@ export async function prepareAssets(options: {
         const url = new URL(sourceUrl);
         if (url.protocol !== "https:")
           throw new Error(`Refusing non-HTTPS source image ${sourceUrl}`);
-        const bytes = await imageResponse(
-          await (options.fetch ?? fetch)(sourceUrl, {
-            signal: AbortSignal.timeout(30_000),
-          }),
-          sourceUrl,
-        );
+        const response = await (options.fetch ?? fetch)(sourceUrl, {
+          signal: AbortSignal.timeout(30_000),
+        });
+        // A provider URL that is permanently gone cannot be acquired by retrying. Leave
+        // it in `missing` (so readiness still reports it) and keep acquiring the rest;
+        // any other failure still stops the run so transient errors never drop images.
+        if (response.status === 404 || response.status === 410) {
+          await response.body?.cancel();
+          options.onUnavailable?.(sourceUrl, response.status);
+          continue;
+        }
+        const bytes = await imageResponse(response, sourceUrl);
         const format = imageFormat(bytes);
         const hash = sha256(bytes);
         // Multiple source URLs with identical bytes share one immutable local/upload object.
