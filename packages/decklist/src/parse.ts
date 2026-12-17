@@ -30,7 +30,7 @@ export interface ParsedDecklist {
 
 // "4 Ethan's Cyndaquil DRI 32" — quantity, name, set code, collector number.
 const PTCGL_LINE =
-  /^\s*(\d+)\s+(.+?)\s+([A-Za-z][A-Za-z0-9-]{1,6})\s+([A-Za-z]{0,3}\d+[A-Za-z]?)\s*$/;
+  /^\s*(\d+)\s+(.+?)\s+((?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9-]{1,6})\s+([A-Za-z]{0,3}\d+[A-Za-z]?)\s*$/;
 // Section header counts are line counts in some exports, so they are not checked.
 const PTCGL_SECTION = /^\s*(pok[eé]mon|trainer|energy)\s*:\s*\d+/i;
 const PTCGL_TOTAL = /^\s*total\s+cards\s*:/i;

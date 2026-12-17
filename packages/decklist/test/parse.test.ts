@@ -28,6 +28,17 @@ describe("parsePtcgl", () => {
     ]);
   });
 
+  test("keeps set codes that start with a digit (30C) and names with digits", () => {
+    const lines = parsePtcgl(
+      "Pokémon: 2\n1 Charizard 30C 4\n1 Mew ex 30C 66\n\nTrainer: 1\n2 Pokégear 3.0 BLK 84\n",
+    );
+    expect(lines.map((l) => [l.name, l.setCode, l.number])).toEqual([
+      ["Charizard", "30C", "4"],
+      ["Mew ex", "30C", "66"],
+      ["Pokégear 3.0", "BLK", "84"],
+    ]);
+  });
+
   test("every generated fixture totals what its header says", () => {
     for (const f of readdirSync(join(FIXTURES, "ptcgl")).filter((f) =>
       f.endsWith(".txt"),
