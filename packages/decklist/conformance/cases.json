@@ -1,0 +1,139 @@
+{
+  "$comment": "Shared decklist-resolution contract. Every implementation (this package, deckvault's Rust import_decklist) must parse each one-card list and resolve its card line to the expected card. cardId null means the line resolves by name only; \"*\" means any printing (basic Energy). Names compare after accent/apostrophe folding. Snapshot: @johto-ai/tcg-data 0.1.0-preview.2.",
+  "version": 1,
+  "snapshot": "0.1.0-preview.2",
+  "cases": [
+    {
+      "id": "30c-shared-number-main",
+      "list": "Pokémon: 1\n1 Illumise 30C 4",
+      "cardId": "me55-4",
+      "name": "Illumise"
+    },
+    {
+      "id": "30c-shared-number-classic",
+      "list": "Pokémon: 1\n1 Charizard 30C 4",
+      "cardId": "me55c-4",
+      "name": "Charizard"
+    },
+    {
+      "id": "30c-shared-number-100-main",
+      "list": "Pokémon: 1\n1 Yveltal 30C 100",
+      "cardId": "me55-100",
+      "name": "Yveltal"
+    },
+    {
+      "id": "30c-shared-number-100-classic",
+      "list": "Pokémon: 1\n1 Darkrai & Cresselia LEGEND 30C 100",
+      "cardId": "me55c-100",
+      "name": "Darkrai & Cresselia LEGEND"
+    },
+    {
+      "id": "cel-main",
+      "list": "Pokémon: 1\n1 Lunala CEL 15",
+      "cardId": "cel25-15",
+      "name": "Lunala"
+    },
+    {
+      "id": "asr-trainer-gallery",
+      "list": "Pokémon: 1\n1 Wyrdeer ASR TG06",
+      "cardId": "swsh10tg-TG06",
+      "name": "Wyrdeer"
+    },
+    {
+      "id": "brs-trainer-gallery",
+      "list": "Pokémon: 1\n1 Dusknoir BRS TG06",
+      "cardId": "swsh9tg-TG06",
+      "name": "Dusknoir"
+    },
+    {
+      "id": "crz-galarian-gallery",
+      "list": "Pokémon: 1\n1 Manaphy CRZ GG06",
+      "cardId": "swsh12pt5gg-GG06",
+      "name": "Manaphy"
+    },
+    {
+      "id": "hif-shiny-vault",
+      "list": "Pokémon: 1\n1 Xurkitree HIF SV14",
+      "cardId": "sma-SV14",
+      "name": "Xurkitree"
+    },
+    {
+      "id": "lor-trainer-gallery",
+      "list": "Pokémon: 1\n1 Gengar LOR TG06",
+      "cardId": "swsh11tg-TG06",
+      "name": "Gengar"
+    },
+    {
+      "id": "shf-shiny-vault",
+      "list": "Pokémon: 1\n1 Rillaboom SHF SV006",
+      "cardId": "swsh45sv-SV006",
+      "name": "Rillaboom"
+    },
+    {
+      "id": "sit-trainer-gallery",
+      "list": "Pokémon: 1\n1 Malamar SIT TG06",
+      "cardId": "swsh12tg-TG06",
+      "name": "Malamar"
+    },
+    {
+      "id": "promo-alias",
+      "list": "Pokémon: 1\n1 Pecharunt SVP 149",
+      "cardId": "svp-149",
+      "name": "Pecharunt"
+    },
+    {
+      "id": "promo-canonical",
+      "list": "Pokémon: 1\n1 Pikachu with Grey Felt Hat PR-SV 85",
+      "cardId": "svp-85",
+      "name": "Pikachu with Grey Felt Hat"
+    },
+    {
+      "id": "rk9-printing",
+      "list": "Pokemon (1)\n1 Munkidori TWM-95 : H",
+      "cardId": "sv6-95",
+      "name": "Munkidori"
+    },
+    {
+      "id": "accent-folded",
+      "list": "Trainer: 3\n3 Poke Pad POR 81",
+      "cardId": "me3-81",
+      "name": "Poké Pad"
+    },
+    {
+      "id": "digits-in-name",
+      "list": "Trainer: 2\n2 Pokégear 3.0 BLK 84",
+      "cardId": "zsv10pt5-84",
+      "name": "Pokégear 3.0"
+    },
+    {
+      "id": "name-only",
+      "list": "Pokemon (0)\nTrainer (4)\n4 Ultra Ball",
+      "cardId": null,
+      "name": "Ultra Ball"
+    },
+    {
+      "id": "energy-symbol-unknown-set",
+      "list": "Energy: 6\n6 Basic {R} Energy MEE 2",
+      "cardId": "*",
+      "name": "Basic Fire Energy"
+    },
+    {
+      "id": "energy-rk9-tag",
+      "list": "Pokemon (0)\nEnergy (4)\n4 Psychic Energy - Basic",
+      "cardId": "*",
+      "name": "Basic Psychic Energy"
+    },
+    {
+      "id": "printing-missing",
+      "list": "Pokémon: 1\n1 Pecharunt PR-SV 999",
+      "cardId": null,
+      "name": "Pecharunt"
+    },
+    {
+      "id": "unknown-set-code",
+      "list": "Pokémon: 1\n1 Munkidori ZZZ 95",
+      "cardId": null,
+      "name": "Munkidori"
+    }
+  ]
+}

@@ -7,8 +7,10 @@ export {
   type ParsedDecklist,
   parseDecklist,
   parsePtcgl,
+  parsePtcglLine,
   parseRk9,
   type Section,
+  type UnparsedLine,
 } from "./parse.js";
 export {
   type Catalog,

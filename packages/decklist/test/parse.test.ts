@@ -7,6 +7,7 @@ import {
   foldName,
   parseDecklist,
   parsePtcgl,
+  parsePtcglLine,
   parseRk9,
 } from "../src/index";
 
@@ -26,6 +27,42 @@ describe("parsePtcgl", () => {
       [4, "Ultra Ball", "MEG", "131", "trainer"],
       [8, "Basic {D} Energy", "SVE", "7", "energy"],
     ]);
+  });
+
+  test("keeps set codes that start with a digit (30C) and names with digits", () => {
+    const lines = parsePtcgl(
+      "Pokémon: 2\n1 Charizard 30C 4\n1 Mew ex 30C 66\n\nTrainer: 1\n2 Pokégear 3.0 BLK 84\n",
+    );
+    expect(lines.map((l) => [l.name, l.setCode, l.number])).toEqual([
+      ["Charizard", "30C", "4"],
+      ["Mew ex", "30C", "66"],
+      ["Pokégear 3.0", "BLK", "84"],
+    ]);
+  });
+
+  test("keeps name-only lines and reports, never drops, what it cannot read", () => {
+    const parsed = parseDecklist(
+      "Trainer: 2\n4 Ultra Ball\nnot a card line\n2 Boss's Orders PAL 172\n\nTotal Cards: 6",
+    );
+    expect(parsed.lines.map((l) => [l.name, l.setCode, l.section])).toEqual([
+      ["Ultra Ball", null, "trainer"],
+      ["Boss's Orders", "PAL", "trainer"],
+    ]);
+    expect(parsed.unparsed).toEqual([{ line: 3, raw: "not a card line" }]);
+  });
+
+  test("parsePtcglLine reads one line and rejects headers", () => {
+    expect(parsePtcglLine("1 Mew ex 30C 66", "pokemon")).toMatchObject({
+      quantity: 1,
+      name: "Mew ex",
+      setCode: "30C",
+      number: "66",
+      section: "pokemon",
+    });
+    expect(parsePtcglLine("4 Rare Candy")?.setCode).toBeNull();
+    expect(parsePtcglLine("Pokémon: 13")).toBeNull();
+    expect(parsePtcglLine("Total Cards: 60")).toBeNull();
+    expect(parsePtcglLine("Mew ex 30C 66")).toBeNull();
   });
 
   test("every generated fixture totals what its header says", () => {
@@ -67,10 +104,11 @@ describe("RK9", () => {
     ]);
   });
 
-  test("every real RK9 fixture parses to 60 cards", () => {
+  test("every real RK9 fixture parses to 60 cards with nothing unread", () => {
     for (const f of readdirSync(join(FIXTURES, "rk9"))) {
       const parsed = parseDecklist(read(`rk9/${f}`));
       expect(parsed.format).toBe("rk9");
+      expect(parsed.unparsed).toEqual([]);
       expect(parsed.lines.reduce((n, l) => n + l.quantity, 0)).toBe(60);
     }
   });
