@@ -73,13 +73,12 @@ Optional: `extract` (local Ollama) produces draft printed fields for missing tex
 ```json
 {
   "repository": "mega-blastoise/pokemon-tcg-data",
-  "commit": "39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11",
-  "baselineCommit": "39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11",
-  "assetBundle": { "runId": 0, "artifactId": 0, "manifestSha256": "…" }
+  "commit": "90f27d0e14cefe48ccb2b8922a7a356b2fcf0072",
+  "baselineCommit": "39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11"
 }
 ```
 
-`assetBundle` is optional and release-only; see [Releases](/operations/releases). `baselineCommit` is frozen in code as `INITIAL_BASELINE_COMMIT` for the canonical repository and cannot be redefined.
+`commit` moves forward as sets are added (here, Delta Reign for data preview.3); `baselineCommit` doesn't. A 1.0 data release also needs `"assetBundle": { "runId", "artifactId", "manifestSha256" }`; see [Releases](/operations/releases). `baselineCommit` is frozen in code as `INITIAL_BASELINE_COMMIT` for the canonical repository and cannot be redefined.
 
 ## Exit codes
 

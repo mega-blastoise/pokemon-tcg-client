@@ -11,7 +11,7 @@ Check case-sensitive filters. `type`, `subtype`, `rarity`, and `regulationMark` 
 
 ## "This snapshot is a draft; pass allowDraft explicitly"
 
-You are opening a locally built, unreviewed snapshot. Pass `allowDraft: true` for development, or use a published `@johto-ai/tcg-data` release.
+You are opening a draft: a locally built snapshot, or a `@johto-ai/tcg-data` preview, whose catalog review isn't finished. Pass `allowDraft: true`. Until 1.0, every published data version is a preview.
 
 ## `DATA_PACKAGE_MISSING` on Bun or Node
 
@@ -51,7 +51,7 @@ Upgrade `@johto-ai/tcg-data` when a new release ships, then create a new client.
 
 ## Is it safe to cache image URLs forever?
 
-Yes, for released snapshots: image URLs are content-addressed and immutable.
+Yes, for URLs on the project's own image host (`…cloudfront.net/assets/sha256/…`): they are content-addressed and immutable. A few images still point at upstream hosts (see [Images](/guides/data-caveats#images)); don't assume those never change.
 
 ## Does search block my server?
 

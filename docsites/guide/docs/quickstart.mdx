@@ -7,10 +7,10 @@ description: Create a client, look up a card, search, iterate, and close — on 
 
 <Steps>
   <Step title="Install">
-    `bun add @johto-ai/tcg-client @johto-ai/tcg-data` (Bun or Node). Browsers need only the client.
+    `bun add @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview` (Bun or Node). Browsers need only the client.
   </Step>
   <Step title="Create a client">
-    `await PokemonTCGClient.createClientAsync(options)` validates the snapshot before returning.
+    `await PokemonTCGClient.createClientAsync(options)` validates the snapshot before returning. Until 1.0, pass `{ allowDraft: true }`: preview data is a draft.
   </Step>
   <Step title="Query">
     Use `tcg.cards` and `tcg.sets`: `get`, `getMany`, `search` / `list`, and `iterate`.

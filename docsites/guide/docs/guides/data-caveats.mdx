@@ -40,7 +40,7 @@ card.images; // { small: string | null, large: string | null }
 set.images;  // { symbol: string | null, logo: string | null }
 ```
 
-In released snapshots, image URLs point at project-owned, immutable, content-addressed hosting. Each URL's bytes never change, so caching forever is safe. In current development snapshots they still point at their original upstream hosts.
+Most image URLs point at project-owned, immutable, content-addressed hosting (`https://…cloudfront.net/assets/sha256/<hash>.<ext>`). Each URL's bytes never change, so caching them forever is safe. In data `0.1.0-preview.3`, Delta Reign's images and 105 images that are gone upstream still use their original upstream URLs; 1.0 requires every image to be owned.
 
 Images are **not** included in the npm packages. Always handle `null`.
 

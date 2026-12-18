@@ -34,6 +34,7 @@ export default {
           path: "/guides/data-caveats",
           title: "Legality, Images & Data Caveats",
         },
+        { type: "page", path: "/guides/decklists", title: "Decklists" },
         { type: "page", path: "/guides/recipes", title: "Recipes" },
       ],
     },

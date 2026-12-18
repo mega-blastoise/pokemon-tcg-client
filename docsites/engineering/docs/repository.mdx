@@ -38,6 +38,12 @@ description: Layout, toolchain pins, build pipeline, and project conventions.
       </Dir>
       <File name="test-ingestion.test.ts, test-ollama.test.ts, test/snapshot.test.ts" />
     </Dir>
+    <Dir name="decklist">
+      <File name="src/parse.ts — TCG Live and RK9 text, unparsed-line reporting" />
+      <File name="src/resolve.ts — DecklistResolver against any client-shaped catalog" />
+      <File name="src/validate.ts / names.ts — Standard construction, name and set-code aliases" />
+      <File name="conformance/cases.json — resolution cases shared with deckvault" />
+    </Dir>
     <Dir name="agent">
       <File name="src/host.ts, mcp.ts, tools.ts, diagnostics.ts, protocol.ts, snapshot.ts" />
     </Dir>
@@ -51,8 +57,11 @@ description: Layout, toolchain pins, build pipeline, and project conventions.
     <File name="audit-baseline.ts — full-catalog parity (test:catalog)" />
     <File name="smoke.ts, smoke-browser.ts — packed tarball and Chromium smoke" />
     <File name="stamp-release.ts, release.ts — release staging and publishing" />
+    <File name="asset-ledger.ts — which sets' images are already uploaded" />
   </Dir>
-  <File name="tests/release.test.ts — release guard tests" />
+  <File name="tests/release.test.ts, asset-ledger.test.ts — release guard tests" />
+  <File name="assets-ledger.json — sets whose images are sealed in S3" />
+  <File name="release-pairing.json — code/data versions released together" />
   <File name="infra/assets.cfn.json — S3 + CloudFront OAC + OIDC role" />
   <File name=".github/workflows/ci.yml, release-code.yml, release-data.yml" />
   <File name="dataset-source.json — pinned fork commit (+ asset bundle pin)" />

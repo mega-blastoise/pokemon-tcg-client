@@ -52,21 +52,21 @@ await PokemonTCGClient.createClientAsync({ snapshot: manifest, databasePath: "./
 
 ## Release snapshots vs drafts
 
-Every manifest has `releaseReady`. Published `@johto-ai/tcg-data` releases are `true`. Locally built snapshots are drafts (`false`), and the client refuses them unless you opt in:
+Every manifest has `releaseReady`. From 1.0, published `@johto-ai/tcg-data` releases are `true`. Previews and locally built snapshots are drafts (`false`), and the client refuses them unless you opt in:
 
 ```ts
 await PokemonTCGClient.createClientAsync({ manifestPath, allowDraft: true });
 ```
 
-`allowDraft` is for development and maintenance only. It does not make a draft reviewed.
+`allowDraft` does not make a draft reviewed. Until 1.0 it is needed to use the published preview data; after 1.0 it is for development and maintenance only.
 
 ## Inspecting the active snapshot
 
 ```ts
 const { dataVersion, source, counts, releaseReady } = tcg.snapshot;
-// dataVersion: "1.0.0"
-// source: { repository: "mega-blastoise/pokemon-tcg-data", commit: "39a26a14…" }
-// counts: { sets: 176, cards: 20635 }
+// dataVersion: "0.1.0-preview.3"
+// source: { repository: "mega-blastoise/pokemon-tcg-data", commit: "90f27d0e…" }
+// counts: { sets: 177, cards: 20776 }
 ```
 
 Log `source.commit` alongside results you store. It fully identifies the data you saw. The full shape is in [SnapshotManifest](/reference/snapshot).

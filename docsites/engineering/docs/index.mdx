@@ -8,7 +8,7 @@ description: What this system is, how it is composed, and where to start reading
 This repository is a **small data platform**, not just an SDK. It turns a curated Git repository of Pokémon TCG card JSON into **immutable, hash-pinned snapshots**. It serves those snapshots through one typed client that behaves the same on Bun, Node.js, and browsers.
 
 <Callout variant="warning">
-**Status (Nov 2026):** the software is implemented and passes local checks, but **nothing has been published**. No npm packages, data release, owned image hosting, or reviewed catalog exist yet. [Status & Priorities](/assessment) covers what blocks the first release and which refactors are worth doing first.
+**Status (Dec 2026):** all four public packages are on npm as **previews** under the `preview` dist-tag. The latest are code `0.1.0-preview.2` and data `0.1.0-preview.3`: 177 sets and 20,776 cards, through Delta Reign. Preview data is a **draft** (`releaseReady: false`) because the catalog is not yet reviewed. Images for 176 sets are served from the owned CloudFront origin; Delta Reign's still point upstream. CI is green, including real-Chromium smoke and live GitHub CORS. No 1.0 exists. [Status & Priorities](/assessment) covers what still blocks it.
 </Callout>
 
 ## The system in one picture
@@ -43,6 +43,7 @@ This repository is a **small data platform**, not just an SDK. It turns a curate
 | `@johto-ai/tcg-client` | `packages/client` | Yes, code stream | Public model, Zod schemas, query semantics, Bun/Node/browser adapters |
 | `@johto-ai/tcg-data` | `packages/data` | Yes, data stream | SQLite file, `manifest.json`, and a tiny descriptor module |
 | `@johto-ai/tcg-tools` | `packages/tools` | Yes, code stream | Maintainer CLI: audit, build, verify, import, review, assets, Ollama |
+| `@johto-ai/decklist` | `packages/decklist` | Yes, code stream | Parse TCG Live and RK9 decklists, resolve them against a catalog, validate Standard construction |
 | `@johto-ai/tcg-agent` | `packages/agent` | No (private) | Claude-over-ACP host, MCP bridge, card tools, diagnostics suite |
 | `@johto-ai/tcg-chat` | `apps/cli` | No | Ink TUI on Bun and Node, for interactive verification |
 | `@johto-ai/tcg-chat-web` | `apps/web` | No | Bun server and React page that runs the **browser** client in the tab |
