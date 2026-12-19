@@ -52,7 +52,31 @@ bun scripts/release.ts prepare data --tag tcg/data-v0.1.0-preview.2 --source ../
 S3_BUCKET=... ASSET_ORIGIN=... NPM_TOKEN=... bun scripts/release.ts publish --directory .release/data-0.1.0-preview.2/artifact --execute
 ```
 
-The publish uploads every image, checks each one's bytes through CloudFront, and only then publishes to npm. An interrupted run can be repeated: images already in the bucket are verified and skipped. The snapshot and release directories each hold a full copy of the images (about 17 GB for preview.2), and the first upload ran for about six hours at 8 images at a time.
+The publish uploads only the images of sets that aren't yet in the [asset ledger](#asset-ledger), then publishes to npm. After it succeeds, commit the updated `assets-ledger.json` so the next release skips those sets. An interrupted run can be repeated: images already in the bucket are checked against their stored checksum and skipped.
+
+### Asset ledger
+
+Image keys are content-addressed and the bucket never overwrites or deletes them, so once a release has uploaded and verified a set's images, that set is sealed. `assets-ledger.json` records each sealed set: the release that sealed it, its number of distinct image keys, and a SHA-256 digest of its sorted keys. `last` names the sets the most recent release added.
+
+Each data release groups the snapshot's owned image URLs by set from its SQLite database and compares them with the ledger:
+
+- A set in the ledger with the same digest is skipped: its images are neither hashed, copied into the artifact, uploaded nor fetched.
+- A new set, or a sealed set whose images changed, is pending. Its images are uploaded with `If-None-Match: *` and their SHA-256, so S3 rejects wrong bytes and never overwrites. A key that already exists (an image shared with another set, or a retry) is checked against its stored checksum.
+- An image no set references is always pending.
+- A ledger recorded for a different `ASSET_ORIGIN` seals nothing.
+
+CloudFront delivery is checked with one image per pending set. `prepare` copies the committed ledger into the artifact (`assets-ledger.json`, covered by the artifact hash list), so `verify` and `publish` use the same decision. `publish --execute` writes the updated ledger to `assets-ledger.json` in the working directory (or `ASSET_LEDGER`); commit it through a normal PR. A release whose ledger is stale still works: the sets it re-uploads already exist and are only checksum-checked.
+
+The ledger was seeded from `tcg/data-v0.1.0-preview.3`, whose publish uploaded and checked every image through CloudFront (176 sets, 41,465 images). To seed or rebuild it from a data artifact that has already been published:
+
+```sh
+bun scripts/release.ts seal-assets --directory .release/data-0.1.0-preview.3/artifact          # dry run
+bun scripts/release.ts seal-assets --directory .release/data-0.1.0-preview.3/artifact --write
+```
+
+`seal-assets` trusts that artifact's publish; it does not contact S3.
+
+Before the ledger, every publish re-checked all ~41,500 images in S3 and downloaded each through CloudFront, and the snapshot and release directories each held a full 17 GB copy of the images. The first upload (preview.2) ran for about six hours, and preview.3's re-check took hours although no image was new. With the ledger, a release that adds one or two sets uploads a few hundred images.
 
 ## Before enabling publication
 
@@ -146,7 +170,7 @@ For data, accepted immutable assets are uploaded and checked before npm publicat
 ]
 ```
 
-An existing key must have matching SHA-256 checksum, metadata and MIME type. Missing objects are created with `If-None-Match: *`; concurrent creation is verified before proceeding. CloudFront response bytes are hashed against the accepted bytes. A mismatch or unavailable object stops the release before publishing a referencing npm dataset. Changed bytes receive a new key.
+Only keys of pending sets are uploaded (see [Asset ledger](#asset-ledger)); the artifact holds only their bytes. Missing objects are created with `If-None-Match: *` and an SHA-256 checksum that S3 checks; a key that already exists must have matching SHA-256 checksum, metadata and MIME type. One image per pending set is fetched through CloudFront and hashed against the accepted bytes. A mismatch or unavailable object stops the release before publishing a referencing npm dataset. Changed bytes receive a new key.
 
 The S3 bucket is private, versioned, and retained when the stack is replaced/deleted. OAC can read only `assets/*`; private `staging/` evidence is not served. The publisher role has no delete permission and requires conditional object creation. **Never use `aws s3 sync --delete` against this historical archive.** Published objects have a one-year immutable cache policy and permissive read-only CORS. No CloudFront invalidation is needed for new hash URLs. No lifecycle expiration or automatic garbage collection removes snapshot-referenced assets. Evidence expiry, access and archival are managed separately from public immutable assets.
 

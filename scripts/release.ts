@@ -5,6 +5,17 @@ import { tmpdir } from "node:os";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import {
+  type AssetLedger,
+  type AssetWork,
+  assetKeysBySet,
+  assetWork,
+  emptyLedger,
+  LEDGER_FILE,
+  readLedger,
+  sealSets,
+  writeLedger,
+} from "./asset-ledger.ts";
+import {
   isPreview,
   parseReleaseTag,
   type ReleaseStream,
@@ -245,9 +256,14 @@ export async function verifyRelease(directory: string): Promise<ReleasePlan> {
           `Packed data differs from verified snapshot: ${file}; ${error.trim()}`,
         );
     }
+    const { work } = await snapshotAssetWork(
+      resolve(directory, "snapshot"),
+      await artifactLedger(directory, plan),
+    );
     await verifyUploads(
       resolve(directory, "snapshot/assets"),
       isPreview(plan.version),
+      work.pendingKeys,
     );
   }
   return plan;
@@ -308,6 +324,8 @@ async function snapshotManifest(
 async function verifyUploads(
   directory: string,
   allowEmpty = false,
+  /** Hash only these keys' bytes; images of sealed sets are not in the artifact. */
+  only?: ReadonlySet<string>,
 ): Promise<Upload[]> {
   const uploads = (await Bun.file(
     resolve(directory, "uploads.json"),
@@ -326,10 +344,60 @@ async function verifyUploads(
     )
       throw new Error(`Invalid/duplicate asset inventory entry: ${entry.key}`);
     seen.add(entry.key);
+    if (only && !only.has(entry.key)) continue;
     if ((await digest(inside(directory, entry.file))) !== entry.sha256)
       throw new Error(`Asset bytes do not match hash: ${entry.key}`);
   }
   return uploads;
+}
+
+/** Split a data snapshot's uploads into sealed sets and pending keys using `ledger`. */
+async function snapshotAssetWork(
+  snapshot: string,
+  ledger: AssetLedger,
+  /** Group keys by set even when the ledger seals nothing (needed to seal sets). */
+  withGroups = false,
+): Promise<{
+  work: AssetWork;
+  groups: Map<string, string[]>;
+  origin: string | null;
+}> {
+  const manifest = (await Bun.file(
+    resolve(snapshot, "manifest.json"),
+  ).json()) as SnapshotManifest;
+  const uploads = (await Bun.file(
+    resolve(snapshot, "assets/uploads.json"),
+  ).json()) as Upload[];
+  const origin = manifest.assets.origin?.replace(/\/$/, "") ?? null;
+  // Without a usable ledger nothing is sealed, so the database need not be read.
+  const sealing =
+    origin !== null &&
+    ledger.origin === origin &&
+    Object.keys(ledger.sets).length > 0;
+  const groups =
+    origin && (sealing || withGroups)
+      ? assetKeysBySet(inside(snapshot, manifest.database.path), origin)
+      : new Map<string, string[]>();
+  return {
+    work: assetWork(
+      groups,
+      uploads.map((u) => u.key),
+      ledger,
+      origin,
+    ),
+    groups,
+    origin,
+  };
+}
+
+/** The ledger copied into a data artifact; artifacts without one seal nothing. */
+async function artifactLedger(
+  directory: string,
+  plan: ReleasePlan,
+): Promise<AssetLedger> {
+  return plan.files[LEDGER_FILE]
+    ? readLedger(inside(directory, LEDGER_FILE))
+    : emptyLedger();
 }
 
 /** Require a clean tagged checkout that belongs to the configured release branch. */
@@ -459,10 +527,24 @@ async function prepare(options: {
       ],
       { timeoutMs: 600_000 },
     );
-    await verifyUploads(resolve(options.snapshot, "assets"), preview);
-    await cp(resolve(options.snapshot), resolve(artifact, "snapshot"), {
+    // Sealed sets' images are already in the bucket: neither hashed nor copied again.
+    const ledger = await readLedger(resolve(root, LEDGER_FILE));
+    const snapshot = resolve(options.snapshot);
+    const { work } = await snapshotAssetWork(snapshot, ledger);
+    await verifyUploads(resolve(snapshot, "assets"), preview, work.pendingKeys);
+    const images = resolve(snapshot, "assets/sha256");
+    await cp(snapshot, resolve(artifact, "snapshot"), {
       recursive: true,
+      filter: (path) => {
+        const rel = relative(images, path);
+        if (!rel || rel.startsWith("..") || rel.includes(sep)) return true;
+        return work.pendingKeys.has(`assets/sha256/${rel}`);
+      },
     });
+    await writeLedger(resolve(artifact, LEDGER_FILE), ledger);
+    console.log(
+      `Assets: ${work.sealedSets.length} sealed sets skipped; ${work.pendingSets.length} pending sets, ${work.pendingKeys.size} images to upload`,
+    );
   }
   // Stamping edits copies, leaving the checked-out package versions unchanged.
   const staged = await stagePackages({
@@ -548,8 +630,15 @@ async function prepare(options: {
   console.log(`Validated release artifacts: ${artifact}`);
 }
 
-/** Create missing immutable objects and verify public bytes; never overwrite or delete assets. */
-async function publishAssets(directory: string) {
+/** Upload the pending images of new or changed sets; never overwrite or delete assets.
+ * Each object is created with `If-None-Match: *` and its SHA-256, so S3 rejects wrong
+ * bytes; a key that already exists is checked against its stored checksum instead.
+ * CloudFront delivery is spot-checked with one image per pending set. */
+export async function publishAssets(
+  directory: string,
+  pending: ReadonlySet<string>,
+  samples: readonly string[],
+) {
   const bucket = process.env.S3_BUCKET;
   const origin = process.env.ASSET_ORIGIN;
   if (
@@ -560,74 +649,61 @@ async function publishAssets(directory: string) {
     new URL(origin).pathname !== "/"
   )
     throw new Error("S3_BUCKET and HTTPS ASSET_ORIGIN are required");
-  const entries = await verifyUploads(directory);
-  /** For one key, verify existing S3 bytes or conditionally create them, then check CloudFront. */
-  const uploadAndVerify = async (entry: Upload) => {
+  const entries = (await verifyUploads(directory, false, pending)).filter(
+    (entry) => pending.has(entry.key),
+  );
+  const byKey = new Map(entries.map((entry) => [entry.key, entry]));
+  const upload = async (entry: Upload) => {
     // S3 checksum headers use base64; canonical asset keys keep the same digest in hex.
     const checksum = Buffer.from(entry.sha256, "hex").toString("base64");
-    // HEAD is read-only and reports the stored checksum/type before public delivery is tested.
-    const inspect = async () =>
-      command(
-        [
-          "aws",
-          "s3api",
-          "head-object",
-          "--bucket",
-          bucket,
-          "--key",
-          entry.key,
-          "--checksum-mode",
-          "ENABLED",
-          "--output",
-          "json",
-        ],
-        { allowFailure: true },
-      );
-    let existing = await inspect();
-    if (existing.exitCode !== 0) {
-      // S3 may hide a missing key behind 403 when ListBucket is prefix-restricted.
-      // A conditional create is safe in either case and will never overwrite it.
-      if (
-        !/\b(?:403|404|Forbidden|AccessDenied|NotFound|NoSuchKey)\b/.test(
-          existing.stderr,
-        )
-      )
-        throw new Error(`Cannot inspect ${entry.key}: ${existing.stderr}`);
-      const uploaded = await command(
-        [
-          "aws",
-          "s3api",
-          "put-object",
-          "--bucket",
-          bucket,
-          "--key",
-          entry.key,
-          "--body",
-          inside(directory, entry.file),
-          "--content-type",
-          entry.contentType,
-          "--cache-control",
-          "public, max-age=31536000, immutable",
-          "--checksum-algorithm",
-          "SHA256",
-          "--checksum-sha256",
-          checksum,
-          "--metadata",
-          `sha256=${entry.sha256}`,
-          "--if-none-match",
-          "*",
-        ],
-        { allowFailure: true },
-      );
-      if (
-        uploaded.exitCode !== 0 &&
-        !/\b(?:412|PreconditionFailed)\b/.test(uploaded.stderr)
-      )
-        throw new Error(`Asset upload failed: ${uploaded.stderr}`);
-      existing = await inspect();
-    }
+    const created = await command(
+      [
+        "aws",
+        "s3api",
+        "put-object",
+        "--bucket",
+        bucket,
+        "--key",
+        entry.key,
+        "--body",
+        inside(directory, entry.file),
+        "--content-type",
+        entry.contentType,
+        "--cache-control",
+        "public, max-age=31536000, immutable",
+        "--checksum-algorithm",
+        "SHA256",
+        "--checksum-sha256",
+        checksum,
+        "--metadata",
+        `sha256=${entry.sha256}`,
+        "--if-none-match",
+        "*",
+      ],
+      { allowFailure: true },
+    );
+    if (created.exitCode === 0) return "created";
+    if (!/\b(?:412|PreconditionFailed)\b/.test(created.stderr))
+      throw new Error(`Asset upload failed: ${entry.key}: ${created.stderr}`);
+    // Already there (an earlier run or a shared image): its stored bytes must match.
+    const existing = await command(
+      [
+        "aws",
+        "s3api",
+        "head-object",
+        "--bucket",
+        bucket,
+        "--key",
+        entry.key,
+        "--checksum-mode",
+        "ENABLED",
+        "--output",
+        "json",
+      ],
+      { allowFailure: true },
+    );
     if (existing.exitCode !== 0)
-      throw new Error(`Cannot verify uploaded asset: ${entry.key}`);
+      throw new Error(`Cannot verify existing asset: ${entry.key}`);
     const metadata = JSON.parse(existing.stdout) as {
       ChecksumSHA256?: string;
       ContentType?: string;
@@ -639,7 +715,23 @@ async function publishAssets(directory: string) {
       metadata.Metadata?.sha256 !== entry.sha256
     )
       throw new Error(`Existing immutable asset differs: ${entry.key}`);
-    // New objects can take time to become visible at the edge; every success still needs a hash check.
+    return "existing";
+  };
+  let created = 0;
+  let done = 0;
+  const queue = [...entries];
+  const worker = async () => {
+    for (let entry = queue.shift(); entry; entry = queue.shift()) {
+      if ((await upload(entry)) === "created") created++;
+      if (++done % 500 === 0)
+        console.log(`Assets: ${done}/${entries.length} uploaded or present`);
+    }
+  };
+  await Promise.all(Array.from({ length: 16 }, worker));
+  // New objects can take time to become visible at the edge.
+  for (const key of samples) {
+    const entry = byKey.get(key);
+    if (!entry) continue;
     let verified = false;
     for (let attempt = 0; attempt < 5 && !verified; attempt++) {
       const response = await fetch(new URL(entry.key, origin), {
@@ -663,10 +755,10 @@ async function publishAssets(directory: string) {
     }
     if (!verified)
       throw new Error(`CloudFront asset unavailable: ${entry.key}`);
-  };
-  // Bound network/process concurrency while keeping a complete first release practical.
-  for (let start = 0; start < entries.length; start += 8)
-    await Promise.all(entries.slice(start, start + 8).map(uploadAndVerify));
+  }
+  console.log(
+    `Assets: ${created} created, ${entries.length - created} already present; ${samples.length} checked through CloudFront`,
+  );
 }
 
 /** Publish only verified archives; require the matching Actions identity and upload assets first. */
@@ -760,9 +852,16 @@ async function publish(directory: string, execute: boolean) {
   }
   if (plan.stream === "data") {
     const manifest = await snapshotManifest(directory, plan);
+    const ledger = await artifactLedger(directory, plan);
+    const { work, groups, origin } = await snapshotAssetWork(
+      resolve(directory, "snapshot"),
+      ledger,
+      true,
+    );
     const uploads = await verifyUploads(
       resolve(directory, "snapshot/assets"),
       preview,
+      work.pendingKeys,
     );
     // A preview without owned assets has nothing to upload and references upstream images.
     if (uploads.length > 0) {
@@ -771,7 +870,34 @@ async function publish(directory: string, execute: boolean) {
         process.env.ASSET_ORIGIN?.replace(/\/$/, "")
       )
         throw new Error("ASSET_ORIGIN disagrees with the validated snapshot");
-      await publishAssets(resolve(directory, "snapshot/assets"));
+      console.log(
+        `Assets: ${work.sealedSets.length} sealed sets skipped; uploading ${work.pendingKeys.size} images for ${work.pendingSets.length} sets`,
+      );
+      if (work.pendingKeys.size > 0) {
+        // One image per pending set, plus one image no set references, if any.
+        const assigned = new Set([...groups.values()].flat());
+        const samples = [
+          ...work.pendingSets.map((id) => groups.get(id)?.[0]),
+          [...work.pendingKeys].find((key) => !assigned.has(key)),
+        ].filter((key): key is string => !!key && work.pendingKeys.has(key));
+        await publishAssets(
+          resolve(directory, "snapshot/assets"),
+          work.pendingKeys,
+          samples,
+        );
+      }
+      // Record the newly uploaded sets so the next release skips them; commit this file.
+      if (origin && work.pendingSets.length > 0) {
+        const path = resolve(process.env.ASSET_LEDGER ?? LEDGER_FILE);
+        const current = await readLedger(path);
+        await writeLedger(
+          path,
+          sealSets(current, groups, work.pendingSets, plan.tag, origin),
+        );
+        console.log(
+          `Sealed ${work.pendingSets.length} sets in ${path}; commit it so the next release skips them`,
+        );
+      }
     }
   }
   // The token stays in the environment: npm expands ${NPM_TOKEN} from this throwaway config.
@@ -872,9 +998,37 @@ if (import.meta.main) {
       if (action === "verify")
         console.log(JSON.stringify(await verifyRelease(directory), null, 2));
       else await publish(directory, values.execute);
+    } else if (
+      action === "seal-assets" &&
+      values.directory &&
+      positionals.length === 1
+    ) {
+      // Seeds the ledger from a data artifact whose publish already uploaded and
+      // verified every image; it does not contact S3.
+      const directory = resolve(values.directory);
+      const plan = await verifyRelease(directory);
+      if (plan.stream !== "data") throw new Error("Not a data artifact");
+      const { groups, origin } = await snapshotAssetWork(
+        resolve(directory, "snapshot"),
+        emptyLedger(),
+        true,
+      );
+      if (!origin) throw new Error("Snapshot has no owned asset origin");
+      const path = resolve(process.env.ASSET_LEDGER ?? LEDGER_FILE);
+      const next = sealSets(
+        await readLedger(path),
+        groups,
+        [...groups.keys()],
+        plan.tag,
+        origin,
+      );
+      if (values.write) await writeLedger(path, next);
+      console.log(
+        `${values.write ? "Sealed" : "Would seal (dry run; add --write)"} ${groups.size} sets from ${plan.tag} in ${path}`,
+      );
     } else
       throw new Error(
-        "Usage: release.ts prepare|verify|publish (preparation/publication are dry runs unless --write/--execute)",
+        "Usage: release.ts prepare|verify|publish|seal-assets (preparation, publication and sealing are dry runs unless --write/--execute)",
       );
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

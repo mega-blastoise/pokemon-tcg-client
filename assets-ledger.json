@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "origin": "https://d2kesyvtrjuwhe.cloudfront.net",
+  "sets": {
+    "base1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 206,
+      "digest": "0f76743759ea0aea1e73b03f3974b3cbf1c9f4c7eadc7bebbe7153abafba0cde"
+    },
+    "base2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 130,
+      "digest": "aac35e0d9eb9210b97bd2a1df96ee0833bceb1d01d939a7efe7bc5038c94bc3f"
+    },
+    "base3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 126,
+      "digest": "ac9f0335c85972c8a41f0df53037ac7aaeda67b86369947e19db9bf9f4dca3ef"
+    },
+    "base4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 262,
+      "digest": "904a8e026581fb3b0e2ae94e5b3f17440c1bc5e2b964dc5a5cba55f8deb5d6d5"
+    },
+    "base5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 168,
+      "digest": "a7044c3b7effa8573e33428129002ed4bd31516f69b1f72b262c60044c6c533b"
+    },
+    "base6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 222,
+      "digest": "7148359fb282c3db4bf13551093f05b1176df0f1d0c28bdd584b3cf0700172d5"
+    },
+    "basep": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 108,
+      "digest": "74b3447b83459d871806fa67bfcd2e7c2880ce815d3e9895fcbe19eebef47f18"
+    },
+    "bp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 20,
+      "digest": "9a0e0b6d6dd40a7fbb47eae67710e88249e02d89e6430d296b85d8d909621551"
+    },
+    "bw1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 232,
+      "digest": "6fb596e3633873ee8698c23b0ac45e5d5e6b18c19077fce7427cd8dc630bbf6e"
+    },
+    "bw10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 212,
+      "digest": "895f63955a23f9cf90b59b6a3f2f2d7dc319293002bd31519266ef89d525206f"
+    },
+    "bw11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 282,
+      "digest": "c8474fb34ffd1662211a0b69ff3b4cb81266e455e99567048247353b7239a10a"
+    },
+    "bw2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 198,
+      "digest": "b5ff833f3fbbb5d08e69f75d3cf4ca538e162673ead3f64da622902d33efc76b"
+    },
+    "bw3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 206,
+      "digest": "a4c16d430fb3d7988cec94ee893eec34b617804eecfe30f933e8be4f888d7442"
+    },
+    "bw4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 208,
+      "digest": "cd81097a1441b4e08ccc9e492f63167f8fe07aaa88f89eadabb4bf9031cea1bc"
+    },
+    "bw5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 224,
+      "digest": "bb99d49c10001bc03376d19a6a1885172cfb96346eddca4de1a28b99da21b123"
+    },
+    "bw6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 258,
+      "digest": "10b73b3e5d9eac09e9d75d95905c5de0adaa4b0799870aaf798318fc910dc58d"
+    },
+    "bw7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 308,
+      "digest": "d25fb0dc71122f4b7ed43808313ced4fc553ebf7afe39977be65a9ed5613f980"
+    },
+    "bw8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 278,
+      "digest": "970ef1c242fa69eb974f8f1af359045c72be16a9228fd6f4d943b1f1c707ac22"
+    },
+    "bw9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 246,
+      "digest": "68ab59751959b3aa1d390d1492355068ceb1dd21f9f3344497fdda85d18e5b1c"
+    },
+    "bwp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 204,
+      "digest": "4c71457aed444a252aacda835535617a336f91bf84e6a9236f4cdf9bfc51367e"
+    },
+    "cel25": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 52,
+      "digest": "ba25ec5022a454e3f942a2e07a144061a46b6b8526c2f46776913335e7d8bff0"
+    },
+    "cel25c": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 52,
+      "digest": "43d01a3285eaed9e26014d226b58017d0030d8dfc1d75d0714098b45722158af"
+    },
+    "col1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 214,
+      "digest": "a86ece20ce239382d2233990691eb19b72dbf091d399b3ff672f2803c2617e2c"
+    },
+    "dc1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 70,
+      "digest": "4a8eddd7e766e8e019922a806494f811e2fec161afcdf7bb6ac4c4f39141415f"
+    },
+    "det1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 38,
+      "digest": "94b8291c3f20427de9c40cc2062be50d543fb45bc612ab7028a5c69b27fabb2a"
+    },
+    "dp1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 262,
+      "digest": "c4efbad8bccce134dde9c962280cda53702a7d018b83d3783c062e50b7e2dcc4"
+    },
+    "dp2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 250,
+      "digest": "b696b488d4cfc0c3fc7163d3b99197f275592ac3b041bf8094b1e946a28b6575"
+    },
+    "dp3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 266,
+      "digest": "cff9f636715801880f31c1f5b656b09d61dfbebff8d91d89e8599e6b2ce3ac6a"
+    },
+    "dp4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 214,
+      "digest": "82965dbb5b20baf6397b13dc75448a1d671e376e8bb6f020a6f09c9a0af6ceab"
+    },
+    "dp5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 202,
+      "digest": "a948a582527c34c060d768788eb0ec7c9557760a0ec4bfd23ada8158493ab73c"
+    },
+    "dp6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 294,
+      "digest": "85f24fad23aed1bc5cb6aa072a5b54c273b26fa3d1822cc9cfe0c9ad5c7e123f"
+    },
+    "dp7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 214,
+      "digest": "dd9b4f61142e30be69ea3977faa770b219001e9bee8fae1610825d4610df5780"
+    },
+    "dpp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 114,
+      "digest": "a7400246ae8a24044343ef816cc0fe53ebfb53447054cef514d1987e352f8ebd"
+    },
+    "dv1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 44,
+      "digest": "59e6ce1d8d32fffb5a993af40e9244ce589ec226d2f9479925abfc20f25f34c9"
+    },
+    "ecard1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 332,
+      "digest": "134246ce127b80ce67d524c3f1126dbf62190d3860fa134d101ede3707578427"
+    },
+    "ecard2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 365,
+      "digest": "567113d0a56ae12b5a1f2b28b481e1461f1ef04564b32a29ffb540eceac764db"
+    },
+    "ecard3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 366,
+      "digest": "7fd33c5217109f737283114cc7329b0e5a20816bf11f7a50cfc592f585dee21d"
+    },
+    "ex1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 220,
+      "digest": "b40f01b84f2f3a645caab91e99d060335a34f7d1937968ea3d002c4bce66117f"
+    },
+    "ex10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 292,
+      "digest": "22d9b53952495ef547e266d6fc5c12d4bbedd979cfd15eb7ac6fa3753af97e4d"
+    },
+    "ex11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 230,
+      "digest": "ee0bc95dba97c220601ad130d8bdf6285d57118baf797f8697a659d313ba5973"
+    },
+    "ex12": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 188,
+      "digest": "443dcbd26b1864d853120f5f70a7be2f09191e83e44a49f8dc1b7cbbae427a80"
+    },
+    "ex13": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 224,
+      "digest": "fb285841d3ffa427451b1b0aa506e6aefb705eda2daf76106309f5640e982398"
+    },
+    "ex14": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 202,
+      "digest": "0d7d94541cade4f12454f1a54351194d63a92165f6fbdcb8619d04fd27afbace"
+    },
+    "ex15": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 204,
+      "digest": "ef3a3d15d9bc88e1597150aea52f0a69956d556c1a13683dcae99f0a613d1871"
+    },
+    "ex16": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 218,
+      "digest": "501c6044aa1816015e23b833d10dd0f4585415f25f7481d59f00a8812843f7b4"
+    },
+    "ex2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 202,
+      "digest": "beabc98ae2bb40bed1ce81b864824159d70809d32870741c90785d3b3c1f9809"
+    },
+    "ex3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 202,
+      "digest": "a2394fe69767aee87524719167a0f4c851c20fabadf5ec831de6c0251141b89e"
+    },
+    "ex4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 196,
+      "digest": "d4bfed0dfc5c22c5870409ffebfe4afb8105353d4d81e632ee318aee83ab64b7"
+    },
+    "ex5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 205,
+      "digest": "dd19ad0f641ad588eb94031826f313132f922dce31805bc4f1f14d29282748e5"
+    },
+    "ex6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 234,
+      "digest": "6509784ba053ca8f8710ffc1fc23483d8019349aa8ed9f6ebd038d58a68ba39a"
+    },
+    "ex7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 224,
+      "digest": "f78a4a042101a620fe158a1555dae716f8d248e32ddf3f876386dd9562dd6087"
+    },
+    "ex8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 218,
+      "digest": "9fcb5d1ae7a225695868b2446603111d452a4ed4c16112d2c4d7e63f69e01550"
+    },
+    "ex9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 216,
+      "digest": "2f78f928b545ac476cb6a18b4083cff730c81983f2a40b8611be223966fdfcab"
+    },
+    "fut20": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 12,
+      "digest": "4c651858c1c74b7015df40f1828aaed598eec60b95fb764b196c98b6b6d6be0a"
+    },
+    "g1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 236,
+      "digest": "a201420d1a3b4676001d6d6190c638c16c49724858db31a732395c4264d7ec1f"
+    },
+    "gym1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 266,
+      "digest": "9193764aced950080cf437b1b6dabc78b81eb434d47b48fbe509e1e74fd38352"
+    },
+    "gym2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 266,
+      "digest": "64b8eb526e306152c291bd67d6872f4ef3fec7a7132e0730d2b54842456fc3a8"
+    },
+    "hgss1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 250,
+      "digest": "64b9d7f58b18480e5e5f5dee90f7de97378f72220148987278e8c1fc4696f2b0"
+    },
+    "hgss2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 194,
+      "digest": "0a879936645313a78eebb838cd9af7c5e15d71755076134d0a4020af9c4b5977"
+    },
+    "hgss3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 184,
+      "digest": "d0b55a008692ff289dc030a322039988a069137b25d0d8612e57eb0061844f2c"
+    },
+    "hgss4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 208,
+      "digest": "8bfcf8a975fa61faa6f301748340e8f9a7462d78362c5406f09a3e96a37f37b9"
+    },
+    "hsp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 50,
+      "digest": "bed28606a86fd8db7e900e5de276df28d705f2a81f052888c26f2f61443e3d75"
+    },
+    "mcd11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "e8570cf7b76c26468527f4b3f2471a2b4307d821dacc3185401e8a7decd0b9f2"
+    },
+    "mcd12": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "589b538e510b78cc5aa0779ba48e7f74342e3ad38a83073f85cb26b0375fe532"
+    },
+    "mcd14": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 2,
+      "digest": "b2a0404379774eeeebadca06b9c543cf606fa2acaf6eae1c2b884c48e1e7961d"
+    },
+    "mcd15": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 2,
+      "digest": "72b3632321389887098862f3e184e4ae25847e6581d60b92cc8855810bfa1069"
+    },
+    "mcd16": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "269eca732a385154bd9117c75135e28d13a024e58cd18bbfbce807023a0f9a72"
+    },
+    "mcd17": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 2,
+      "digest": "8061a04bb276a37ae38080beadad559edd866911782e2cd330af92d7030157e9"
+    },
+    "mcd18": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 2,
+      "digest": "89b6e5077403d4876ea20dea96050bbf611f1b7e8de28ccd4205848b4dd1e14f"
+    },
+    "mcd19": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "fdc92464d2bda882f5a8755f67cf13ed4b7899b168ff1ed2ea528ec3d31540c7"
+    },
+    "mcd21": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 52,
+      "digest": "9ea8f0155bd54561cccf59a65a9616f622e580d7eaabe97e0f1a4d4c405ec682"
+    },
+    "mcd22": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 32,
+      "digest": "8be875690a51d7bbc3935d3e67a336e5189c4d5c2b3bd05def8cb6f4b5e1f535"
+    },
+    "me1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 378,
+      "digest": "abf27eb42d0257e102ffd3dd42101d4a8abec498a7ad98c61b2839a5afbcabea"
+    },
+    "me2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 262,
+      "digest": "45726cb30cb3d7c74cb62931ab2a7ff1c88e1b4e489bc3c330d2310825fdd063"
+    },
+    "me2pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 592,
+      "digest": "06442db098998cad0a0ba69a28008954108da7c604c565f3dd95757edcadb819"
+    },
+    "me3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 250,
+      "digest": "3824dbcaf8c35e707dbf291f3ea237004f42b6c5046febfe3676196584791618"
+    },
+    "me4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 246,
+      "digest": "7428657fcb2f911e92d7fe2c01069ef925ae69d1bdfa31997954b02a2f1958de"
+    },
+    "me5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 242,
+      "digest": "814eadb526457a696b365a8c54ae6b3651f34ec5aeb013292f6a5fae36e1ecf5"
+    },
+    "me55": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 324,
+      "digest": "e343eda0a15f93453afe747b25acb15083cb70ba0394ae00ba45e997d7527054"
+    },
+    "me55c": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 62,
+      "digest": "207717515ae19765580620f306650233250a306e9162e2cbdf64e084a7ffbc0f"
+    },
+    "neo1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 224,
+      "digest": "82d2fc276fc7e2f7ebb90a61f155558f7284d40d8538c598197767caf7ea1872"
+    },
+    "neo2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 152,
+      "digest": "caf907e16bc736e1734c7343e216a388e90d70c098ed3fd1d2fb6ffe5ac366a2"
+    },
+    "neo3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 134,
+      "digest": "ba08b47b02c576d4208e8188a9f9db6857cbe310db1a8987b276996201669dd0"
+    },
+    "neo4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 228,
+      "digest": "07d1a25f0b3bc7f9bb23abddf8bdf14ef58034e85ec97cfb94c5095396a81d66"
+    },
+    "np": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 82,
+      "digest": "189b269d1469509e1612557cf3f77160213435fda1aa7f3db8d34aa241fe9525"
+    },
+    "pgo": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 178,
+      "digest": "078ee08de2d53eda1a6312adc012ce5643469a12c375441207bf8a05a61ab3cd"
+    },
+    "pl1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 268,
+      "digest": "311a95f0f0b2e424c611eb8de757b29a191b126fdd594a0ce2a279604bcf311d"
+    },
+    "pl2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 242,
+      "digest": "a81368e2cf9b069a60f5beb75167ff24a127ce24a90a9a20e0d3bba46ff1115f"
+    },
+    "pl3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 308,
+      "digest": "a160cd7dffeaf52ff908442f70d0878183b4fec71ae7458593a3a1551782119b"
+    },
+    "pl4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 224,
+      "digest": "91a69b4963d666bf558efff6a4728e70639d0cfb21cde395c2ddeb59dc03ab3b"
+    },
+    "pop1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "cdf677bf2cd0556cc7dbe6e03ce687e0ebd6ed5943e0e059fa504e14f73bd15c"
+    },
+    "pop2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "52f17d3984079342e1947f3d0dbb69d2e506c4403a1c0039bcef3f4673bafd0c"
+    },
+    "pop3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "5b32cda383547a152d14ba528ada4d19b667a57d8a06167908434825ceac6947"
+    },
+    "pop4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "36b4e1584e333af7b9a5a0a98d22c72eb30a8215e36190e475531ff4ac8e4cbe"
+    },
+    "pop5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "15f56453706bb3032babd8794f04751793065621fcd2d4dacc8b7b72290571c0"
+    },
+    "pop6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "6fc846e65d0d3cdf06dc087d6104b8409b94af3a103a36de8c6816179701a3f3"
+    },
+    "pop7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "1a98dd1889607620184ebc752f422fbc856d3ca6938163a2a1f047c564e9b47d"
+    },
+    "pop8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "0cc2908005311ba94cec7e4a866b6eb7c15eedc89d67895a25b464c6a50c3ccc"
+    },
+    "pop9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 36,
+      "digest": "b994c89bd24c667671b7c2e8443cc54f6bd0461538b6a57eb89fe22e6845b5ee"
+    },
+    "rsv10pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 348,
+      "digest": "785f8018e547796264cb8b3545e1b3e0f17682d8fcce9a03b2f3c6e615f24f26"
+    },
+    "ru1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 34,
+      "digest": "ab4de7661e394b53c5ce9969eb495002c1a75243abf5dcf4dda2224723316c93"
+    },
+    "si1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 38,
+      "digest": "8c53048d86e8655fc3ac269554e800cccd75b43a7ae5335dbb7025fefa49d939"
+    },
+    "sm1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 348,
+      "digest": "45304ec75c0a5c38216e299b3828756a77da5b52425e3df80c07e08aa04d4e84"
+    },
+    "sm10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 478,
+      "digest": "33c463252162331f1d1b653d1e08ced5f26b2425082b46a7d69eba827c317c1c"
+    },
+    "sm11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 524,
+      "digest": "93ecbd3a050444c162df3bc1661188e21ac54a5f670662a61c2b1fad378cfa45"
+    },
+    "sm115": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 140,
+      "digest": "82e7db0957ee2d4a490047b95e7942a0644a3cd1471407d09be50b08032e082e"
+    },
+    "sm12": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 546,
+      "digest": "e1348f8e0e85e0c71844e1491840aaa4e9a726a63b0f8585553cd58fd14e50e8"
+    },
+    "sm2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 362,
+      "digest": "d5c5eca178e41022c506a437c16cedafb574d7bd28ac908705da870e741c7136"
+    },
+    "sm3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 356,
+      "digest": "3ecdbc76cf5d6686abe1b469f48991bf48f399229cebe3f71e5763ca2f59f2d2"
+    },
+    "sm35": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 164,
+      "digest": "fdbd5f19ffa78be9adb7990e0f8e1a4f80c3040add14f0f1114d4ea140e53874"
+    },
+    "sm4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 254,
+      "digest": "7dd7b5f922424b14e00dcc198399bcc00660da9c747b7c732e6174b4ac26b326"
+    },
+    "sm5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 358,
+      "digest": "4a9e43f5d08fe401227dbe5ac763b871b65e1e4beb1b787c97d0f4104460a87c"
+    },
+    "sm6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 302,
+      "digest": "9142f0eb2c43fa535fee552c19d45fa7ce8016a3a15086e5228e518eeeb16f2a"
+    },
+    "sm7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 376,
+      "digest": "2c04073f082214a790a49cc88e570a416e66adb3db73871508bfab0e32994ae2"
+    },
+    "sm75": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 162,
+      "digest": "96a577c5c030f3af7614c5613490c4d1ba0af8255b875ded2169650c0dee7b37"
+    },
+    "sm8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 482,
+      "digest": "a0312c78aeda61622057c97413da43023f2b6e5d419a33c2443dff0f50476a68"
+    },
+    "sm9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 398,
+      "digest": "c7c28817e3055d4b828188c1fe6d286ea9e8887b7ee8f1261d7f41125a659664"
+    },
+    "sma": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 190,
+      "digest": "d700eb9f0c59a986e6ea7adee9b4fc30a5f7bee8cec2c1c9d3d35a15d0af8a29"
+    },
+    "smp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 504,
+      "digest": "7d4a4db19d3afeb8f1da0fe11483237d2e365c780eb734bdd13c8ec88082e013"
+    },
+    "sv1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 518,
+      "digest": "4f58206f203eeee45ff5d4cc4cf198717773125570da083ddba05046bea9513a"
+    },
+    "sv10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 490,
+      "digest": "8cad030e6c1e7e5c7bac899961fb91029dc247fe7cbcb17b06d5bf3f63fe6c19"
+    },
+    "sv2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 560,
+      "digest": "45c12ae9c2e25bdc58ede9e99a6a030f401b28a1f42bd29101e32e81706949ca"
+    },
+    "sv3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 462,
+      "digest": "9e0dfccb05ee636dadec5ec4a92b990a0f46b5bb016b037eb2ef8cc8fd994cbd"
+    },
+    "sv3pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 416,
+      "digest": "45622f054062a5adcbb45c28793633158149a69943fb42ee3698be1d822a7d9b"
+    },
+    "sv4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 534,
+      "digest": "4c67b980712a5932ff5eb43daf2fa2ba618d79f630096117e759498ed501b563"
+    },
+    "sv4pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 492,
+      "digest": "c9364eb637a16703390fee77eecb987f35fb4cac43fd143d57f56145312f68b8"
+    },
+    "sv5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 438,
+      "digest": "29bf6bedd53561ac28f5e70dbe17592db6f30f87eca033a9f3b6020ce073a883"
+    },
+    "sv6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 454,
+      "digest": "531600b6e315336921dc95a8a863cda6be49dc6598f5ce9506aefe9630116971"
+    },
+    "sv6pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 200,
+      "digest": "17ffbbcf59ff2264d23b92f77dab2aa2eff012ae54abf3e7cc135f37a5ffd833"
+    },
+    "sv7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 352,
+      "digest": "21c7ca442bac019c216015f4c9370832573301f13f3ea2314d58e9b6f55d63cc"
+    },
+    "sv8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 506,
+      "digest": "0751c5c4145857cc45aa69d1dbae3933568904b50e0292527155b23ad6e46018"
+    },
+    "sv8pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 362,
+      "digest": "ffa6fcd473fb6c9b035ee867a0a2e47af49e8d586ba4d28b1b84b7f8bea79de0"
+    },
+    "sv9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 382,
+      "digest": "dbfd5fa5ce511720401978ea71973e3b69b83034c0b1c18873c0703823f578ba"
+    },
+    "sve": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 34,
+      "digest": "599e6af1bdc46d61c311d1951bd94e0f1d76e02a49c78a713c1266fa5dcecb38"
+    },
+    "svp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 330,
+      "digest": "d2aa4e9d9dc3f18ee404910bd0b0780e604c4b4955d31bb1d73a9482cf60bc75"
+    },
+    "swsh1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 434,
+      "digest": "50792dc30b17e71275f6fcec94cb896b0db6a1e1105ad21a0725d978f6b74309"
+    },
+    "swsh10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 434,
+      "digest": "b207afc1509efc723074520cc9532c00f00ab3e204daa446ecfd83a3a6fa2006"
+    },
+    "swsh10tg": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 62,
+      "digest": "72d7b6f74459e4406a90dfa7bd3950836094568564fe364e3dd774afd915d165"
+    },
+    "swsh11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 436,
+      "digest": "e29f299b52c5dbf967aaed098aa5c81ea26da410c43a40f46f15c59d47b502c1"
+    },
+    "swsh11tg": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 62,
+      "digest": "d3471f73e5e0afeb1278705a22f919c5fd7be365a154e801304f3bfd9b0605d8"
+    },
+    "swsh12": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 432,
+      "digest": "20da7cc4675cf684f3943f1ec59a12fbacea8cd9ef17e09007a028060909036c"
+    },
+    "swsh12pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 322,
+      "digest": "56e5dc9f3b1ba48361ed8204c681b4f9b8e7d161bff3c8aad9bcfdd889588e5f"
+    },
+    "swsh12pt5gg": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 142,
+      "digest": "5a59653c20bdbc026c3545c61c54c893888b13d704efce217340c45f4887df9e"
+    },
+    "swsh12tg": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 62,
+      "digest": "f03f6ced238f015c20f630254eae53ad07cb04d81032c1bdeadb9fbf82d36007"
+    },
+    "swsh2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 420,
+      "digest": "fcc2178121cff9eeff32809b94588d05eb90b2d898608f920d90b4090e540939"
+    },
+    "swsh3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 404,
+      "digest": "78ad220e9a4a2232e72d9254d218477818e8805cad6ca5521d888799a0279adb"
+    },
+    "swsh35": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 162,
+      "digest": "5f8eb373c129e49ffa02f117399e3b17b42e21e14adb19e9aaa78f3da8f2e5de"
+    },
+    "swsh4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 408,
+      "digest": "6b967db76fc0ff0d052d7c669cd204863031d33fc0686d52dc1b7412f47d05b9"
+    },
+    "swsh45": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 148,
+      "digest": "249daa9a1943bf9af3f5f8bd8b4bcd0b3d20e1d190f00231509c34bdf918381e"
+    },
+    "swsh45sv": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 246,
+      "digest": "ee803d82f435da48a5297c0972dfc63735a8b3bda8cb41a081df98e93dca790d"
+    },
+    "swsh5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 368,
+      "digest": "2daece44cf6bc23ca5da35a144c608f49db646d9db733bc490bf73ccd3984f74"
+    },
+    "swsh6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 468,
+      "digest": "95872f4a98b9674fbed393ef99975284efb0bdfa899c54ca11a27bda45627e9f"
+    },
+    "swsh7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 476,
+      "digest": "c694218ad695e4fc80807f06b52bb40218211e7b208726fb2d1c89393882bfb3"
+    },
+    "swsh8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 570,
+      "digest": "83476b36212bfafd3408547979383378ebb4fbf6fa9d0d37f3174898c2e146c1"
+    },
+    "swsh9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 374,
+      "digest": "e4fc8718205aa2eee691d1bb82cd0d03c852f93dbee7202d9cd79f1ee42ca5a5"
+    },
+    "swsh9tg": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 62,
+      "digest": "b871e99a0e1a3ad7ca9d35a6108fc27bbb3a8f2f998575945508505a4ae9f5e7"
+    },
+    "swshp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 610,
+      "digest": "5cf7b6eaa28f44327485238f446e5948996fb5f69a3639ee058341cccaa5669d"
+    },
+    "tk1a": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 22,
+      "digest": "4251b3515c13b21e57805bc5a77117251c44c0ac33a7eaf810369578067268a1"
+    },
+    "tk1b": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 22,
+      "digest": "a71df173178fb906c363bf647fe45ffbb20cec25bdaa414c8e61498c7d55b227"
+    },
+    "tk2a": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "a3543b74fd6ac3147f6876660bd1fb52786b8311ca2cf4283cd9c5bc3a97cdc6"
+    },
+    "tk2b": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 26,
+      "digest": "94afa2eb6d314460fb4301df2ef8b55c4131995e0ee6e9fd6fef134bcd2b153f"
+    },
+    "xy0": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 80,
+      "digest": "f3efed5764b4e3ec085a34721cf59e6ee1067b3d8fd653d14d0728f4aef195d6"
+    },
+    "xy1": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 294,
+      "digest": "91160df46298f790b966dda2ab9491cdaad15829f804de00212f10ef6d41bee2"
+    },
+    "xy10": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 260,
+      "digest": "8ae348a5f59927e1f3ffd385b738301bdf0bd95a09591d5546cf4b985934f5e9"
+    },
+    "xy11": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 234,
+      "digest": "7d3382b49ba0bbfd914b1f55a0dbf595cbf46fccbe878b16a98bcf647659b821"
+    },
+    "xy12": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 228,
+      "digest": "4747cc7cd87441c635cfccb22e54d6e61a013a21011489c3270fe3c49f1341cc"
+    },
+    "xy2": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 222,
+      "digest": "db8e3ca6ddc0ef1ac0e7a582526f6a016cf920b3109c5587eccac0dc2d90a1bd"
+    },
+    "xy3": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 230,
+      "digest": "6f74ba9503e793cbc12f5051c3694be8d1de9c2f0879aa8332607c3615bae213"
+    },
+    "xy4": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 250,
+      "digest": "442ca00b9def5afccc0b018bf6d81528944851b34114c8d91ae83b3450925a9a"
+    },
+    "xy5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 330,
+      "digest": "7c6646c34b2a06fa1373d1f4578cd233419e66724ab3f0326008b9c9720fe1fd"
+    },
+    "xy6": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 226,
+      "digest": "06ad6c9e4aa8b76c3f15e372435f9c0d7fc2509ad876f7e0a0771d30c9e6deaa"
+    },
+    "xy7": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 204,
+      "digest": "86b3315696791c4c3a2c0a16d02401f5358430bf8f78560d06b8d4f565ba0922"
+    },
+    "xy8": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 332,
+      "digest": "43faefceab9a292dba081dbe348c366011d6ce122832e3bbf617f55e88691042"
+    },
+    "xy9": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 254,
+      "digest": "a9f0e5dc4b7561217a4bd4b9114f24798536434a03e90d976e37a425da281975"
+    },
+    "xyp": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 431,
+      "digest": "4a3ea66ec412c1b7a2bbddd146e54fa5345e232f57baf74dc43aa8188faa0edf"
+    },
+    "zsv10pt5": {
+      "release": "tcg/data-v0.1.0-preview.3",
+      "keys": 346,
+      "digest": "e18e893bfb9cfe473c6bdaf1742ed58a2720b5ad95edebe93b22f7c196f03b44"
+    }
+  },
+  "last": {
+    "release": "tcg/data-v0.1.0-preview.3",
+    "sets": [
+      "base1",
+      "base2",
+      "base3",
+      "base4",
+      "base5",
+      "base6",
+      "basep",
+      "bp",
+      "bw1",
+      "bw10",
+      "bw11",
+      "bw2",
+      "bw3",
+      "bw4",
+      "bw5",
+      "bw6",
+      "bw7",
+      "bw8",
+      "bw9",
+      "bwp",
+      "cel25",
+      "cel25c",
+      "col1",
+      "dc1",
+      "det1",
+      "dp1",
+      "dp2",
+      "dp3",
+      "dp4",
+      "dp5",
+      "dp6",
+      "dp7",
+      "dpp",
+      "dv1",
+      "ecard1",
+      "ecard2",
+      "ecard3",
+      "ex1",
+      "ex10",
+      "ex11",
+      "ex12",
+      "ex13",
+      "ex14",
+      "ex15",
+      "ex16",
+      "ex2",
+      "ex3",
+      "ex4",
+      "ex5",
+      "ex6",
+      "ex7",
+      "ex8",
+      "ex9",
+      "fut20",
+      "g1",
+      "gym1",
+      "gym2",
+      "hgss1",
+      "hgss2",
+      "hgss3",
+      "hgss4",
+      "hsp",
+      "mcd11",
+      "mcd12",
+      "mcd14",
+      "mcd15",
+      "mcd16",
+      "mcd17",
+      "mcd18",
+      "mcd19",
+      "mcd21",
+      "mcd22",
+      "me1",
+      "me2",
+      "me2pt5",
+      "me3",
+      "me4",
+      "me5",
+      "me55",
+      "me55c",
+      "neo1",
+      "neo2",
+      "neo3",
+      "neo4",
+      "np",
+      "pgo",
+      "pl1",
+      "pl2",
+      "pl3",
+      "pl4",
+      "pop1",
+      "pop2",
+      "pop3",
+      "pop4",
+      "pop5",
+      "pop6",
+      "pop7",
+      "pop8",
+      "pop9",
+      "rsv10pt5",
+      "ru1",
+      "si1",
+      "sm1",
+      "sm10",
+      "sm11",
+      "sm115",
+      "sm12",
+      "sm2",
+      "sm3",
+      "sm35",
+      "sm4",
+      "sm5",
+      "sm6",
+      "sm7",
+      "sm75",
+      "sm8",
+      "sm9",
+      "sma",
+      "smp",
+      "sv1",
+      "sv10",
+      "sv2",
+      "sv3",
+      "sv3pt5",
+      "sv4",
+      "sv4pt5",
+      "sv5",
+      "sv6",
+      "sv6pt5",
+      "sv7",
+      "sv8",
+      "sv8pt5",
+      "sv9",
+      "sve",
+      "svp",
+      "swsh1",
+      "swsh10",
+      "swsh10tg",
+      "swsh11",
+      "swsh11tg",
+      "swsh12",
+      "swsh12pt5",
+      "swsh12pt5gg",
+      "swsh12tg",
+      "swsh2",
+      "swsh3",
+      "swsh35",
+      "swsh4",
+      "swsh45",
+      "swsh45sv",
+      "swsh5",
+      "swsh6",
+      "swsh7",
+      "swsh8",
+      "swsh9",
+      "swsh9tg",
+      "swshp",
+      "tk1a",
+      "tk1b",
+      "tk2a",
+      "tk2b",
+      "xy0",
+      "xy1",
+      "xy10",
+      "xy11",
+      "xy12",
+      "xy2",
+      "xy3",
+      "xy4",
+      "xy5",
+      "xy6",
+      "xy7",
+      "xy8",
+      "xy9",
+      "xyp",
+      "zsv10pt5"
+    ]
+  }
+}
