@@ -14,7 +14,7 @@ This page is an assessment written for planning the next phase, based on a full 
 | Snapshot builder and verifier | **done** Byte-identical rebuilds; gates refuse drafts |
 | TCGdex ingestion and review packets | **done** Fixture-tested; no real set imported yet |
 | Asset pipeline and S3/CloudFront template | **live** Stack deployed; 41,465 images for 176 sets uploaded and served (data preview.2); later releases upload only new sets ([asset ledger](/pipeline/assets#asset-ledger)) |
-| npm packages | **previews** Four packages under the `preview` dist-tag, published from a maintainer machine |
+| npm packages | **previews** Four packages, `latest` = `preview`, published from a maintainer machine |
 | Ollama extraction | **unqualified** Fake-server tested; no model qualified |
 | Release workflows | **never run** Previews publish locally; the 1.0 tag workflows still need the `production` environment and npm trusted publishers |
 | Real-browser smoke and live CORS | **passing in CI** Packed bundle in real Chromium, plus a live CORS fetch of the pinned fork |

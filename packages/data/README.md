@@ -9,7 +9,7 @@ The Pokémon TCG card database for [`@johto-ai/tcg-client`](https://www.npmjs.co
 ## Install
 
 ```sh
-npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+npm install @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
 With both packages installed, the client finds the data on Bun and Node.js with no configuration:
@@ -22,7 +22,7 @@ console.log(tcg.snapshot.dataVersion, tcg.snapshot.source.commit);
 await tcg.close();
 ```
 
-The package is about 88 MB unpacked. Until 1.0, install it with the `@preview` tag; preview snapshots are drafts (`releaseReady: false`).
+The package is about 88 MB unpacked. Until 1.0, releases are previews and preview snapshots are drafts (`releaseReady: false`).
 
 ## Exports
 

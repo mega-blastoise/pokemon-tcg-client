@@ -60,11 +60,6 @@
   color: var(--void-sys-color-text-strong);
   text-decoration: none;
 }
-.docs-theme-controls {
-  display: flex;
-  gap: var(--void-sys-space-2);
-  align-items: center;
-}
 
 /* ── Layout ─────────────────────────────────────────────────────────────── */
 .docs-layout {
@@ -257,8 +252,7 @@
   .docs-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .docs-sidebar,
-  .docs-header__nav {
+  .docs-sidebar {
     display: none;
   }
   .docs-header__inner {
@@ -306,12 +300,6 @@
 .docs-header__nav {
   display: flex;
   justify-content: flex-end;
-}
-.docs-theme {
-  white-space: nowrap;
-}
-.docs-wordmark svg {
-  color: var(--void-sys-color-text-strong);
 }
 
 /* Code blocks: room for the copy button that src/client.js adds. */
@@ -399,4 +387,607 @@ pre.docs-code:hover .docs-copy,
 .docs-pagehead .void-text {
   font-size: var(--void-sys-text-lg, 1.2rem);
   line-height: 1.5;
+}
+
+/* ═══ Pokémon theme ══════════════════════════════════════════════════════════
+ * Everything below reads Void DS roles and ref ramps, so it follows light/dark.
+ * The starter picked in the header re-points the accent roles; the rest of the
+ * system (buttons, links, nav, focus rings) follows automatically. */
+
+/* ── Starter themes (accent roles) ───────────────────────────────────────── */
+html[data-starter="totodile"] {
+  --starter: sky;
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-sky-700),
+    var(--void-ref-color-sky-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-sky-600),
+    var(--void-ref-color-sky-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-sky-500),
+    var(--void-ref-color-sky-400)
+  );
+}
+html[data-starter="chikorita"] {
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-green-700),
+    var(--void-ref-color-green-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-green-800),
+    var(--void-ref-color-green-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-green-600),
+    var(--void-ref-color-green-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-green-500),
+    var(--void-ref-color-green-400)
+  );
+}
+html[data-starter="cyndaquil"] {
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-orange-700),
+    var(--void-ref-color-orange-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-orange-800),
+    var(--void-ref-color-orange-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-orange-600),
+    var(--void-ref-color-orange-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-orange-500),
+    var(--void-ref-color-orange-400)
+  );
+}
+html[data-starter] {
+  --void-sys-color-accent-wash: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 14%,
+    var(--void-sys-color-surface-0)
+  );
+  --void-sys-color-accent-muted: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 24%,
+    var(--void-sys-color-surface-0)
+  );
+  --void-sys-color-accent-ring: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 45%,
+    transparent
+  );
+  /* Pikachu yellow, the constant second glow (as on the johto blog). */
+  --docs-spark: var(--void-ref-color-amber-400);
+}
+
+/* ── Background: faint grid + two glows ──────────────────────────────────── */
+.docs-body {
+  position: relative;
+  isolation: isolate;
+}
+.docs-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 85% -8%,
+      color-mix(in oklab, var(--docs-spark) 13%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at -5% 25%,
+      color-mix(in oklab, var(--docs-accent-raw) 11%, transparent),
+      transparent 26rem
+    ),
+    linear-gradient(
+      color-mix(in oklab, var(--void-sys-color-text) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--void-sys-color-text) 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    44px 44px,
+    44px 44px;
+}
+.docs-sidebar,
+.docs-hero,
+.docs-header {
+  background-color: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-0) 82%,
+    transparent
+  );
+}
+.docs-hero {
+  background: transparent;
+}
+
+/* ── Header: pokéball wordmark, starter picker, mode toggle ──────────────── */
+.docs-pokeball {
+  color: var(--void-sys-color-text-strong);
+  flex: none;
+  transition: transform 300ms ease;
+}
+.docs-wordmark:hover .docs-pokeball {
+  transform: rotate(-20deg);
+}
+.docs-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-2);
+}
+.docs-starters {
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--void-sys-radius-full);
+  background: var(--void-sys-color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--void-sys-color-hairline);
+}
+.docs-starter,
+.docs-mode {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  color: var(--void-sys-color-text-muted);
+  background: transparent;
+  border-radius: var(--void-sys-radius-full);
+  transition:
+    background-color 120ms ease,
+    transform 160ms ease;
+}
+.docs-starter {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+.docs-starter img {
+  width: 1.55rem;
+  height: 1.55rem;
+  object-fit: contain;
+  filter: grayscale(0.85) opacity(0.55);
+  transition: filter 160ms ease;
+}
+.docs-starter:hover img,
+.docs-starter[aria-pressed="true"] img {
+  filter: none;
+}
+.docs-starter[aria-pressed="true"] {
+  background: var(--void-sys-color-accent-wash);
+  box-shadow: inset 0 0 0 1.5px var(--void-sys-color-accent-ring);
+}
+.docs-starter:hover {
+  transform: translateY(-1px);
+}
+.docs-mode {
+  grid-auto-flow: column;
+  gap: 0.35rem;
+  height: 2.1rem;
+  padding: 0 0.7rem;
+  font: 500 var(--void-sys-text-sm) var(--void-sys-font-ui);
+  box-shadow: inset 0 0 0 1px var(--void-sys-color-hairline);
+}
+.docs-mode:hover {
+  color: var(--void-sys-color-text-strong);
+  background: var(--void-sys-color-surface-1);
+}
+.docs-starter:focus-visible,
+.docs-mode:focus-visible {
+  outline: 2px solid var(--void-sys-color-focus);
+  outline-offset: 2px;
+}
+
+/* ── Energy-type pills and sidebar dots ──────────────────────────────────── */
+[data-type] {
+  --t: var(--void-ref-color-ink-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-700),
+    var(--void-ref-color-ink-300)
+  );
+}
+[data-type="grass"] {
+  --t: var(--void-ref-color-green-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-green-800),
+    var(--void-ref-color-green-300)
+  );
+}
+[data-type="fire"] {
+  --t: var(--void-ref-color-red-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-red-800),
+    var(--void-ref-color-red-300)
+  );
+}
+[data-type="water"] {
+  --t: var(--void-ref-color-sky-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+}
+[data-type="lightning"] {
+  --t: var(--void-ref-color-amber-400);
+  --t-fg: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+[data-type="psychic"] {
+  --t: var(--void-ref-color-violet-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-violet-800),
+    var(--void-ref-color-violet-300)
+  );
+}
+[data-type="fighting"] {
+  --t: var(--void-ref-color-orange-600);
+  --t-fg: light-dark(
+    var(--void-ref-color-orange-800),
+    var(--void-ref-color-orange-300)
+  );
+}
+[data-type="darkness"] {
+  --t: var(--void-ref-color-ink-700);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-800),
+    var(--void-ref-color-ink-200)
+  );
+}
+[data-type="metal"] {
+  --t: var(--void-ref-color-ink-400);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-700),
+    var(--void-ref-color-ink-200)
+  );
+}
+[data-type="dragon"] {
+  --t: var(--void-ref-color-amber-600);
+  --t-fg: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+.docs-type {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--void-sys-radius-full);
+  font: 600 0.7rem / 1.2 var(--void-sys-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-fg);
+  background: color-mix(in oklab, var(--t) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--t) 38%, transparent);
+}
+.docs-type::before,
+.docs-sidenav__group[data-type] .void-nav__heading::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--t);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--t) 25%, transparent);
+}
+.docs-sidenav__group[data-type] .void-nav__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Code: Prism tokens coloured from Void ramps ─────────────────────────── */
+.docs-body pre.docs-code {
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-1) 92%,
+    var(--docs-accent-raw)
+  );
+  border: 1px solid var(--void-sys-color-hairline);
+  border-radius: var(--void-sys-radius-lg);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  box-shadow: var(--void-sys-shadow-xs);
+}
+.docs-prose pre.docs-code[data-label] {
+  padding-top: 2.4rem;
+}
+.docs-prose pre.docs-code[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 0.65rem;
+  left: var(--void-sys-space-4);
+  font: 600 0.66rem / 1 var(--void-sys-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--void-sys-color-text-subtle);
+}
+.docs-prose pre.docs-code[data-label]::after {
+  content: "";
+  position: absolute;
+  inset: 1.85rem 0 auto;
+  border-top: 1px solid var(--void-sys-color-hairline);
+}
+.docs-code .token.comment,
+.docs-code .token.prolog {
+  color: var(--void-sys-color-text-subtle);
+  font-style: italic;
+}
+.docs-code .token.keyword,
+.docs-code .token.atrule,
+.docs-code .token.important {
+  color: light-dark(
+    var(--void-ref-color-violet-700),
+    var(--void-ref-color-violet-300)
+  );
+}
+.docs-code .token.string,
+.docs-code .token.template-string,
+.docs-code .token.char,
+.docs-code .token.attr-value {
+  color: light-dark(
+    var(--void-ref-color-green-700),
+    var(--void-ref-color-green-300)
+  );
+}
+.docs-code .token.function,
+.docs-code .token.method {
+  color: light-dark(
+    var(--void-ref-color-azure-700),
+    var(--void-ref-color-sky-300)
+  );
+}
+.docs-code .token.number,
+.docs-code .token.boolean,
+.docs-code .token.constant,
+.docs-code .token.null {
+  color: light-dark(
+    var(--void-ref-color-orange-700),
+    var(--void-ref-color-orange-300)
+  );
+}
+.docs-code .token.class-name,
+.docs-code .token.builtin,
+.docs-code .token.tag {
+  color: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+.docs-code .token.property,
+.docs-code .token.attr-name,
+.docs-code .token.parameter {
+  color: light-dark(
+    var(--void-ref-color-rose-700),
+    var(--void-ref-color-rose-300)
+  );
+}
+.docs-code .token.operator,
+.docs-code .token.punctuation {
+  color: var(--void-sys-color-text-muted);
+}
+.docs-code .token.variable,
+.docs-code .token.regex {
+  color: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+}
+
+/* Inline code picks up the starter accent. */
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-prose :not(pre) > code {
+  color: var(--void-sys-color-accent-hover);
+  background: var(--void-sys-color-accent-wash);
+  border-color: transparent;
+}
+
+/* ── Prose rhythm ────────────────────────────────────────────────────────── */
+.docs-prose h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+}
+.docs-prose a:not(.void-card) {
+  text-decoration-color: var(--void-sys-color-accent-ring);
+  text-underline-offset: 0.18em;
+}
+.docs-prose a:not(.void-card):hover {
+  text-decoration-color: currentColor;
+}
+
+/* ── Home hero + card fan ────────────────────────────────────────────────── */
+.docs-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--void-sys-space-10);
+}
+.docs-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-4);
+  max-width: none;
+}
+.docs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 0.72rem / 1 var(--void-sys-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--void-sys-color-accent);
+}
+.docs-hero__title {
+  background: linear-gradient(
+    100deg,
+    var(--void-sys-color-text-strong) 55%,
+    var(--void-sys-color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.docs-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--void-sys-space-3);
+}
+.docs-fan {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--void-sys-space-4);
+}
+.docs-fan__cards {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1.15;
+}
+.docs-fan__card {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 56%;
+  height: auto;
+  border-radius: 4.5% / 3.2%;
+  box-shadow:
+    0 18px 40px -12px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  transform-origin: 50% 120%;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.docs-fan__card[data-i="0"] {
+  transform: translateX(-50%) rotate(-14deg) translateX(-30%);
+}
+.docs-fan__card[data-i="1"] {
+  transform: translateX(-50%) rotate(0deg) translateY(-4%);
+  z-index: 1;
+}
+.docs-fan__card[data-i="2"] {
+  transform: translateX(-50%) rotate(14deg) translateX(30%);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="0"] {
+  transform: translateX(-50%) rotate(-20deg) translateX(-42%);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="1"] {
+  transform: translateX(-50%) translateY(-9%) scale(1.03);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="2"] {
+  transform: translateX(-50%) rotate(20deg) translateX(42%);
+}
+.docs-fan figcaption {
+  font: 0.75rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+  text-align: center;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-fan figcaption code {
+  color: var(--void-sys-color-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-fan__card,
+  .docs-pokeball,
+  .docs-starter {
+    transition: none;
+  }
+}
+
+/* ── Card grids with sprites ─────────────────────────────────────────────── */
+.docs-cards .void-card {
+  position: relative;
+  overflow: hidden;
+}
+.docs-cards__sprite {
+  width: 3.4rem;
+  height: 3.4rem;
+  object-fit: contain;
+  margin-bottom: var(--void-sys-space-1);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+  transition: transform 200ms ease;
+}
+.docs-cards .void-card:hover .docs-cards__sprite {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+/* ── Footer party ────────────────────────────────────────────────────────── */
+.docs-footer {
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-1) 70%,
+    transparent
+  );
+}
+.docs-footer__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-5);
+}
+.docs-footer__party {
+  display: flex;
+  flex: none;
+  gap: 0.15rem;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-footer__party img {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+}
+
+@media (max-width: 60rem) {
+  .docs-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-fan {
+    order: -1;
+  }
+  .docs-fan__cards {
+    width: min(100%, 17rem);
+  }
+  .docs-mode span {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .docs-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small screens: keep the site switcher, wrap the header into two rows. */
+@media (max-width: 40rem) {
+  .docs-wordmark {
+    flex: 1;
+    min-width: 0;
+  }
+  .docs-header__nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
 }

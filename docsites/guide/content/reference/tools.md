@@ -9,7 +9,7 @@ order: 10
 > You don't need this package to *use* card data. It's for building your own snapshot, auditing a data fork, or importing new sets. If you only query cards, install `@johto-ai/tcg-client` and `@johto-ai/tcg-data`.
 
 ```sh
-bun add -d @johto-ai/tcg-tools@preview
+bun add -d @johto-ai/tcg-tools
 bunx tcg-tools --help
 ```
 

@@ -25,11 +25,11 @@ try {
 ## Install
 
 ```sh
-npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
-# or: bun add @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+npm install @johto-ai/tcg-client @johto-ai/tcg-data
+# or: bun add @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
-> **Preview.** Until 1.0, install with the `@preview` tag; `latest` still points at the older `0.1.0-preview.1`. Preview data is a draft snapshot, so pass `allowDraft: true` (without it the client throws `CONFIGURATION`). The packages are ESM-only: set `"type": "module"`.
+> **Preview.** Until 1.0, releases are previews (`latest` and `preview` point at the same version). Preview data is a draft snapshot, so pass `allowDraft: true` (without it the client throws `CONFIGURATION`). The packages are ESM-only: set `"type": "module"`.
 
 ## Features
 

@@ -29,7 +29,7 @@ try {
 ## Install
 
 ```sh
-npm install @johto-ai/decklist@preview @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+npm install @johto-ai/decklist @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
 The package has no dependencies of its own. `DecklistResolver` accepts anything shaped like a `PokemonTCGClient`, so it works on every runtime the client supports and with test stubs.

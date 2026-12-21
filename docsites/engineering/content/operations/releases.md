@@ -19,7 +19,7 @@ Tag grammar is strict: no leading zeros, and the only prerelease is `-preview.N`
 
 ## Previews
 
-Until 1.0, releases are previews: `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N`, published under npm's `preview` dist-tag. npm set `latest` on each package's first publish (`0.1.0-preview.1`) and later previews leave it there. Previews are published from a maintainer machine with `NPM_TOKEN`, never from CI, and carry no provenance. A preview skips only the 1.0 acceptance gates: its snapshot is built without `--release-ready`, keeps `releaseReady: false` and its `issues`, and needs no `assetBundle` pin. Consumers pass `allowDraft: true`.
+Until 1.0, releases are previews: `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-preview.N`, published under npm's `preview` dist-tag. `npm publish --tag preview` doesn't move `latest`, so after each publish a maintainer runs `npm dist-tag add <pkg>@<version> latest` to keep a plain install current. Previews are published from a maintainer machine with `NPM_TOKEN`, never from CI, and carry no provenance. A preview skips only the 1.0 acceptance gates: its snapshot is built without `--release-ready`, keeps `releaseReady: false` and its `issues`, and needs no `assetBundle` pin. Consumers pass `allowDraft: true`.
 
 | Released | Code | Data | Notes |
 | --- | --- | --- | --- |

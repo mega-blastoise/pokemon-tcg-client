@@ -109,3 +109,13 @@ describe("build", async () => {
         }
   });
 });
+
+test("code blocks are highlighted at build time and plain text is left alone", async () => {
+  const { highlight } = await import("../src/highlight");
+  expect(highlight("const x = 1;", "ts")).toContain(
+    '<span class="token keyword">const</span>',
+  );
+  expect(highlight("npm install x", "sh")).toContain("token function");
+  expect(highlight("plain words", "text")).toBeNull();
+  expect(highlight("no language")).toBeNull();
+});

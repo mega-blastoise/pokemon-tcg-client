@@ -6,7 +6,7 @@ order: 8
 ---
 
 ```sh
-npm install @johto-ai/decklist@preview
+npm install @johto-ai/decklist
 ```
 
 The package has no dependencies and never imports the client. `DecklistResolver` takes anything shaped like a `PokemonTCGClient` (see [`Catalog`](#catalog)), so the same code runs on Bun, Node.js and in the browser. For a walkthrough, see [Decklists](/guides/decklists).

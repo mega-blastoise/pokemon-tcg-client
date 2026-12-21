@@ -4,19 +4,23 @@
 const KEY = "tcg-docs-mode";
 const root = document.documentElement;
 
-// ── Theme: system → light → dark ───────────────────────────────────────────
+// ── Colour mode: auto → light → dark ───────────────────────────────────────
 const MODES = ["system", "light", "dark"];
+const MODE_LABEL = { system: "Auto", light: "Light", dark: "Dark" };
 function applyMode(mode) {
   if (mode === "light" || mode === "dark")
     root.setAttribute("data-void-mode", mode);
   else root.removeAttribute("data-void-mode");
   for (const label of document.querySelectorAll("[data-theme-label]"))
-    label.textContent = `Theme: ${mode}`;
+    label.textContent = MODE_LABEL[mode];
+  for (const button of document.querySelectorAll("[data-theme-toggle]"))
+    button.setAttribute("aria-label", `Colour mode: ${MODE_LABEL[mode]}`);
 }
 let mode = "system";
 try {
   mode = localStorage.getItem(KEY) ?? "system";
 } catch {}
+if (!MODES.includes(mode)) mode = "system";
 applyMode(mode);
 for (const button of document.querySelectorAll("[data-theme-toggle]")) {
   button.addEventListener("click", () => {
@@ -25,6 +29,24 @@ for (const button of document.querySelectorAll("[data-theme-toggle]")) {
       localStorage.setItem(KEY, mode);
     } catch {}
     applyMode(mode);
+  });
+}
+
+// ── Starter theme: Totodile / Chikorita / Cyndaquil ────────────────────────
+const STARTER_KEY = "tcg-docs-starter";
+const picks = [...document.querySelectorAll("[data-starter-pick]")];
+function applyStarter(id) {
+  root.setAttribute("data-starter", id);
+  for (const b of picks)
+    b.setAttribute("aria-pressed", String(b.dataset.starterPick === id));
+}
+applyStarter(root.getAttribute("data-starter") ?? "totodile");
+for (const b of picks) {
+  b.addEventListener("click", () => {
+    applyStarter(b.dataset.starterPick);
+    try {
+      localStorage.setItem(STARTER_KEY, b.dataset.starterPick);
+    } catch {}
   });
 }
 

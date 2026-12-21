@@ -26,21 +26,21 @@ The packages are ESM-only.
 @tab Bun
 
 ```sh
-bun add @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+bun add @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
 @tab Node.js (npm)
 
 ```sh
-npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+npm install @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
 @tab Browser app
 
 ```sh
-npm install @johto-ai/tcg-client@preview
+npm install @johto-ai/tcg-client
 # Optional: also install tcg-data to import its manifest JSON at build time
-npm install --save-dev @johto-ai/tcg-data@preview
+npm install --save-dev @johto-ai/tcg-data
 ```
 
 Browsers do not use the SQLite file. They need only the snapshot **descriptor**. See [Using in the Browser](/guides/browser).
@@ -64,7 +64,7 @@ At runtime the client checks that the data's `schemaVersion` is one it understan
 
 ## Previews
 
-Until 1.0, every package is published under npm's `preview` dist-tag, so install with `@preview`. `latest` still points at the first preview, `0.1.0-preview.1`, because npm sets it on a package's first publish; a bare `npm install @johto-ai/tcg-data` gets that old version.
+Until 1.0, every release is a preview. npm's `latest` and `preview` dist-tags both point at the newest one, so a plain `npm install @johto-ai/tcg-client @johto-ai/tcg-data` gets current code and data; `@preview` is equivalent. Check what you got with `npm ls @johto-ai/tcg-data`.
 
 Preview data is a draft snapshot (`releaseReady: false`): it is built from the real catalog, but the per-set review isn't finished, and its manifest lists the open `issues`. The client refuses drafts unless you opt in:
 

@@ -5,7 +5,8 @@ navTitle: Introduction
 label: Guide
 description: Query 20,000+ English Pokémon TCG cards from an immutable, hash-verified snapshot on Bun, Node.js and the browser. No API keys, no rate limits, no surprise data changes.
 layout: home
-install: npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+fan: true
+install: npm install @johto-ai/tcg-client @johto-ai/tcg-data
 primary: Quickstart|/get-started/quickstart/
 secondary: API reference|/reference/client/
 ---
@@ -26,15 +27,15 @@ try {
 ```
 
 > [!WARNING]
-> **Preview.** The packages are on npm as previews (`@preview`); 1.0 is not out yet. Preview data covers 177 sets and 20,776 cards, through Delta Reign, but its catalog review isn't finished, so it is a **draft** snapshot: pass `allowDraft: true` to `createClientAsync()`, as every example on this site does. Without it the client throws `CONFIGURATION`. Install with the `@preview` tag: the npm `latest` tag still points at the older `0.1.0-preview.1`. See [Installation](/get-started/installation#previews).
+> **Preview.** The packages are on npm as previews; 1.0 is not out yet. Preview data covers 177 sets and 20,776 cards, through Delta Reign, but its catalog review isn't finished, so it is a **draft** snapshot: pass `allowDraft: true` to `createClientAsync()`, as every example on this site does. Without it the client throws `CONFIGURATION`. See [Installation](/get-started/installation#previews).
 
 ## Why use it
 
 :::cards
-- **Pinned, reproducible data** — Every dataset is identified by an exact Git commit and SHA-256 hashes. Your results only change when you choose to upgrade.
-- **No service to depend on** — On Bun and Node, queries run against a local read-only SQLite file. Browsers fetch static, hash-checked JSON. No API keys and no rate-limited backend.
-- **Same answers everywhere** — Filters, ordering, and pagination are shared code, so the same query returns the same IDs in the same order on every runtime.
-- **Strictly typed** — Every record is validated with Zod at the boundary, and `Card` / `CardSet` types are exported. Nullable fields are explicit.
+- **Pinned, reproducible data** — Every dataset is identified by an exact Git commit and SHA-256 hashes. Your results only change when you choose to upgrade. #201
+- **No service to depend on** — On Bun and Node, queries run against a local read-only SQLite file. Browsers fetch static, hash-checked JSON. No API keys and no rate-limited backend. #241
+- **Same answers everywhere** — Filters, ordering, and pagination are shared code, so the same query returns the same IDs in the same order on every runtime. #233
+- **Strictly typed** — Every record is validated with Zod at the boundary, and `Card` / `CardSet` types are exported. Nullable fields are explicit. #181
 :::
 
 ## How it works
@@ -57,8 +58,8 @@ The right implementation is chosen through package export conditions, so browser
 ## Next steps
 
 :::cards
-- [Installation](/get-started/installation) — Runtimes, packages, and the data package.
-- [Quickstart](/get-started/quickstart) — Your first lookup and search on each runtime.
-- [Searching](/guides/searching) — Filters, text search, sorting, and pagination.
-- [API Reference](/reference/client) — Every method, option, and type.
+- [Installation](/get-started/installation) — Runtimes, packages, and the data package. #172
+- [Quickstart](/get-started/quickstart) — Your first lookup and search on each runtime. #175
+- [Searching](/guides/searching) — Filters, text search, sorting, and pagination. #164
+- [API Reference](/reference/client) — Every method, option, and type. #196
 :::

@@ -6,7 +6,7 @@ order: 9
 ---
 
 ```sh
-npm install @johto-ai/tcg-data@preview
+npm install @johto-ai/tcg-data
 ```
 
 The data package holds one read-only SQLite file (about 88 MB unpacked) and the `manifest.json` that describes it. It has no runtime dependencies. With it installed, `PokemonTCGClient.createClientAsync()` finds the data on Bun and Node.js without any configuration.

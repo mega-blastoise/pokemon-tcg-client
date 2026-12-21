@@ -7,7 +7,7 @@ The Bun-only maintainer CLI and library that build, verify and extend the snapsh
 **[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/tools/)**  ·  [CLI reference](https://mega-blastoise.github.io/pokemon-tcg-client/engineering/pipeline/cli/)
 
 ```sh
-bun add -d @johto-ai/tcg-tools@preview
+bun add -d @johto-ai/tcg-tools
 bunx tcg-tools --help
 # tcg-tools <audit|build-snapshot|verify-snapshot|assets|import|validate|prepare|submit|...> [options]
 ```

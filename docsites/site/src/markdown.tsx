@@ -43,6 +43,8 @@ import {
   type ReactNode,
 } from "react";
 import { resolveHref, type SiteConfig, slugify } from "./content";
+import { highlight, LABELS } from "./highlight";
+import { sprite } from "./pokemon";
 
 type P = {
   children?: ReactNode;
@@ -159,9 +161,20 @@ function markdown(body: string, ctx: RenderContext): ReactElement {
       ),
     pre: ({ language, children }: P) => {
       const text = textOf(children).replace(/\n$/, "");
+      const html = highlight(text, language);
+      const label = language ? (LABELS[language] ?? language) : undefined;
       return (
-        <Pre data-language={language || undefined} className="docs-code">
-          <code>{text}</code>
+        <Pre
+          data-language={language || undefined}
+          data-label={label}
+          className="docs-code"
+        >
+          {html === null ? (
+            <code>{text}</code>
+          ) : (
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: Prism output for build-time code we wrote
+            <code dangerouslySetInnerHTML={{ __html: html }} />
+          )}
         </Pre>
       );
     },
@@ -265,10 +278,11 @@ function Tabs({
 }
 
 function Cards({ text, ctx }: { text: string; ctx: RenderContext }) {
+  // - [Title](/href) — description #152     (link and "#<national dex>" sprite optional)
   const items = text
     .split("\n")
     .map((l) =>
-      /^-\s+(?:\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*)\s*(?:[—–-]\s*(.*))?$/.exec(
+      /^-\s+(?:\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*)\s*(?:[—–-]\s*(.*?))?\s*(?:#(\d{1,4}))?$/.exec(
         l.trim(),
       ),
     )
@@ -278,8 +292,19 @@ function Cards({ text, ctx }: { text: string; ctx: RenderContext }) {
       {items.map((m) => {
         const title = m[1] ?? m[3] ?? "";
         const href = m[2];
+        const dex = m[5];
         const body = (
           <>
+            {dex && (
+              <img
+                className="docs-cards__sprite"
+                src={sprite(Number(dex))}
+                alt=""
+                width={56}
+                height={56}
+                loading="lazy"
+              />
+            )}
             <CardTitle>{title}</CardTitle>
             {m[4] && <CardDescription>{inlineMd(m[4], ctx)}</CardDescription>}
           </>

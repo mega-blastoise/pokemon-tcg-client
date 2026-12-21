@@ -42,9 +42,9 @@ export const SITES: readonly SiteConfig[] = [
   },
 ];
 
-/** Pre-paint: restore the stored light/dark choice before CSS applies (see src/client.js). */
+/** Pre-paint: restore the stored mode and starter before CSS applies (see src/client.js). */
 const THEME_SCRIPT =
-  '(function(){try{var m=localStorage.getItem("tcg-docs-mode");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-void-mode",m)}catch(e){}})();';
+  '(function(){try{var d=document.documentElement,m=localStorage.getItem("tcg-docs-mode"),s=localStorage.getItem("tcg-docs-starter");if(m==="light"||m==="dark")d.setAttribute("data-void-mode",m);if(s==="chikorita"||s==="cyndaquil"||s==="totodile")d.setAttribute("data-starter",s)}catch(e){}})();';
 
 /** Prefix root-absolute href/src attributes with the base path. */
 export function rebase(html: string, base = BASE): string {

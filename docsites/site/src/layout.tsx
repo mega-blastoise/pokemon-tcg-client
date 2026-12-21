@@ -1,6 +1,7 @@
 /**
- * @module layout Page chrome, built from @void-ds/react in the Editorial brand.
- * Everything is static HTML; src/client.js adds tabs, copy buttons and the theme toggle.
+ * @module layout Page chrome, built from @void-ds/react in the Editorial brand,
+ * themed by the Johto starter picked in the header (see src/pokemon.ts and site.css).
+ * Everything is static HTML; src/client.js adds tabs, copy buttons and the theme controls.
  */
 import {
   ArrowLeftIcon,
@@ -13,26 +14,61 @@ import {
   Card,
   CardDescription,
   Container,
-  Eyebrow,
   Heading,
   Nav,
   NavHeading,
   NavLink,
   Prose,
-  Stack,
   Text,
 } from "@void-ds/react";
 import type { ReactNode } from "react";
-import type { Page, Site } from "./content";
+import type { Page, Section, Site } from "./content";
+import { highlight } from "./highlight";
+import { DEFAULT_STARTER, HERO_CARDS, STARTERS, sprite } from "./pokemon";
 
 export interface Assets {
   css: string[];
   js: string;
-  /** Inline pre-paint script (restores the stored light/dark choice). */
+  /** Inline pre-paint script (restores the stored mode and starter). */
   themeScript: string;
   repo: string;
   /** Every site in the deployment, for the header switcher. */
   sites: readonly Site[];
+}
+
+/** /guides/sets/ → /guides/sets.md; / → /index.md */
+export const mdPathOf = (url: string): string =>
+  url === "/" ? "/index.md" : `${url.replace(/\/$/, "")}.md`;
+
+function Pokeball({ size = 22 }: { size?: number }) {
+  return (
+    <svg
+      className="docs-pokeball"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M2 12a10 10 0 0 1 20 0z" fill="var(--void-sys-color-accent)" />
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M2 12h7m6 0h7" stroke="currentColor" strokeWidth="2" />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+        fill="var(--void-sys-color-surface-0)"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+    </svg>
+  );
 }
 
 function Wordmark({ site }: { site: Site }) {
@@ -42,27 +78,18 @@ function Wordmark({ site }: { site: Site }) {
       className="docs-wordmark"
       aria-label={`${site.title} home`}
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <circle
-          cx="12"
-          cy="12"
-          r="10"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path d="M2 12h7m6 0h7" stroke="currentColor" strokeWidth="2" />
-        <circle
-          cx="12"
-          cy="12"
-          r="3"
-          fill="var(--void-sys-color-accent)"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-      </svg>
+      <Pokeball />
       <span>{site.title}</span>
     </a>
+  );
+}
+
+/** A small pill in the colour of a section's energy type. */
+export function TypePill({ section }: { section: Section }) {
+  return (
+    <span className="docs-type" data-type={section.type}>
+      {section.title}
+    </span>
   );
 }
 
@@ -79,7 +106,7 @@ function SideNav({ site, current }: { site: Site; current: Page }) {
         </NavLink>
       </div>
       {site.sections.map((s) => (
-        <div key={s.id} className="docs-sidenav__group">
+        <div key={s.id} className="docs-sidenav__group" data-type={s.type}>
           <NavHeading>{s.title}</NavHeading>
           {s.pages.map((p) => (
             <NavLink key={p.url} href={p.url} active={p.url === current.url}>
@@ -111,6 +138,7 @@ function Toc({ page }: { page: Page }) {
 
 function PrevNext({ site, page }: { site: Site; page: Page }) {
   const i = site.pages.findIndex((p) => p.url === page.url);
+  if (i < 0) return null;
   const prev = site.pages[i - 1];
   const next = site.pages[i + 1];
   if (!prev && !next) return null;
@@ -122,7 +150,7 @@ function PrevNext({ site, page }: { site: Site; page: Page }) {
             <CardDescription>
               <ArrowLeftIcon /> Previous
             </CardDescription>
-            <strong>{prev.title}</strong>
+            <strong>{prev.meta.navTitle ?? prev.title}</strong>
           </a>
         </Card>
       ) : (
@@ -134,11 +162,58 @@ function PrevNext({ site, page }: { site: Site; page: Page }) {
             <CardDescription>
               Next <ArrowRightIcon />
             </CardDescription>
-            <strong>{next.title}</strong>
+            <strong>{next.meta.navTitle ?? next.title}</strong>
           </a>
         </Card>
       )}
     </nav>
+  );
+}
+
+/** Starter picker + light/dark toggle. Plain buttons; client.js wires them up. */
+function ThemeControls() {
+  return (
+    <div className="docs-controls">
+      <fieldset className="docs-starters" aria-label="Starter theme">
+        {STARTERS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className="docs-starter"
+            data-starter-pick={s.id}
+            aria-pressed={s.id === DEFAULT_STARTER}
+            title={`${s.name} theme (${s.type})`}
+          >
+            <img src={sprite(s.dex)} alt={s.name} width={26} height={26} />
+          </button>
+        ))}
+      </fieldset>
+      <button
+        type="button"
+        className="docs-mode"
+        data-theme-toggle=""
+        aria-label="Colour mode: auto"
+        title="Colour mode"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <circle
+            cx="12"
+            cy="12"
+            r="5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span data-theme-label="">Auto</span>
+      </button>
+    </div>
   );
 }
 
@@ -163,16 +238,7 @@ function Header({
           ))}
           <NavLink href={assets.repo}>GitHub</NavLink>
         </Nav>
-        <button
-          type="button"
-          className="docs-theme void-button"
-          data-theme-toggle=""
-          data-variant="ghost"
-          data-size="sm"
-          aria-label="Colour theme"
-        >
-          <span data-theme-label="">Theme: system</span>
-        </button>
+        <ThemeControls />
       </Container>
       {page.layout === "page" && (
         <details className="docs-mobilenav">
@@ -181,6 +247,34 @@ function Header({
         </details>
       )}
     </header>
+  );
+}
+
+function Footer({ site, page }: { site: Site; page: Page }) {
+  return (
+    <footer className="docs-footer">
+      <Container size="full" className="docs-footer__inner">
+        <div className="docs-footer__party" aria-hidden="true">
+          {STARTERS.map((s) => (
+            <img
+              key={s.id}
+              src={sprite(s.dex)}
+              alt=""
+              width={30}
+              height={30}
+              loading="lazy"
+            />
+          ))}
+        </div>
+        <Text size="sm" tone="muted">
+          MIT-licensed software. Pokémon and Pokémon card text and images ©
+          Nintendo, Creatures and GAME FREAK; this project isn't affiliated with
+          them. Built with Void DS (Editorial). Every page is also{" "}
+          <a href={mdPathOf(page.url)}>Markdown</a>, indexed in{" "}
+          <a href={`${site.mount}llms.txt`}>llms.txt</a>.
+        </Text>
+      </Container>
+    </footer>
   );
 }
 
@@ -200,7 +294,7 @@ function Shell({
       ? `${site.title}: ${page.title}`
       : `${page.title} · ${site.title}`;
   return (
-    <html lang="en" data-void-brand="editorial">
+    <html lang="en" data-void-brand="editorial" data-starter={DEFAULT_STARTER}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -232,26 +326,12 @@ function Shell({
         </a>
         <Header site={site} page={page} assets={assets} />
         {children}
-        <footer className="docs-footer">
-          <Container size="full">
-            <Text size="sm" tone="muted">
-              MIT-licensed software. Pokémon card text and images belong to
-              their respective owners. This site is built with Void DS in the
-              Editorial brand. Each page is also available as{" "}
-              <a href={mdPathOf(page.url)}>Markdown</a>, and{" "}
-              <a href={`${site.mount}llms.txt`}>llms.txt</a> indexes them.
-            </Text>
-          </Container>
-        </footer>
+        <Footer site={site} page={page} />
         <script type="module" src={assets.js} />
       </body>
     </html>
   );
 }
-
-/** /guides/sets/ → /guides/sets.md; /engineering/ → /engineering/index.md */
-export const mdPathOf = (url: string): string =>
-  url === "/" ? "/index.md" : `${url.replace(/\/$/, "")}.md`;
 
 export function DocPage({
   site,
@@ -281,12 +361,14 @@ export function DocPage({
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{page.title}</BreadcrumbPage>
+                  <BreadcrumbPage>
+                    {page.meta.navTitle ?? page.title}
+                  </BreadcrumbPage>
                 </BreadcrumbItem>
               </Breadcrumb>
             )}
             <header className="docs-pagehead">
-              {page.eyebrow && <Eyebrow>{page.eyebrow}</Eyebrow>}
+              {section && <TypePill section={section} />}
               <Heading level={1}>{page.title}</Heading>
               {page.description && (
                 <Text size="lg" tone="muted">
@@ -301,6 +383,30 @@ export function DocPage({
         </main>
       </div>
     </Shell>
+  );
+}
+
+function CardFan() {
+  return (
+    <figure className="docs-fan">
+      <div className="docs-fan__cards">
+        {HERO_CARDS.map((c, i) => (
+          <img
+            key={c.id}
+            className="docs-fan__card"
+            data-i={i}
+            src={c.src}
+            alt={`${c.name} (${c.id})`}
+            width={245}
+            height={342}
+          />
+        ))}
+      </div>
+      <figcaption>
+        <code>tcg.cards.get("sm8-42")</code> · art from the snapshot's own image
+        host
+      </figcaption>
+    </figure>
   );
 }
 
@@ -324,13 +430,18 @@ export function HomePage({
     h.startsWith("/") && site.mount !== "/"
       ? site.mount.replace(/\/$/, "") + h
       : h;
+  const installHtml = install ? highlight(install, "sh") : null;
   return (
     <Shell site={site} page={page} assets={assets}>
       <main id="main" className="docs-home">
         <section className="docs-hero">
-          <Container size="lg">
-            <Stack gap={4} className="docs-hero__copy">
-              {page.eyebrow && <Eyebrow>{page.eyebrow}</Eyebrow>}
+          <Container size="lg" className="docs-hero__grid">
+            <div className="docs-hero__copy">
+              {page.eyebrow && (
+                <span className="docs-eyebrow">
+                  <Pokeball size={14} /> {page.eyebrow}
+                </span>
+              )}
               <Heading level={1} size={1} className="docs-hero__title">
                 {page.title}
               </Heading>
@@ -339,27 +450,29 @@ export function HomePage({
                   {page.description}
                 </Text>
               )}
-              {install && (
+              {installHtml && (
                 <pre
                   className="void-pre docs-code docs-hero__install"
                   data-language="sh"
                 >
-                  <code>{install}</code>
+                  {/* biome-ignore lint/security/noDangerouslySetInnerHtml: Prism output for a frontmatter string */}
+                  <code dangerouslySetInnerHTML={{ __html: installHtml }} />
                 </pre>
               )}
-              <Stack direction="row" gap={3} className="docs-hero__actions">
+              <div className="docs-hero__actions">
                 {primary && (
-                  <Button asChild>
+                  <Button asChild size="lg">
                     <a href={href(primary[1])}>{primary[0]}</a>
                   </Button>
                 )}
                 {secondary && (
-                  <Button asChild variant="outline">
+                  <Button asChild size="lg" variant="outline">
                     <a href={href(secondary[1])}>{secondary[0]}</a>
                   </Button>
                 )}
-              </Stack>
-            </Stack>
+              </div>
+            </div>
+            {page.meta.fan === "true" && <CardFan />}
           </Container>
         </section>
         <Container size="lg" className="docs-home__body">

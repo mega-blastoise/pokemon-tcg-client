@@ -35,6 +35,8 @@ export interface Page {
 export interface Section {
   id: string;
   title: string;
+  /** Energy type for the section's pill and sidebar dot (frontmatter `type:`). */
+  type: string;
   order: number;
   pages: Page[];
 }
@@ -158,6 +160,7 @@ export function loadSite(config: SiteConfig): Site {
     sections.push({
       id: dir.name,
       title: meta.title ?? dir.name,
+      type: meta.type ?? "colorless",
       order: Number(meta.order ?? 99),
       pages,
     });

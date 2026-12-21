@@ -12,10 +12,10 @@ This page is the shortest route from an empty directory on a remote machine to a
 mkdir tcg-scripts && cd tcg-scripts
 npm init -y
 npm pkg set type=module
-npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview
+npm install @johto-ai/tcg-client @johto-ai/tcg-data
 ```
 
-- **Use the `@preview` tag.** Until 1.0, npm's `latest` tag still points at `0.1.0-preview.1`, which has older data. Check what you got with `npm ls @johto-ai/tcg-data`.
+- **Check your data version.** `npm ls @johto-ai/tcg-data` shows which snapshot you have; the catalog changes only when you install a newer one.
 - **`type=module` is required.** The packages are ESM-only.
 - **The data package is about 88 MB unpacked.** Install it once per project, or share one copy by passing `databasePath` (see [Choosing a Snapshot](/guides/snapshots)).
 
@@ -58,7 +58,7 @@ Bun needs version 1.4.3 or later; older versions throw `UNSUPPORTED_RUNTIME`.
 | --- | --- |
 | `CONFIGURATION: This snapshot is a draft` | Preview data isn't release-ready. Pass `{ allowDraft: true }` to `createClientAsync`. |
 | `SyntaxError: Cannot use import statement outside a module` | Add `"type": "module"` to `package.json`, or name the file `.mjs` / `.mts`. |
-| Newer sets are missing | You installed `latest`. Reinstall with `@preview`. |
+| Newer sets are missing | Your `@johto-ai/tcg-data` is older. Run `npm install @johto-ai/tcg-data@latest`. |
 | The script never exits | Call `await tcg.close()`, ideally in `finally` as above. |
 | `ExperimentalWarning: SQLite is an experimental feature` | Expected on Node.js 24; see the flag above. |
 
@@ -72,4 +72,4 @@ console.log(tcg.snapshot.dataVersion, tcg.snapshot.source.commit);
 
 ## Working with decklists
 
-Add `@johto-ai/decklist@preview` to parse TCG Live exports and check them against Standard construction rules. See [Decklists](/guides/decklists) and the [decklist reference](/reference/decklist).
+Add `@johto-ai/decklist` to parse TCG Live exports and check them against Standard construction rules. See [Decklists](/guides/decklists) and the [decklist reference](/reference/decklist).

@@ -9,7 +9,7 @@ description: What this system is, how it is composed, and where to start reading
 This repository is a **small data platform**, not just an SDK. It turns a curated Git repository of Pokémon TCG card JSON into **immutable, hash-pinned snapshots**. It serves those snapshots through one typed client that behaves the same on Bun, Node.js, and browsers.
 
 > [!WARNING]
-> **Status (Dec 2026):** all four public packages are on npm as **previews** under the `preview` dist-tag. The latest are code `0.1.0-preview.2` and data `0.1.0-preview.3`: 177 sets and 20,776 cards, through Delta Reign. Preview data is a **draft** (`releaseReady: false`) because the catalog is not yet reviewed. Images for 176 sets are served from the owned CloudFront origin; Delta Reign's still point upstream. CI is green, including real-Chromium smoke and live GitHub CORS. No 1.0 exists. [Status & Priorities](/more/assessment) covers what still blocks it.
+> **Status (Dec 2026):** all four public packages are on npm as **previews**; the `latest` and `preview` dist-tags both point at the newest. The latest are code `0.1.0-preview.2` and data `0.1.0-preview.3`: 177 sets and 20,776 cards, through Delta Reign. Preview data is a **draft** (`releaseReady: false`) because the catalog is not yet reviewed. Images for 176 sets are served from the owned CloudFront origin; Delta Reign's still point upstream. CI is green, including real-Chromium smoke and live GitHub CORS. No 1.0 exists. [Status & Priorities](/more/assessment) covers what still blocks it.
 
 ## The system in one picture
 

@@ -7,7 +7,7 @@ order: 8
 `@johto-ai/decklist` turns decklist text into card printings and checks Standard deck construction. It is a separate package from the client, released with it in the code stream.
 
 ```sh
-npm install @johto-ai/decklist@preview
+npm install @johto-ai/decklist
 ```
 
 ```ts
