@@ -40,19 +40,20 @@ describe("markdown directives", () => {
 });
 
 describe("links", () => {
-  const [guide, eng] = SITES;
+  const [guide] = SITES;
   test("resolve within and across sites", () => {
-    if (!guide || !eng) throw new Error("sites missing");
-    expect(resolveHref("/guides/sets#x", guide, SITES)).toBe("/guides/sets/#x");
-    expect(resolveHref("/pipeline/cli", eng, SITES)).toBe(
+    if (!guide) throw new Error("guide site missing");
+    // A second mount, to keep multi-site resolution covered.
+    const eng = { ...guide, id: "engineering", mount: "/engineering/" };
+    const both = [guide, eng];
+    expect(resolveHref("/guides/sets#x", guide, both)).toBe("/guides/sets/#x");
+    expect(resolveHref("/pipeline/cli", eng, both)).toBe(
       "/engineering/pipeline/cli/",
     );
-    expect(resolveHref("site:engineering/pipeline/cli", guide, SITES)).toBe(
+    expect(resolveHref("site:engineering/pipeline/cli", guide, both)).toBe(
       "/engineering/pipeline/cli/",
     );
-    expect(resolveHref("https://x.dev/a", guide, SITES)).toBe(
-      "https://x.dev/a",
-    );
+    expect(resolveHref("https://x.dev/a", guide, both)).toBe("https://x.dev/a");
   });
 
   test("rebase prefixes root-absolute href/src only", () => {

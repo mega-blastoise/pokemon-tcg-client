@@ -48,6 +48,9 @@ export function llmsTxt(
       ...s.pages.map(line),
       "",
     ]),
+    ...(site.extras.length
+      ? ["## More", "", ...site.extras.map(line), ""]
+      : []),
     ...(others.length
       ? [
           "## Other sites",

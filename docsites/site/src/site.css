@@ -991,3 +991,21 @@ html[data-starter] {
     justify-content: flex-start;
   }
 }
+
+/* A fan inside a doc page, under the page head. */
+.docs-fan--inline {
+  margin-block: var(--void-sys-space-2) var(--void-sys-space-8);
+}
+.docs-fan--inline .docs-fan__cards {
+  width: min(100%, 24rem);
+  aspect-ratio: 1.3;
+}
+.docs-fan--inline .docs-fan__card {
+  top: 2%;
+  width: 44%;
+}
+@media (max-width: 40rem) {
+  .docs-fan--inline .docs-fan__cards {
+    width: 80%;
+  }
+}

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Static generator for the pokemon-tcg-client documentation sites (consumer guide + engineering). Markdown in docsites/*/content, rendered with @void-ds/react in the Editorial brand.",
+  "description": "Static generator for the pokemon-tcg-client documentation sites (the consumer guide). Markdown in docsites/*/content, rendered with @void-ds/react in the Editorial brand.",
   "scripts": {
     "build": "bun build.tsx",
     "dev": "bun dev.ts",

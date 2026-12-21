@@ -53,6 +53,8 @@ export interface SiteConfig {
 export interface Site extends SiteConfig {
   home: Page;
   sections: Section[];
+  /** Pages at the content root other than index.md (e.g. about.md → /about/). */
+  extras: Page[];
   pages: Page[];
 }
 
@@ -166,11 +168,16 @@ export function loadSite(config: SiteConfig): Site {
     });
   }
   sections.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+  const extras = readdirSync(root)
+    .filter((f) => f.endsWith(".md") && f !== "index.md" && !f.startsWith("_"))
+    .map((f) => load(config, join(root, f), f.replace(/\.md$/, ""), null))
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   return {
     ...config,
     home,
     sections,
-    pages: [home, ...sections.flatMap((s) => s.pages)],
+    extras,
+    pages: [home, ...sections.flatMap((s) => s.pages), ...extras],
   };
 }
 

@@ -5,7 +5,8 @@ Typed, snapshot-pinned Pokémon card data for Bun, Node.js, and browsers. No pai
 ```ts
 import { PokemonTCGClient } from "@johto-ai/tcg-client";
 
-const tcg = await PokemonTCGClient.createClientAsync();
+// Preview data is a draft snapshot; see the docs for why allowDraft is needed.
+const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true });
 try {
   const card = await tcg.cards.get("me1-3");
   const cards = await tcg.cards.getMany(["me1-3", "missing-1", "me1-3"]);

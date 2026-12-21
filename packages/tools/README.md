@@ -4,7 +4,7 @@ The Bun-only maintainer CLI and library that build, verify and extend the snapsh
 
 **You don't need this to use card data.** Install `@johto-ai/tcg-client` and `@johto-ai/tcg-data` instead.
 
-**[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/tools/)**  ·  [CLI reference](https://mega-blastoise.github.io/pokemon-tcg-client/engineering/pipeline/cli/)
+**[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/tools/)**  ·  [CLI reference](https://github.com/mega-blastoise/pokemon-tcg-client/blob/main/docs/engineering/pipeline/cli.md)
 
 ```sh
 bun add -d @johto-ai/tcg-tools

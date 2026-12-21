@@ -29,7 +29,7 @@ The tools need **Bun ≥ 1.4.3**; they don't run on Node.js. Every source build 
 | `submit` | Open a draft pull request against the data fork (dry run unless `--execute`) |
 | `ollama-inspect`, `extract`, `extract-batch`, `score` | Experimental printed-field extraction with a local Ollama model |
 
-Options and the full review workflow are in the engineering docs: [CLI reference](site:engineering/pipeline/cli) and [Pipeline overview](site:engineering/pipeline/overview).
+Every option and the full review workflow are in the repository's maintainer docs: the [CLI reference](https://github.com/mega-blastoise/pokemon-tcg-client/blob/main/docs/engineering/pipeline/cli.md) and the [pipeline overview](https://github.com/mega-blastoise/pokemon-tcg-client/blob/main/docs/engineering/pipeline/overview.md).
 
 ## Library
 
@@ -39,4 +39,4 @@ The same steps are exported as functions, for example `loadBaseline`, `buildSnap
 import { buildSnapshot, loadBaseline, verifySnapshot } from "@johto-ai/tcg-tools";
 ```
 
-See [Snapshot Builder](site:engineering/pipeline/snapshot) for how they fit together.
+The [snapshot builder notes](https://github.com/mega-blastoise/pokemon-tcg-client/blob/main/docs/engineering/pipeline/snapshot.md) explain how they fit together.

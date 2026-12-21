@@ -1,8 +1,9 @@
 /**
  * @module build Static build for every pokemon-tcg-client docsite into one deployment.
  *
- *   bun build.tsx   → dist/ : the consumer guide at /, engineering docs at /engineering/,
- *                    each page as <page>/index.html and <page>.md, plus llms.txt per site.
+ *   bun build.tsx   → dist/ : the consumer guide at /, each page as <page>/index.html and
+ *                    <page>.md, plus llms.txt. SITES can hold more than one site (each at its
+ *                    own mount); maintainer docs live in docs/ instead and aren't published.
  *
  * Pages use root-absolute links. For a sub-path host (GitHub Pages serves
  * /pokemon-tcg-client/) set DOCS_BASE and every root-absolute href/src is prefixed
@@ -31,14 +32,6 @@ export const SITES: readonly SiteConfig[] = [
     root: here("../guide/content"),
     summary:
       "Consumer documentation for @johto-ai/tcg-client, @johto-ai/tcg-data, @johto-ai/decklist and @johto-ai/tcg-tools: typed, snapshot-pinned Pokémon TCG card data for Bun, Node.js and browsers.",
-  },
-  {
-    id: "engineering",
-    title: "TCG Client Engineering",
-    mount: "/engineering/",
-    root: here("../engineering/content"),
-    summary:
-      "Contributor documentation for the pokemon-tcg-client repository: architecture, the data pipeline, invariants, releases and operations.",
   },
 ];
 
@@ -73,6 +66,7 @@ async function copyCss(): Promise<string[]> {
   );
   await cp(here("src/site.css"), join(OUT, "assets/site.css"));
   await cp(here("src/favicon.svg"), join(OUT, "assets/favicon.svg"));
+  await cp(here("src/images"), join(OUT, "assets/images"), { recursive: true });
   return ["/assets/void.css", "/assets/site.css"];
 }
 

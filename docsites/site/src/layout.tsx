@@ -24,7 +24,13 @@ import {
 import type { ReactNode } from "react";
 import type { Page, Section, Site } from "./content";
 import { highlight } from "./highlight";
-import { DEFAULT_STARTER, HERO_CARDS, STARTERS, sprite } from "./pokemon";
+import {
+  type CardArt,
+  DEFAULT_STARTER,
+  FANS,
+  STARTERS,
+  sprite,
+} from "./pokemon";
 
 export interface Assets {
   css: string[];
@@ -115,6 +121,15 @@ function SideNav({ site, current }: { site: Site; current: Page }) {
           ))}
         </div>
       ))}
+      {site.extras.length > 0 && (
+        <div className="docs-sidenav__group">
+          {site.extras.map((p) => (
+            <NavLink key={p.url} href={p.url} active={p.url === current.url}>
+              {p.meta.navTitle ?? p.title}
+            </NavLink>
+          ))}
+        </div>
+      )}
     </Nav>
   );
 }
@@ -231,9 +246,15 @@ function Header({
       <Container size="full" className="docs-header__inner">
         <Wordmark site={site} />
         <Nav aria-label="Sites" className="docs-header__nav">
-          {assets.sites.map((s) => (
-            <NavLink key={s.id} href={s.home.url} active={s.id === site.id}>
-              {s.home.meta.label ?? s.title}
+          {assets.sites.length > 1 &&
+            assets.sites.map((s) => (
+              <NavLink key={s.id} href={s.home.url} active={s.id === site.id}>
+                {s.home.meta.label ?? s.title}
+              </NavLink>
+            ))}
+          {site.extras.map((p) => (
+            <NavLink key={p.url} href={p.url} active={p.url === page.url}>
+              {p.meta.navTitle ?? p.title}
             </NavLink>
           ))}
           <NavLink href={assets.repo}>GitHub</NavLink>
@@ -345,6 +366,7 @@ export function DocPage({
   body: ReactNode;
 }) {
   const section = site.sections.find((s) => s.id === page.section);
+  const fan = fanOf(page);
   return (
     <Shell site={site} page={page} assets={assets}>
       <div className="docs-layout">
@@ -376,6 +398,9 @@ export function DocPage({
                 </Text>
               )}
             </header>
+            {fan && (
+              <CardFan cards={fan} caption={page.meta.fanCaption} inline />
+            )}
             <Prose className="docs-prose">{body}</Prose>
             <PrevNext site={site} page={page} />
           </article>
@@ -386,28 +411,56 @@ export function DocPage({
   );
 }
 
-function CardFan() {
+/** Cards named by a page's `fan:` frontmatter (see FANS), or null. */
+function fanOf(page: Page): readonly CardArt[] | null {
+  const name = page.meta.fan;
+  if (!name) return null;
+  const cards = FANS[name];
+  if (!cards) throw new Error(`${page.file}: unknown fan "${name}"`);
+  return cards;
+}
+
+function CardFan({
+  cards,
+  caption,
+  inline = false,
+}: {
+  cards: readonly CardArt[];
+  caption?: string;
+  inline?: boolean;
+}) {
   return (
-    <figure className="docs-fan">
+    <figure className={inline ? "docs-fan docs-fan--inline" : "docs-fan"}>
       <div className="docs-fan__cards">
-        {HERO_CARDS.map((c, i) => (
+        {cards.map((c, i) => (
           <img
             key={c.id}
             className="docs-fan__card"
             data-i={i}
             src={c.src}
             alt={`${c.name} (${c.id})`}
-            width={245}
-            height={342}
+            width={490}
+            height={684}
           />
         ))}
       </div>
-      <figcaption>
-        <code>tcg.cards.get("sm8-42")</code> · art from the snapshot's own image
-        host
-      </figcaption>
+      {caption && (
+        <figcaption>
+          {/* biome-ignore lint/security/noDangerouslySetInnerHtml: frontmatter caption, inline code only */}
+          <span dangerouslySetInnerHTML={{ __html: inlineCode(caption) }} />
+        </figcaption>
+      )}
     </figure>
   );
+}
+
+/** Escape text and turn `code` spans into <code>. */
+function inlineCode(text: string): string {
+  const esc = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return esc.replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
 export function HomePage({
@@ -431,6 +484,7 @@ export function HomePage({
       ? site.mount.replace(/\/$/, "") + h
       : h;
   const installHtml = install ? highlight(install, "sh") : null;
+  const fan = fanOf(page);
   return (
     <Shell site={site} page={page} assets={assets}>
       <main id="main" className="docs-home">
@@ -472,7 +526,7 @@ export function HomePage({
                 )}
               </div>
             </div>
-            {page.meta.fan === "true" && <CardFan />}
+            {fan && <CardFan cards={fan} caption={page.meta.fanCaption} />}
           </Container>
         </section>
         <Container size="lg" className="docs-home__body">

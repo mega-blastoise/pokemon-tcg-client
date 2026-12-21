@@ -1,10 +1,13 @@
 /**
- * @module pokemon The site's Pokémon theme data: Johto starter themes, sprites and the hero cards.
+ * @module pokemon The site's Pokémon theme data: Johto starter themes, sprites and card art.
  *
- * Card art is served by this project's own image host. URLs are content-addressed
- * (sha256), so pinning them here can't go stale; they were taken from the
- * `images.large` fields of data 0.1.0-preview.3.
+ * Every image is vendored in src/images and served from /assets/images, so the
+ * site has no third-party image hosts:
+ *   - sprite-<dex>.svg: PokeAPI's Dream World artwork (the set deckvault.gg uses)
+ *   - card-<id>.webp: `images.large` from data 0.1.0-preview.3, resized to 490px wide
+ * To add one, download it into src/images; the build fails on a missing file.
  */
+import { existsSync } from "node:fs";
 
 export type StarterId = "chikorita" | "cyndaquil" | "totodile";
 
@@ -23,42 +26,41 @@ export const STARTERS: readonly Starter[] = [
 ];
 export const DEFAULT_STARTER: StarterId = "totodile";
 
-/** PokeAPI's Dream World artwork, as deckvault.gg uses. */
-export const sprite = (dex: number): string =>
-  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/${dex}.svg`;
+const IMAGES = new URL("./images/", import.meta.url).pathname;
 
-const CDN = "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/";
+function asset(file: string): string {
+  if (!existsSync(IMAGES + file))
+    throw new Error(`docs: missing image src/images/${file}`);
+  return `/assets/images/${file}`;
+}
 
-/** The starters' final evolutions, fanned in the guide's hero. */
-export const HERO_CARDS = [
-  {
-    id: "me1-10",
-    name: "Meganium",
-    src: `${CDN}4bcc89c01829297ae38879573891c9a5f5209d0cc16326d79323e21e94f3f0ea.png`,
-  },
-  {
-    id: "sm8-42",
-    name: "Typhlosion",
-    src: `${CDN}a0237e2e1d92ceeb857bff1252ac08326cf7e051cb68fe8ca3dfcab845eb6a39.png`,
-  },
-  {
-    id: "sv5-41",
-    name: "Feraligatr",
-    src: `${CDN}4761c19d174ca2700e8811aff9392c69d613b84c254e393832e22b57e682008f.png`,
-  },
-] as const;
+/** Root-absolute URL of a vendored Dream World sprite. */
+export const sprite = (dex: number): string => asset(`sprite-${dex}.svg`);
 
-/** Energy-type colours for section pills; keys are the `type:` frontmatter of a section. */
-export const TYPES = [
-  "colorless",
-  "grass",
-  "fire",
-  "water",
-  "lightning",
-  "psychic",
-  "fighting",
-  "darkness",
-  "metal",
-  "dragon",
-] as const;
-export type EnergyType = (typeof TYPES)[number];
+export interface CardArt {
+  id: string;
+  name: string;
+  src: string;
+}
+const card = (id: string, name: string): CardArt => ({
+  id,
+  name,
+  src: asset(`card-${id}.webp`),
+});
+
+/** The Johto starters' final evolutions, fanned in the guide's hero. */
+export const HERO_CARDS: readonly CardArt[] = [
+  card("me1-10", "Meganium"),
+  card("sv10-34", "Ethan's Typhlosion"),
+  card("sv5-41", "Feraligatr"),
+];
+
+/** Named card fans usable from Markdown frontmatter (`fan: <name>`). */
+export const FANS: Record<string, readonly CardArt[]> = {
+  johto: HERO_CARDS,
+  lopunny: [
+    card("sv8pt5-80", "Dudunsparce"),
+    card("me2-84", "Mega Lopunny ex"),
+    card("me2pt5-47", "Mega Froslass ex"),
+  ],
+};

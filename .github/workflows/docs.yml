@@ -1,6 +1,6 @@
-# Build the documentation sites on every PR that touches them, and deploy them to
-# GitHub Pages from main. Served at https://mega-blastoise.github.io/pokemon-tcg-client/
-# (consumer guide) and .../engineering/ (contributor docs); a sub-path, hence DOCS_BASE.
+# Build the documentation site on every PR that touches it, and deploy it to GitHub
+# Pages from main. Served at https://mega-blastoise.github.io/pokemon-tcg-client/,
+# a sub-path, hence DOCS_BASE. Maintainer docs stay in docs/ and aren't published.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 name: Docs
 
