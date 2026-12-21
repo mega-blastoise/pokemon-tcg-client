@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Typed Pokémon TCG card and set client for Bun, Node.js and browsers.",
+  "homepage": "https://mega-blastoise.github.io/pokemon-tcg-client/",
   "license": "MIT",
   "repository": {
     "type": "git",

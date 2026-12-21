@@ -1,7 +1,28 @@
 # @johto-ai/tcg-tools
 
-Bun-only maintainer tools. Run `tcg-tools --help` for commands and consult the repository's `docs/maintainers.md` for the review workflow.
+The Bun-only maintainer CLI and library that build, verify and extend the snapshots behind [`@johto-ai/tcg-client`](https://www.npmjs.com/package/@johto-ai/tcg-client).
 
-Imports and image extraction create local drafts. They never approve canonical data or invoke paid inference. Snapshot building consumes reviewed JSON, not models. Acquisition and PR submission are explicit operations; PR submission is dry-run unless `--execute` is provided. Published datasets require complete reviewed inventories and owned checked asset bytes. CloudFront publication is verified before npm publication.
+**You don't need this to use card data.** Install `@johto-ai/tcg-client` and `@johto-ai/tcg-data` instead.
 
-The compiled CLI and declarations ship in `dist/`; no TypeScript source is exported.
+**[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/tools/)**  ·  [CLI reference](https://mega-blastoise.github.io/pokemon-tcg-client/engineering/pipeline/cli/)
+
+```sh
+bun add -d @johto-ai/tcg-tools@preview
+bunx tcg-tools --help
+# tcg-tools <audit|build-snapshot|verify-snapshot|assets|import|validate|prepare|submit|...> [options]
+```
+
+Requires **Bun ≥ 1.4.3**.
+
+## Safety
+
+- Every source build pins the dataset commit in `dataset-source.json`.
+- Imports and image extraction only create local drafts. They never approve canonical data or call paid inference.
+- Network image downloads and pull-request submission need explicit flags. `submit` is a dry run unless you pass `--execute`.
+- Published datasets need complete reviewed inventories and owned, checked image bytes.
+
+The compiled CLI and type declarations ship in `dist/`.
+
+## License
+
+MIT.

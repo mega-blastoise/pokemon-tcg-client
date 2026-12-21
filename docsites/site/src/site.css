@@ -1,0 +1,402 @@
+/* pokemon-tcg-client docs chrome, adapted from the Void DS docs site. Layout only: every colour, font, radius and space is a Void sys
+ * token, so the whole site re-themes with data-void-brand / data-void-mode.
+ * Unlayered on purpose (consumer CSS sits above the void.* layers). */
+
+:root {
+  scroll-padding-top: 5rem;
+}
+.docs-body {
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--void-sys-color-surface-0);
+  color: var(--void-sys-color-text);
+  font-family: var(--void-sys-font-ui);
+}
+
+.docs-skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+.docs-skip:focus {
+  left: 0.5rem;
+  padding: var(--void-sys-space-2) var(--void-sys-space-3);
+  background: var(--void-sys-color-surface-overlay);
+  border-radius: var(--void-sys-radius-md);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.docs-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-0) 86%,
+    transparent
+  );
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+}
+.docs-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-6);
+  height: 3.75rem;
+}
+.docs-header__nav {
+  flex: 1;
+}
+.docs-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--void-sys-space-2);
+  font: 700 1.05rem / 1 var(--void-sys-font-display);
+  letter-spacing: -0.01em;
+  color: var(--void-sys-color-text-strong);
+  text-decoration: none;
+}
+.docs-theme-controls {
+  display: flex;
+  gap: var(--void-sys-space-2);
+  align-items: center;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.docs-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+.docs-sidebar {
+  position: sticky;
+  top: 3.75rem;
+  align-self: start;
+  max-height: calc(100vh - 3.75rem);
+  overflow-y: auto;
+  padding: var(--void-sys-space-6) var(--void-sys-space-4)
+    var(--void-sys-space-8);
+  border-right: 1px solid var(--void-sys-color-hairline);
+}
+.docs-sidenav {
+  gap: var(--void-sys-space-6);
+}
+.docs-sidenav .void-nav__heading {
+  margin-bottom: var(--void-sys-space-1);
+}
+.docs-sidenav__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.docs-sidenav .void-navlink,
+.docs-toc .void-navlink {
+  /* consumer override through Nav's public vars: quieter links for long lists */
+  --void-nav-fg: var(--void-sys-color-text-muted);
+  --void-nav-min-height: 2rem;
+  --void-nav-font-weight: 400;
+}
+.docs-sidenav .void-navlink {
+  justify-content: space-between;
+}
+.docs-mobilenav {
+  display: none;
+}
+
+.docs-main {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) 13rem;
+  justify-content: center;
+  gap: var(--void-sys-space-10);
+  padding: var(--void-sys-space-8) var(--void-sys-space-8)
+    var(--void-sys-space-12);
+}
+.docs-article {
+  min-width: 0;
+}
+.docs-crumbs {
+  margin-bottom: var(--void-sys-space-4);
+}
+.docs-pagehead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-3);
+  margin-bottom: var(--void-sys-space-8);
+}
+.docs-pagehead .void-heading {
+  margin: 0;
+}
+
+.docs-toc {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+}
+.docs-toc .void-navlink {
+  --void-nav-font-size: var(--void-sys-text-sm);
+}
+
+/* ── Prose additions ────────────────────────────────────────────────────── */
+.docs-prose {
+  max-width: none;
+}
+.docs-anchor {
+  position: relative;
+}
+.docs-anchor__link {
+  margin-inline-start: 0.4em;
+  color: var(--void-sys-color-text-subtle);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity var(--void-sys-motion-duration-fast, 120ms);
+}
+.docs-anchor:hover .docs-anchor__link,
+.docs-anchor__link:focus-visible {
+  opacity: 1;
+}
+.docs-table .void-table__cell:first-child code {
+  white-space: nowrap;
+}
+.docs-table .void-table__cell {
+  vertical-align: top;
+}
+.docs-callout p {
+  margin: 0;
+}
+.docs-callout p + p {
+  margin-top: 0.5em;
+}
+
+/* ── Prev / next ────────────────────────────────────────────────────────── */
+.docs-prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--void-sys-space-4);
+  margin-top: var(--void-sys-space-12);
+}
+.docs-prevnext a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-1);
+  text-decoration: none;
+  color: var(--void-sys-color-text-strong);
+}
+.docs-prevnext a[data-align="end"] {
+  align-items: flex-end;
+  text-align: end;
+}
+.docs-prevnext .void-card__description {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--void-sys-space-1);
+}
+.docs-prevnext .void-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ── Home ───────────────────────────────────────────────────────────────── */
+.docs-home {
+  flex: 1;
+}
+.docs-hero {
+  padding: var(--void-sys-space-12) 0 var(--void-sys-space-10);
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+  background:
+    radial-gradient(
+      60rem 24rem at 85% -10%,
+      var(--void-sys-color-accent-wash),
+      transparent 70%
+    ),
+    var(--void-sys-color-surface-0);
+}
+.docs-hero__copy {
+  max-width: 44rem;
+}
+.docs-hero__title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.docs-hero__lede {
+  max-width: 38rem;
+}
+.docs-hero__demo {
+  margin-top: var(--void-sys-space-10);
+}
+.docs-home__body {
+  padding-block: var(--void-sys-space-10) var(--void-sys-space-12);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.docs-footer {
+  border-top: 1px solid var(--void-sys-color-hairline);
+  padding-block: var(--void-sys-space-6);
+}
+.docs-footer .void-text {
+  margin: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 75rem) {
+  .docs-main {
+    grid-template-columns: minmax(0, 46rem);
+  }
+  .docs-toc {
+    display: none;
+  }
+}
+@media (max-width: 60rem) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-sidebar,
+  .docs-header__nav {
+    display: none;
+  }
+  .docs-header__inner {
+    justify-content: space-between;
+  }
+  .docs-mobilenav {
+    display: block;
+    padding: var(--void-sys-space-3) var(--void-sys-space-4);
+    border-bottom: 1px solid var(--void-sys-color-hairline);
+  }
+  .docs-mobilenav summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--void-sys-color-text-strong);
+  }
+  .docs-mobilenav .docs-sidenav {
+    padding-top: var(--void-sys-space-4);
+  }
+  .docs-main {
+    display: block;
+    min-width: 0;
+    padding: var(--void-sys-space-6) var(--void-sys-space-4)
+      var(--void-sys-space-10);
+  }
+  .docs-prevnext {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 40rem) {
+  .docs-header__inner {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: var(--void-sys-space-2);
+    padding-block: var(--void-sys-space-3);
+  }
+  .docs-sidebar {
+    top: 0;
+  }
+  .docs-hero__title {
+    font-size: 2.25rem;
+  }
+}
+
+/* ── pokemon-tcg-client additions ───────────────────────────────────────── */
+.docs-header__nav {
+  display: flex;
+  justify-content: flex-end;
+}
+.docs-theme {
+  white-space: nowrap;
+}
+.docs-wordmark svg {
+  color: var(--void-sys-color-text-strong);
+}
+
+/* Code blocks: room for the copy button that src/client.js adds. */
+.docs-prose pre.docs-code {
+  position: relative;
+}
+.docs-copy {
+  position: absolute;
+  top: var(--void-sys-space-2);
+  right: var(--void-sys-space-2);
+  font: 500 var(--void-sys-text-xs, 0.75rem) var(--void-sys-font-ui);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--void-sys-radius-sm);
+  border: 1px solid var(--void-sys-color-hairline);
+  background: var(
+    --void-sys-color-surface-raised,
+    var(--void-sys-color-surface-1)
+  );
+  color: var(--void-sys-color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--void-sys-motion-duration-fast, 120ms);
+}
+pre.docs-code:hover .docs-copy,
+.docs-copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .docs-copy {
+    opacity: 1;
+  }
+}
+
+/* Tabs: without JS every panel shows under its label; enhanced, one panel at a time. */
+.docs-tabs {
+  margin-block: var(--void-sys-space-5);
+}
+.docs-tabs__list {
+  margin-bottom: var(--void-sys-space-3);
+}
+.docs-tabs__label {
+  font: 600 var(--void-sys-text-sm) var(--void-sys-font-ui);
+  color: var(--void-sys-color-text-muted);
+  margin: var(--void-sys-space-4) 0 var(--void-sys-space-2);
+}
+.docs-tabs.is-enhanced .docs-tabs__label {
+  display: none;
+}
+.docs-tabs__panel > :first-child {
+  margin-top: 0;
+}
+
+/* Card grids from :::cards */
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--void-sys-space-4);
+  margin-block: var(--void-sys-space-5);
+}
+.docs-cards a {
+  text-decoration: none;
+  color: inherit;
+}
+.docs-cards .void-card__title {
+  font-family: var(--void-sys-font-ui);
+}
+
+.docs-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--void-sys-space-5);
+}
+.docs-hero__install {
+  margin: var(--void-sys-space-2) 0 0;
+  max-width: 40rem;
+}
+.docs-hero__actions {
+  flex-wrap: wrap;
+}
+
+/* Tab panels inherit the prose size (void-tabs__content is sized for UI text). */
+.docs-prose .docs-tabs__panel {
+  font-size: inherit;
+  line-height: inherit;
+}
+.docs-pagehead .void-text {
+  font-size: var(--void-sys-text-lg, 1.2rem);
+  line-height: 1.5;
+}

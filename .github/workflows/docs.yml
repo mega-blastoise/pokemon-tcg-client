@@ -1,0 +1,61 @@
+# Build the documentation sites on every PR that touches them, and deploy them to
+# GitHub Pages from main. Served at https://mega-blastoise.github.io/pokemon-tcg-client/
+# (consumer guide) and .../engineering/ (contributor docs); a sub-path, hence DOCS_BASE.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Docs
+
+on:
+  pull_request:
+    paths: ["docsites/**", ".github/workflows/docs.yml"]
+  push:
+    branches: [main]
+    paths: ["docsites/**", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docsites/site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: bun install --frozen-lockfile
+      - run: bun x tsc -p tsconfig.json
+      - run: bun test
+      - run: bun build.tsx
+        env:
+          DOCS_BASE: /pokemon-tcg-client/
+          DOCS_ORIGIN: https://mega-blastoise.github.io
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docsites/site/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
