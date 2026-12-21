@@ -10,7 +10,8 @@
       "!.release",
       "!source-fork",
       "!accepted-assets",
-      "!bun.lock"
+      "!bun.lock",
+      "!docsites/site/src/images"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },

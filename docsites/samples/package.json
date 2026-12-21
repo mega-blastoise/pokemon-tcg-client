@@ -1,0 +1,18 @@
+{
+  "name": "@johto-ai/tcg-docs-samples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs every documented call against the published packages and writes the real results to docsites/site/src/samples.json.",
+  "engines": {
+    "node": ">=24.6.0"
+  },
+  "scripts": {
+    "generate": "node --disable-warning=ExperimentalWarning generate.mjs"
+  },
+  "dependencies": {
+    "@johto-ai/decklist": "0.1.0-preview.2",
+    "@johto-ai/tcg-client": "0.1.0-preview.2",
+    "@johto-ai/tcg-data": "0.1.0-preview.3"
+  }
+}

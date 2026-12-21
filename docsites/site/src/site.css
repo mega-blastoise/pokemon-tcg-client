@@ -1,0 +1,1137 @@
+/* pokemon-tcg-client docs chrome, adapted from the Void DS docs site. Layout only: every color, font, radius and space is a Void sys
+ * token, so the whole site re-themes with data-void-brand / data-void-mode.
+ * Unlayered on purpose (consumer CSS sits above the void.* layers). */
+
+:root {
+  scroll-padding-top: 5rem;
+}
+.docs-body {
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--void-sys-color-surface-0);
+  color: var(--void-sys-color-text);
+  font-family: var(--void-sys-font-ui);
+}
+
+.docs-skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+.docs-skip:focus {
+  left: 0.5rem;
+  padding: var(--void-sys-space-2) var(--void-sys-space-3);
+  background: var(--void-sys-color-surface-overlay);
+  border-radius: var(--void-sys-radius-md);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.docs-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-0) 86%,
+    transparent
+  );
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+}
+.docs-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-6);
+  height: 3.75rem;
+}
+.docs-header__nav {
+  flex: 1;
+}
+.docs-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--void-sys-space-2);
+  font: 700 1.05rem / 1 var(--void-sys-font-display);
+  letter-spacing: -0.01em;
+  color: var(--void-sys-color-text-strong);
+  text-decoration: none;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.docs-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+.docs-sidebar {
+  position: sticky;
+  top: 3.75rem;
+  align-self: start;
+  max-height: calc(100vh - 3.75rem);
+  overflow-y: auto;
+  padding: var(--void-sys-space-6) var(--void-sys-space-4)
+    var(--void-sys-space-8);
+  border-right: 1px solid var(--void-sys-color-hairline);
+}
+.docs-sidenav {
+  gap: var(--void-sys-space-6);
+}
+.docs-sidenav .void-nav__heading {
+  margin-bottom: var(--void-sys-space-1);
+}
+.docs-sidenav__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.docs-sidenav .void-navlink,
+.docs-toc .void-navlink {
+  /* consumer override through Nav's public vars: quieter links for long lists */
+  --void-nav-fg: var(--void-sys-color-text-muted);
+  --void-nav-min-height: 2rem;
+  --void-nav-font-weight: 400;
+}
+.docs-sidenav .void-navlink {
+  justify-content: space-between;
+}
+.docs-mobilenav {
+  display: none;
+}
+
+.docs-main {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) 13rem;
+  justify-content: center;
+  gap: var(--void-sys-space-10);
+  padding: var(--void-sys-space-8) var(--void-sys-space-8)
+    var(--void-sys-space-12);
+}
+.docs-article {
+  min-width: 0;
+}
+.docs-crumbs {
+  margin-bottom: var(--void-sys-space-4);
+}
+.docs-pagehead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-3);
+  margin-bottom: var(--void-sys-space-8);
+}
+.docs-pagehead .void-heading {
+  margin: 0;
+}
+
+.docs-toc {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+}
+.docs-toc .void-navlink {
+  --void-nav-font-size: var(--void-sys-text-sm);
+}
+
+/* ── Prose additions ────────────────────────────────────────────────────── */
+.docs-prose {
+  max-width: none;
+}
+.docs-anchor {
+  position: relative;
+}
+.docs-anchor__link {
+  margin-inline-start: 0.4em;
+  color: var(--void-sys-color-text-subtle);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity var(--void-sys-motion-duration-fast, 120ms);
+}
+.docs-anchor:hover .docs-anchor__link,
+.docs-anchor__link:focus-visible {
+  opacity: 1;
+}
+.docs-table .void-table__cell:first-child code {
+  white-space: nowrap;
+}
+.docs-table .void-table__cell {
+  vertical-align: top;
+}
+.docs-callout p {
+  margin: 0;
+}
+.docs-callout p + p {
+  margin-top: 0.5em;
+}
+
+/* ── Prev / next ────────────────────────────────────────────────────────── */
+.docs-prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--void-sys-space-4);
+  margin-top: var(--void-sys-space-12);
+}
+.docs-prevnext a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-1);
+  text-decoration: none;
+  color: var(--void-sys-color-text-strong);
+}
+.docs-prevnext a[data-align="end"] {
+  align-items: flex-end;
+  text-align: end;
+}
+.docs-prevnext .void-card__description {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--void-sys-space-1);
+}
+.docs-prevnext .void-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ── Home ───────────────────────────────────────────────────────────────── */
+.docs-home {
+  flex: 1;
+}
+.docs-hero {
+  padding: var(--void-sys-space-12) 0 var(--void-sys-space-10);
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+  background:
+    radial-gradient(
+      60rem 24rem at 85% -10%,
+      var(--void-sys-color-accent-wash),
+      transparent 70%
+    ),
+    var(--void-sys-color-surface-0);
+}
+.docs-hero__copy {
+  max-width: 44rem;
+}
+.docs-hero__title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.docs-hero__lede {
+  max-width: 38rem;
+}
+.docs-hero__demo {
+  margin-top: var(--void-sys-space-10);
+}
+.docs-home__body {
+  padding-block: var(--void-sys-space-10) var(--void-sys-space-12);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.docs-footer {
+  border-top: 1px solid var(--void-sys-color-hairline);
+  padding-block: var(--void-sys-space-6);
+}
+.docs-footer .void-text {
+  margin: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 75rem) {
+  .docs-main {
+    grid-template-columns: minmax(0, 46rem);
+  }
+  .docs-toc {
+    display: none;
+  }
+}
+@media (max-width: 60rem) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-sidebar {
+    display: none;
+  }
+  .docs-header__inner {
+    justify-content: space-between;
+  }
+  .docs-mobilenav {
+    display: block;
+    padding: var(--void-sys-space-3) var(--void-sys-space-4);
+    border-bottom: 1px solid var(--void-sys-color-hairline);
+  }
+  .docs-mobilenav summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--void-sys-color-text-strong);
+  }
+  .docs-mobilenav .docs-sidenav {
+    padding-top: var(--void-sys-space-4);
+  }
+  .docs-main {
+    display: block;
+    min-width: 0;
+    padding: var(--void-sys-space-6) var(--void-sys-space-4)
+      var(--void-sys-space-10);
+  }
+  .docs-prevnext {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 40rem) {
+  .docs-header__inner {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: var(--void-sys-space-2);
+    padding-block: var(--void-sys-space-3);
+  }
+  .docs-sidebar {
+    top: 0;
+  }
+  .docs-hero__title {
+    font-size: 2.25rem;
+  }
+}
+
+/* ── pokemon-tcg-client additions ───────────────────────────────────────── */
+.docs-header__nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Code blocks: room for the copy button that src/client.js adds. */
+pre.docs-code {
+  position: relative;
+}
+.docs-copy {
+  position: absolute;
+  top: var(--void-sys-space-2);
+  right: var(--void-sys-space-2);
+  font: 500 var(--void-sys-text-xs, 0.75rem) var(--void-sys-font-ui);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--void-sys-radius-sm);
+  border: 1px solid var(--void-sys-color-hairline);
+  background: var(
+    --void-sys-color-surface-raised,
+    var(--void-sys-color-surface-1)
+  );
+  color: var(--void-sys-color-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--void-sys-motion-duration-fast, 120ms);
+}
+pre.docs-code:hover .docs-copy,
+.docs-copy:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .docs-copy {
+    opacity: 1;
+  }
+}
+
+/* Tabs: without JS every panel shows under its label; enhanced, one panel at a time. */
+.docs-tabs {
+  margin-block: var(--void-sys-space-5);
+}
+.docs-tabs__list {
+  margin-bottom: var(--void-sys-space-3);
+}
+.docs-tabs__label {
+  font: 600 var(--void-sys-text-sm) var(--void-sys-font-ui);
+  color: var(--void-sys-color-text-muted);
+  margin: var(--void-sys-space-4) 0 var(--void-sys-space-2);
+}
+.docs-tabs.is-enhanced .docs-tabs__label {
+  display: none;
+}
+.docs-tabs__panel > :first-child {
+  margin-top: 0;
+}
+
+/* Card grids from :::cards */
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--void-sys-space-4);
+  margin-block: var(--void-sys-space-5);
+}
+.docs-cards a {
+  text-decoration: none;
+  color: inherit;
+}
+.docs-cards .void-card__title {
+  font-family: var(--void-sys-font-ui);
+}
+
+.docs-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--void-sys-space-5);
+}
+.docs-hero__install {
+  margin: var(--void-sys-space-2) 0 0;
+  max-width: 40rem;
+}
+.docs-hero__actions {
+  flex-wrap: wrap;
+}
+
+/* Tab panels inherit the prose size (void-tabs__content is sized for UI text). */
+.docs-prose .docs-tabs__panel {
+  font-size: inherit;
+  line-height: inherit;
+}
+.docs-pagehead .void-text {
+  font-size: var(--void-sys-text-lg, 1.2rem);
+  line-height: 1.5;
+}
+
+/* ═══ Pokémon theme ══════════════════════════════════════════════════════════
+ * Everything below reads Void DS roles and ref ramps, so it follows light/dark.
+ * The starter picked in the header re-points the accent roles; the rest of the
+ * system (buttons, links, nav, focus rings) follows automatically. */
+
+/* ── Starter themes (accent roles) ───────────────────────────────────────── */
+html[data-starter="totodile"] {
+  --starter: sky;
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-sky-700),
+    var(--void-ref-color-sky-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-sky-600),
+    var(--void-ref-color-sky-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-sky-500),
+    var(--void-ref-color-sky-400)
+  );
+}
+html[data-starter="chikorita"] {
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-green-700),
+    var(--void-ref-color-green-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-green-800),
+    var(--void-ref-color-green-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-green-600),
+    var(--void-ref-color-green-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-green-500),
+    var(--void-ref-color-green-400)
+  );
+}
+html[data-starter="cyndaquil"] {
+  --void-sys-color-accent: light-dark(
+    var(--void-ref-color-orange-700),
+    var(--void-ref-color-orange-400)
+  );
+  --void-sys-color-accent-hover: light-dark(
+    var(--void-ref-color-orange-800),
+    var(--void-ref-color-orange-300)
+  );
+  --void-sys-color-focus: light-dark(
+    var(--void-ref-color-orange-600),
+    var(--void-ref-color-orange-400)
+  );
+  --docs-accent-raw: light-dark(
+    var(--void-ref-color-orange-500),
+    var(--void-ref-color-orange-400)
+  );
+}
+html[data-starter] {
+  --void-sys-color-accent-wash: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 14%,
+    var(--void-sys-color-surface-0)
+  );
+  --void-sys-color-accent-muted: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 24%,
+    var(--void-sys-color-surface-0)
+  );
+  --void-sys-color-accent-ring: color-mix(
+    in oklab,
+    var(--docs-accent-raw) 45%,
+    transparent
+  );
+  /* Pikachu yellow, the constant second glow (as on the johto blog). */
+  --docs-spark: var(--void-ref-color-amber-400);
+}
+
+/* ── Background: faint grid + two glows ──────────────────────────────────── */
+.docs-body {
+  position: relative;
+  isolation: isolate;
+}
+.docs-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 85% -8%,
+      color-mix(in oklab, var(--docs-spark) 13%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at -5% 25%,
+      color-mix(in oklab, var(--docs-accent-raw) 11%, transparent),
+      transparent 26rem
+    ),
+    linear-gradient(
+      color-mix(in oklab, var(--void-sys-color-text) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--void-sys-color-text) 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    44px 44px,
+    44px 44px;
+}
+.docs-sidebar,
+.docs-hero,
+.docs-header {
+  background-color: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-0) 82%,
+    transparent
+  );
+}
+.docs-hero {
+  background: transparent;
+}
+
+/* ── Header: pokéball wordmark, starter picker, mode toggle ──────────────── */
+.docs-pokeball {
+  color: var(--void-sys-color-text-strong);
+  flex: none;
+  transition: transform 300ms ease;
+}
+.docs-wordmark:hover .docs-pokeball {
+  transform: rotate(-20deg);
+}
+.docs-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-2);
+}
+.docs-starters {
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--void-sys-radius-full);
+  background: var(--void-sys-color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--void-sys-color-hairline);
+}
+.docs-starter,
+.docs-mode {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  color: var(--void-sys-color-text-muted);
+  background: transparent;
+  border-radius: var(--void-sys-radius-full);
+  transition:
+    background-color 120ms ease,
+    transform 160ms ease;
+}
+.docs-starter {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+.docs-starter img {
+  width: 1.55rem;
+  height: 1.55rem;
+  object-fit: contain;
+  filter: grayscale(0.85) opacity(0.55);
+  transition: filter 160ms ease;
+}
+.docs-starter:hover img,
+.docs-starter[aria-pressed="true"] img {
+  filter: none;
+}
+.docs-starter[aria-pressed="true"] {
+  background: var(--void-sys-color-accent-wash);
+  box-shadow: inset 0 0 0 1.5px var(--void-sys-color-accent-ring);
+}
+.docs-starter:hover {
+  transform: translateY(-1px);
+}
+.docs-mode {
+  grid-auto-flow: column;
+  gap: 0.35rem;
+  height: 2.1rem;
+  padding: 0 0.7rem;
+  font: 500 var(--void-sys-text-sm) var(--void-sys-font-ui);
+  box-shadow: inset 0 0 0 1px var(--void-sys-color-hairline);
+}
+.docs-mode:hover {
+  color: var(--void-sys-color-text-strong);
+  background: var(--void-sys-color-surface-1);
+}
+.docs-starter:focus-visible,
+.docs-mode:focus-visible {
+  outline: 2px solid var(--void-sys-color-focus);
+  outline-offset: 2px;
+}
+
+/* ── Energy-type pills and sidebar dots ──────────────────────────────────── */
+[data-type] {
+  --t: var(--void-ref-color-ink-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-700),
+    var(--void-ref-color-ink-300)
+  );
+}
+[data-type="grass"] {
+  --t: var(--void-ref-color-green-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-green-800),
+    var(--void-ref-color-green-300)
+  );
+}
+[data-type="fire"] {
+  --t: var(--void-ref-color-red-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-red-800),
+    var(--void-ref-color-red-300)
+  );
+}
+[data-type="water"] {
+  --t: var(--void-ref-color-sky-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+}
+[data-type="lightning"] {
+  --t: var(--void-ref-color-amber-400);
+  --t-fg: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+[data-type="psychic"] {
+  --t: var(--void-ref-color-violet-500);
+  --t-fg: light-dark(
+    var(--void-ref-color-violet-800),
+    var(--void-ref-color-violet-300)
+  );
+}
+[data-type="fighting"] {
+  --t: var(--void-ref-color-orange-600);
+  --t-fg: light-dark(
+    var(--void-ref-color-orange-800),
+    var(--void-ref-color-orange-300)
+  );
+}
+[data-type="darkness"] {
+  --t: var(--void-ref-color-ink-700);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-800),
+    var(--void-ref-color-ink-200)
+  );
+}
+[data-type="metal"] {
+  --t: var(--void-ref-color-ink-400);
+  --t-fg: light-dark(
+    var(--void-ref-color-ink-700),
+    var(--void-ref-color-ink-200)
+  );
+}
+[data-type="dragon"] {
+  --t: var(--void-ref-color-amber-600);
+  --t-fg: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+.docs-type {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--void-sys-radius-full);
+  font: 600 0.7rem / 1.2 var(--void-sys-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-fg);
+  background: color-mix(in oklab, var(--t) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--t) 38%, transparent);
+}
+.docs-type::before,
+.docs-sidenav__group[data-type] .void-nav__heading::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--t);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--t) 25%, transparent);
+}
+.docs-sidenav__group[data-type] .void-nav__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Code: Prism tokens colored from Void ramps ─────────────────────────── */
+.docs-body pre.docs-code {
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-1) 92%,
+    var(--docs-accent-raw)
+  );
+  border: 1px solid var(--void-sys-color-hairline);
+  border-radius: var(--void-sys-radius-lg);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  box-shadow: var(--void-sys-shadow-xs);
+}
+pre.docs-code[data-label] {
+  padding-top: 2.4rem;
+}
+pre.docs-code[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 0.65rem;
+  left: var(--void-sys-space-4);
+  font: 600 0.66rem / 1 var(--void-sys-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--void-sys-color-text-subtle);
+}
+pre.docs-code[data-label]::after {
+  content: "";
+  position: absolute;
+  inset: 1.85rem 0 auto;
+  border-top: 1px solid var(--void-sys-color-hairline);
+}
+.docs-code .token.comment,
+.docs-code .token.prolog {
+  color: var(--void-sys-color-text-subtle);
+  font-style: italic;
+}
+.docs-code .token.keyword,
+.docs-code .token.atrule,
+.docs-code .token.important {
+  color: light-dark(
+    var(--void-ref-color-violet-700),
+    var(--void-ref-color-violet-300)
+  );
+}
+.docs-code .token.string,
+.docs-code .token.template-string,
+.docs-code .token.char,
+.docs-code .token.attr-value {
+  color: light-dark(
+    var(--void-ref-color-green-700),
+    var(--void-ref-color-green-300)
+  );
+}
+.docs-code .token.function,
+.docs-code .token.method {
+  color: light-dark(
+    var(--void-ref-color-azure-700),
+    var(--void-ref-color-sky-300)
+  );
+}
+.docs-code .token.number,
+.docs-code .token.boolean,
+.docs-code .token.constant,
+.docs-code .token.null {
+  color: light-dark(
+    var(--void-ref-color-orange-700),
+    var(--void-ref-color-orange-300)
+  );
+}
+.docs-code .token.class-name,
+.docs-code .token.builtin,
+.docs-code .token.tag {
+  color: light-dark(
+    var(--void-ref-color-amber-800),
+    var(--void-ref-color-amber-300)
+  );
+}
+.docs-code .token.property,
+.docs-code .token.attr-name,
+.docs-code .token.parameter {
+  color: light-dark(
+    var(--void-ref-color-rose-700),
+    var(--void-ref-color-rose-300)
+  );
+}
+.docs-code .token.operator,
+.docs-code .token.punctuation {
+  color: var(--void-sys-color-text-muted);
+}
+.docs-code .token.variable,
+.docs-code .token.regex {
+  color: light-dark(
+    var(--void-ref-color-sky-800),
+    var(--void-ref-color-sky-300)
+  );
+}
+
+/* Inline code picks up the starter accent. */
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-prose :not(pre) > code {
+  color: var(--void-sys-color-accent-hover);
+  background: var(--void-sys-color-accent-wash);
+  border-color: transparent;
+}
+
+/* ── Prose rhythm ────────────────────────────────────────────────────────── */
+.docs-prose h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--void-sys-color-hairline);
+}
+.docs-prose a:not(.void-card) {
+  text-decoration-color: var(--void-sys-color-accent-ring);
+  text-underline-offset: 0.18em;
+}
+.docs-prose a:not(.void-card):hover {
+  text-decoration-color: currentColor;
+}
+
+/* ── Home hero + card fan ────────────────────────────────────────────────── */
+.docs-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--void-sys-space-10);
+}
+.docs-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-4);
+  max-width: none;
+}
+.docs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 0.72rem / 1 var(--void-sys-font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--void-sys-color-accent);
+}
+.docs-hero__title {
+  background: linear-gradient(
+    100deg,
+    var(--void-sys-color-text-strong) 55%,
+    var(--void-sys-color-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.docs-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--void-sys-space-3);
+}
+.docs-fan {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--void-sys-space-4);
+}
+.docs-fan__cards {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1.15;
+}
+.docs-fan__card {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 56%;
+  height: auto;
+  border-radius: 4.5% / 3.2%;
+  box-shadow:
+    0 18px 40px -12px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  transform-origin: 50% 120%;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.docs-fan__card[data-i="0"] {
+  transform: translateX(-50%) rotate(-14deg) translateX(-30%);
+}
+.docs-fan__card[data-i="1"] {
+  transform: translateX(-50%) rotate(0deg) translateY(-4%);
+  z-index: 1;
+}
+.docs-fan__card[data-i="2"] {
+  transform: translateX(-50%) rotate(14deg) translateX(30%);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="0"] {
+  transform: translateX(-50%) rotate(-20deg) translateX(-42%);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="1"] {
+  transform: translateX(-50%) translateY(-9%) scale(1.03);
+}
+.docs-fan__cards:hover .docs-fan__card[data-i="2"] {
+  transform: translateX(-50%) rotate(20deg) translateX(42%);
+}
+.docs-fan figcaption {
+  font: 0.75rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+  text-align: center;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-fan figcaption code {
+  color: var(--void-sys-color-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-fan__card,
+  .docs-pokeball,
+  .docs-starter {
+    transition: none;
+  }
+}
+
+/* ── Card grids with sprites ─────────────────────────────────────────────── */
+.docs-cards .void-card {
+  position: relative;
+  overflow: hidden;
+}
+.docs-cards__sprite {
+  width: 3.4rem;
+  height: 3.4rem;
+  object-fit: contain;
+  margin-bottom: var(--void-sys-space-1);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+  transition: transform 200ms ease;
+}
+.docs-cards .void-card:hover .docs-cards__sprite {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+/* ── Footer party ────────────────────────────────────────────────────────── */
+.docs-footer {
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-1) 70%,
+    transparent
+  );
+}
+.docs-footer__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--void-sys-space-5);
+}
+.docs-footer__party {
+  display: flex;
+  flex: none;
+  gap: 0.15rem;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-footer__party img {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+}
+
+@media (max-width: 60rem) {
+  .docs-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-fan {
+    order: -1;
+  }
+  .docs-fan__cards {
+    width: min(100%, 17rem);
+  }
+  .docs-mode span {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .docs-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Small screens: keep the site switcher, wrap the header into two rows. */
+@media (max-width: 40rem) {
+  .docs-wordmark {
+    flex: 1;
+    min-width: 0;
+  }
+  .docs-header__nav {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* A fan inside a doc page, under the page head. */
+.docs-fan--inline {
+  margin-block: var(--void-sys-space-2) var(--void-sys-space-8);
+}
+.docs-fan--inline .docs-fan__cards {
+  width: min(100%, 24rem);
+  aspect-ratio: 1.3;
+}
+.docs-fan--inline .docs-fan__card {
+  top: 2%;
+  width: 44%;
+}
+@media (max-width: 40rem) {
+  .docs-fan--inline .docs-fan__cards {
+    width: 80%;
+  }
+}
+
+/* ── Samples: a real call, its input, and what it returned ───────────────── */
+.docs-sample {
+  margin: var(--void-sys-space-5) 0 var(--void-sys-space-6);
+  display: grid;
+  gap: 0;
+}
+.docs-sample pre.docs-code {
+  margin: 0;
+}
+.docs-sample pre.docs-code + pre.docs-code {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.docs-sample pre.docs-code:has(+ pre.docs-code) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.docs-sample__output {
+  max-height: 26rem;
+  overflow: auto;
+}
+.docs-sample__output[data-label]::before {
+  color: light-dark(
+    var(--void-ref-color-green-700),
+    var(--void-ref-color-green-300)
+  );
+}
+.docs-sample[data-kind="throws"] .docs-sample__output[data-label]::before {
+  color: light-dark(
+    var(--void-ref-color-red-700),
+    var(--void-ref-color-red-300)
+  );
+}
+
+/* ── Home: catalog stats and the card beside its record ──────────────────── */
+.docs-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--void-sys-space-3);
+  align-self: center;
+}
+.docs-stats__item {
+  padding: var(--void-sys-space-4);
+  border: 1px solid var(--void-sys-color-hairline);
+  border-radius: var(--void-sys-radius-lg);
+  background: color-mix(
+    in oklab,
+    var(--void-sys-color-surface-1) 85%,
+    var(--docs-accent-raw)
+  );
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--void-sys-space-1);
+}
+.docs-stats dt {
+  font: 500 0.78rem / 1.3 var(--void-sys-font-ui);
+  color: var(--void-sys-color-text-muted);
+}
+.docs-stats dd {
+  margin: 0;
+  font: 600 1.6rem / 1.1 var(--void-sys-font-display, var(--void-sys-font-ui));
+  color: var(--void-sys-color-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.docs-stats__source {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 0.75rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+}
+.docs-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: var(--void-sys-space-8);
+  align-items: start;
+  margin-top: var(--void-sys-space-10);
+}
+.docs-showcase .docs-sample {
+  margin: 0;
+}
+.docs-showcase__card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--void-sys-space-3);
+  position: sticky;
+  top: 5rem;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: targets a different element than the earlier, more specific rule */
+.docs-showcase__card img {
+  width: 100%;
+  height: auto;
+  border-radius: 4.5% / 3.2%;
+  box-shadow:
+    0 22px 48px -14px rgb(0 0 0 / 0.5),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  transform: rotate(-2deg);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.docs-showcase__card img:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+}
+.docs-showcase__card figcaption {
+  font: 0.78rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+}
+@media (max-width: 60rem) {
+  .docs-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-showcase__card {
+    position: static;
+  }
+  .docs-showcase__card img {
+    width: min(100%, 14rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-showcase__card img {
+    transition: none;
+  }
+}

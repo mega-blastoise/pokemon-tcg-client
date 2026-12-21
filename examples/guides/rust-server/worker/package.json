@@ -1,0 +1,9 @@
+{
+  "name": "tcg-guide-rust-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@johto-ai/tcg-client": "0.1.0-preview.2",
+    "@johto-ai/tcg-data": "0.1.0-preview.3"
+  }
+}

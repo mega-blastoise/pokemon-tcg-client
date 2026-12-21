@@ -1,0 +1,144 @@
+{
+  "versions": {
+    "@johto-ai/tcg-client": "0.1.0-preview.2",
+    "@johto-ai/tcg-data": "0.1.0-preview.3",
+    "@johto-ai/decklist": "0.1.0-preview.2"
+  },
+  "facts": {
+    "cards": 20776,
+    "sets": 177,
+    "series": 17,
+    "standardCards": 3219,
+    "newestSet": {
+      "id": "me6",
+      "name": "Delta Reign",
+      "date": "2026-11-06"
+    },
+    "commit": "90f27d0e14cefe48ccb2b8922a7a356b2fcf0072"
+  },
+  "samples": {
+    "home": {
+      "code": "const card = await tcg.cards.get(\"sv10-34\");",
+      "kind": "returns",
+      "output": "{\n  \"id\": \"sv10-34\",\n  \"name\": \"Ethan's Typhlosion\",\n  \"supertype\": \"Pokémon\",\n  \"subtypes\": [\n    \"Stage 2\"\n  ],\n  \"hp\": 170,\n  \"types\": [\n    \"Fire\"\n  ],\n  \"evolvesFrom\": \"Ethan's Quilava\",\n  \"attacks\": [\n    {\n      \"name\": \"Buddy Blast\",\n      \"cost\": [\n        \"Fire\"\n      ],\n      \"convertedEnergyCost\": 1,\n      \"damage\": \"40+\",\n      \"text\": \"This attack does 60 more damage for each Ethan's Adventure card in your discard pile.\"\n    },\n    {\n      \"name\": \"Steam Artillery\",\n      \"cost\": [\n        \"Fire\",\n        \"Fire\",\n        \"Colorless\"\n      ],\n      \"convertedEnergyCost\": 3,\n      \"damage\": \"160\",\n      \"text\": \"\"\n    }\n  ],\n  \"regulationMark\": \"I\"\n}"
+    },
+    "cards-get": {
+      "code": "const card = await tcg.cards.get(\"sv10-34\");",
+      "kind": "returns",
+      "output": "{\n  \"id\": \"sv10-34\",\n  \"setId\": \"sv10\",\n  \"language\": \"en\",\n  \"name\": \"Ethan's Typhlosion\",\n  \"number\": \"34\",\n  \"supertype\": \"Pokémon\",\n  \"subtypes\": [\n    \"Stage 2\"\n  ],\n  \"types\": [\n    \"Fire\"\n  ],\n  \"hp\": 170,\n  \"level\": null,\n  \"evolvesFrom\": \"Ethan's Quilava\",\n  \"evolvesTo\": [],\n  \"ancientTrait\": null,\n  \"rules\": [],\n  \"abilities\": [],\n  \"attacks\": [\n    {\n      \"name\": \"Buddy Blast\",\n      \"cost\": [\n        \"Fire\"\n      ],\n      \"convertedEnergyCost\": 1,\n      \"damage\": \"40+\",\n      \"text\": \"This attack does 60 more damage for each Ethan's Adventure card in your discard pile.\"\n    },\n    {\n      \"name\": \"Steam Artillery\",\n      \"cost\": [\n        \"Fire\",\n        \"Fire\",\n        \"Colorless\"\n      ],\n      \"convertedEnergyCost\": 3,\n      \"damage\": \"160\",\n      \"text\": \"\"\n    }\n  ],\n  \"weaknesses\": [\n    {\n      \"type\": \"Water\",\n      \"value\": \"×2\"\n    }\n  ],\n  \"resistances\": [],\n  \"retreatCost\": [\n    \"Colorless\",\n    \"Colorless\"\n  ],\n  \"convertedRetreatCost\": 2,\n  \"artist\": null,\n  \"rarity\": \"Rare\",\n  \"flavorText\": null,\n  \"nationalPokedexNumbers\": [\n    157\n  ],\n  \"legalities\": {\n    \"standard\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"cards/en/sv10.json\",\n        \"sha256\": \"c752c5149e0c434191e5a2470e225e68da230953f6f23a5fcbf4be164a39edcc\",\n        \"verifiedAt\": null\n      }\n    },\n    \"expanded\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"cards/en/sv10.json\",\n        \"sha256\": \"c752c5149e0c434191e5a2470e225e68da230953f6f23a5fcbf4be164a39edcc\",\n        \"verifiedAt\": null\n      }\n    },\n    \"unlimited\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"cards/en/sv10.json\",\n        \"sha256\": \"c752c5149e0c434191e5a2470e225e68da230953f6f23a5fcbf4be164a39edcc\",\n        \"verifiedAt\": null\n      }\n    }\n  },\n  \"regulationMark\": \"I\",\n  \"images\": {\n    \"small\": \"https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/15581f84d7bd0951d960aee4281d9a65393aad8da2d6b294b4f931e71bf03a6e.png\",\n    \"large\": \"https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/a85c229da1dbf0ed216bc5df0ee2f1962568792d509d46057949e3e4ddae7809.png\"\n  },\n  \"marketplace\": {\n    \"tcgplayerId\": null,\n    \"tcgplayerUrl\": null,\n    \"cardmarketId\": null,\n    \"cardmarketUrl\": null\n  },\n  \"variants\": [],\n  \"sources\": [\n    {\n      \"kind\": \"baseline\",\n      \"id\": \"cards/en/sv10.json\",\n      \"sha256\": \"c752c5149e0c434191e5a2470e225e68da230953f6f23a5fcbf4be164a39edcc\",\n      \"verifiedAt\": null\n    }\n  ]\n}"
+    },
+    "cards-get-missing": {
+      "code": "const card = await tcg.cards.get(\"sv10-999\");",
+      "kind": "returns",
+      "output": "null"
+    },
+    "cards-get-invalid": {
+      "code": "const card = await tcg.cards.get(\"\");",
+      "kind": "throws",
+      "output": "{\n  \"name\": \"TCGError\",\n  \"code\": \"INVALID_QUERY\",\n  \"message\": \"Invalid canonical record ID\"\n}"
+    },
+    "cards-get-many": {
+      "code": "const cards = await tcg.cards.getMany([\"me1-3\", \"sv10-999\", \"me1-3\"]);",
+      "kind": "returns",
+      "output": "[\n  {\n    \"id\": \"me1-3\",\n    \"name\": \"Mega Venusaur ex\"\n  },\n  null,\n  {\n    \"id\": \"me1-3\",\n    \"name\": \"Mega Venusaur ex\"\n  }\n]"
+    },
+    "cards-search": {
+      "code": "const page = await tcg.cards.search({ name: \"typhlosion\" });",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"sv10-34\",\n      \"name\": \"Ethan's Typhlosion\",\n      \"setId\": \"sv10\",\n      \"hp\": 170\n    },\n    {\n      \"id\": \"sv10-190\",\n      \"name\": \"Ethan's Typhlosion\",\n      \"setId\": \"sv10\",\n      \"hp\": 170\n    },\n    {\n      \"id\": \"swsh10-52\",\n      \"name\": \"Hisuian Typhlosion\",\n      \"setId\": \"swsh10\",\n      \"hp\": 150\n    },\n    // … 24 more\n  ],\n  \"total\": 27,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "cards-search-filters": {
+      "code": "const page = await tcg.cards.search({\n  supertype: \"Pokémon\",\n  type: \"Fire\",\n  subtype: \"Stage 2\",\n  format: \"standard\",\n});",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"me5-8\",\n      \"name\": \"Mega Delphox ex\",\n      \"subtypes\": [\n        \"Stage 2\",\n        \"MEGA\",\n        \"ex\"\n      ],\n      \"regulationMark\": \"J\"\n    },\n    {\n      \"id\": \"me4-13\",\n      \"name\": \"Delphox\",\n      \"subtypes\": [\n        \"Stage 2\"\n      ],\n      \"regulationMark\": \"J\"\n    },\n    {\n      \"id\": \"me3-14\",\n      \"name\": \"Talonflame\",\n      \"subtypes\": [\n        \"Stage 2\"\n      ],\n      \"regulationMark\": \"J\"\n    },\n    // … 30 more\n  ],\n  \"total\": 33,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "cards-search-text": {
+      "code": "const page = await tcg.cards.search({ text: \"Ethan's Adventure\" });",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"sv10-33\",\n      \"name\": \"Ethan's Quilava\",\n      \"supertype\": \"Pokémon\"\n    },\n    {\n      \"id\": \"sv10-34\",\n      \"name\": \"Ethan's Typhlosion\",\n      \"supertype\": \"Pokémon\"\n    },\n    {\n      \"id\": \"sv10-165\",\n      \"name\": \"Ethan's Adventure\",\n      \"supertype\": \"Trainer\"\n    },\n    {\n      \"id\": \"sv10-190\",\n      \"name\": \"Ethan's Typhlosion\",\n      \"supertype\": \"Pokémon\"\n    },\n    // … 2 more\n  ],\n  \"total\": 6,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "cards-search-empty": {
+      "code": "const page = await tcg.cards.search({ name: \"agumon\" });",
+      "kind": "returns",
+      "output": "{\n  \"items\": [],\n  \"total\": 0,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "cards-search-invalid": {
+      "code": "const page = await tcg.cards.search({ limit: 500 });",
+      "kind": "throws",
+      "output": "{\n  \"name\": \"TCGError\",\n  \"code\": \"INVALID_QUERY\",\n  \"message\": \"Invalid card query\"\n}"
+    },
+    "cards-standard-ex": {
+      "code": "const page = await tcg.cards.search({\n  format: \"standard\",\n  subtype: \"ex\",\n  type: \"Water\",\n  sort: \"name\",\n});",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"sv8-48\",\n      \"name\": \"Black Kyurem ex\",\n      \"hp\": 230,\n      \"regulationMark\": \"H\"\n    },\n    {\n      \"id\": \"sv8-218\",\n      \"name\": \"Black Kyurem ex\",\n      \"hp\": 230,\n      \"regulationMark\": \"H\"\n    },\n    {\n      \"id\": \"sv10-65\",\n      \"name\": \"Cetitan ex\",\n      \"hp\": 300,\n      \"regulationMark\": \"I\"\n    },\n    {\n      \"id\": \"sv10-210\",\n      \"name\": \"Cetitan ex\",\n      \"hp\": 300,\n      \"regulationMark\": \"I\"\n    },\n    // … 46 more\n  ],\n  \"total\": 64,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": true\n}"
+    },
+    "cards-sort-page": {
+      "code": "const page = await tcg.cards.search({\n  setId: \"sv10\",\n  sort: \"number\",\n  limit: 3,\n  offset: 3,\n});",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"sv10-4\",\n      \"number\": \"4\",\n      \"name\": \"Pineco\"\n    },\n    {\n      \"id\": \"sv10-5\",\n      \"number\": \"5\",\n      \"name\": \"Shroomish\"\n    },\n    {\n      \"id\": \"sv10-6\",\n      \"number\": \"6\",\n      \"name\": \"Breloom\"\n    }\n  ],\n  \"total\": 244,\n  \"limit\": 3,\n  \"offset\": 3,\n  \"hasMore\": true\n}"
+    },
+    "cards-iterate": {
+      "code": "const names = [];\nfor await (const card of tcg.cards.iterate({ setId: \"sv10\", subtype: \"Supporter\" })) {\n  names.push(`${card.id} ${card.name}`);\n}",
+      "kind": "returns",
+      "output": "[\n  \"sv10-163 Emcee's Hype\",\n  \"sv10-165 Ethan's Adventure\",\n  \"sv10-167 Judge\",\n  \"sv10-170 Team Rocket's Archer\",\n  \"sv10-171 Team Rocket's Ariana\",\n  \"sv10-174 Team Rocket's Giovanni\",\n  // … 13 more\n]"
+    },
+    "cards-hp": {
+      "code": "const big = new Set();\nfor await (const card of tcg.cards.iterate({ format: \"standard\", supertype: \"Pokémon\" })) {\n  if ((card.hp ?? 0) >= 350) big.add(`${card.name} (${card.hp})`);\n}",
+      "kind": "returns",
+      "output": "[\n  \"Mega Golurk ex (350)\",\n  \"Mega Delphox ex (350)\",\n  \"Wailord ex (380)\",\n  \"Mega Chandelure ex (350)\",\n  \"Mega Greninja ex (350)\",\n  \"Mega Gallade ex (350)\",\n  // … 11 more\n]"
+    },
+    "cards-filter-values": {
+      "code": "const subtypes = new Set();\nfor await (const card of tcg.cards.iterate({ format: \"standard\" })) {\n  for (const subtype of card.subtypes) subtypes.add(subtype);\n}",
+      "kind": "returns",
+      "output": "[\n  \"ACE SPEC\",\n  \"Ancient\",\n  \"Basic\",\n  \"Future\",\n  \"Item\",\n  \"MEGA\",\n  \"Pokémon Tool\",\n  \"Special\",\n  \"Stadium\",\n  \"Stage 1\",\n  \"Stage 2\",\n  \"Supporter\",\n  \"Tera\",\n  \"ex\"\n]"
+    },
+    "sets-get": {
+      "code": "const set = await tcg.sets.get(\"sv10\");",
+      "kind": "returns",
+      "output": "{\n  \"id\": \"sv10\",\n  \"language\": \"en\",\n  \"name\": \"Destined Rivals\",\n  \"series\": \"Scarlet & Violet\",\n  \"printedTotal\": 182,\n  \"reportedTotal\": 244,\n  \"cardCount\": 244,\n  \"ptcgoCode\": \"DRI\",\n  \"releaseDate\": \"2025-05-30\",\n  \"updatedAt\": \"2025-05-29T22:00:00\",\n  \"updatedAtTimezone\": null,\n  \"legalities\": {\n    \"standard\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"sets/en.json\",\n        \"sha256\": \"2142042e7f7a497e7ac198694a1d552846e04643842c117fca8b427eb5aa2b23\",\n        \"verifiedAt\": null\n      }\n    },\n    \"expanded\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"sets/en.json\",\n        \"sha256\": \"2142042e7f7a497e7ac198694a1d552846e04643842c117fca8b427eb5aa2b23\",\n        \"verifiedAt\": null\n      }\n    },\n    \"unlimited\": {\n      \"status\": \"unknown\",\n      \"reportedStatus\": \"Legal\",\n      \"verifiedAt\": null,\n      \"source\": {\n        \"kind\": \"baseline\",\n        \"id\": \"sets/en.json\",\n        \"sha256\": \"2142042e7f7a497e7ac198694a1d552846e04643842c117fca8b427eb5aa2b23\",\n        \"verifiedAt\": null\n      }\n    }\n  },\n  \"images\": {\n    \"symbol\": \"https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/522bfda43c8516d494300798cab7669e6de0c886575080a3b0f47e0e2e37d4a7.png\",\n    \"logo\": \"https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/30b9f6bda80dedc79a025cb8068fb4ace39b1d7b5df7e968156aa89182aecfeb.png\"\n  },\n  \"completeness\": {\n    \"kind\": \"fixed\",\n    \"cutoff\": null,\n    \"inventoryHash\": \"8406627fed133d6ae943319f4dc82ad3582f9bd3a50382edc49cf8af2ff31264\",\n    \"reviewed\": false\n  },\n  \"sources\": [\n    {\n      \"kind\": \"baseline\",\n      \"id\": \"sets/en.json\",\n      \"sha256\": \"2142042e7f7a497e7ac198694a1d552846e04643842c117fca8b427eb5aa2b23\",\n      \"verifiedAt\": null\n    }\n  ]\n}"
+    },
+    "sets-list": {
+      "code": "const page = await tcg.sets.list({ series: \"Mega Evolution\" });",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"me6\",\n      \"name\": \"Delta Reign\",\n      \"ptcgoCode\": \"DLR\",\n      \"releaseDate\": \"2026-11-06\",\n      \"cardCount\": 141\n    },\n    {\n      \"id\": \"me55\",\n      \"name\": \"30th Celebration\",\n      \"ptcgoCode\": \"30C\",\n      \"releaseDate\": \"2026-09-16\",\n      \"cardCount\": 161\n    },\n    {\n      \"id\": \"me55c\",\n      \"name\": \"30th Celebration: Classic Collection\",\n      \"ptcgoCode\": \"30C\",\n      \"releaseDate\": \"2026-09-16\",\n      \"cardCount\": 30\n    },\n    {\n      \"id\": \"me5\",\n      \"name\": \"Pitch Black\",\n      \"ptcgoCode\": \"PBL\",\n      \"releaseDate\": \"2026-07-17\",\n      \"cardCount\": 120\n    },\n    // … 5 more\n  ],\n  \"total\": 9,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "sets-list-name": {
+      "code": "const page = await tcg.sets.list({ name: \"destined\" });",
+      "kind": "returns",
+      "output": "{\n  \"items\": [\n    {\n      \"id\": \"sv10\",\n      \"name\": \"Destined Rivals\",\n      \"series\": \"Scarlet & Violet\"\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 50,\n  \"offset\": 0,\n  \"hasMore\": false\n}"
+    },
+    "sets-iterate": {
+      "code": "const series = {};\nfor await (const set of tcg.sets.iterate()) {\n  series[set.series] = (series[set.series] ?? 0) + 1;\n}",
+      "kind": "returns",
+      "output": "{\n  \"Mega Evolution\": 9,\n  \"Scarlet & Violet\": 18,\n  \"Sword & Shield\": 25,\n  \"Other\": 15,\n  \"Sun & Moon\": 18,\n  \"XY\": 16,\n  \"Black & White\": 13,\n  \"HeartGold & SoulSilver\": 6,\n  \"Platinum\": 4,\n  \"POP\": 9,\n  \"Diamond & Pearl\": 8,\n  \"EX\": 20,\n  \"NP\": 1,\n  \"E-Card\": 3,\n  \"Neo\": 4,\n  \"Gym\": 2,\n  \"Base\": 6\n}"
+    },
+    "sets-checklist": {
+      "code": "const checklist = [];\nfor await (const card of tcg.cards.iterate({ setId: \"me2pt5\", sort: \"number\" })) {\n  checklist.push(`${card.number.padStart(3, \"0\")} ${card.name}`);\n}",
+      "kind": "returns",
+      "output": "[\n  \"001 Erika's Oddish\",\n  \"002 Erika's Gloom\",\n  \"003 Erika's Vileplume ex\",\n  \"004 Erika's Bellsprout\",\n  \"005 Erika's Weepinbell\",\n  \"006 Erika's Victreebel\",\n  // … 289 more\n]"
+    },
+    "snapshot": {
+      "code": "const snapshot = tcg.snapshot;",
+      "kind": "returns",
+      "output": "{\n  \"schemaVersion\": 1,\n  \"dataVersion\": \"0.1.0-preview.3\",\n  \"source\": {\n    \"repository\": \"mega-blastoise/pokemon-tcg-data\",\n    \"commit\": \"90f27d0e14cefe48ccb2b8922a7a356b2fcf0072\"\n  },\n  \"counts\": {\n    \"sets\": 177,\n    \"cards\": 20776\n  },\n  \"inventoryHash\": \"b18919cc4c6b84545081d0262eaeaf08a6c170804b43fa5a153be4e7c666ffa2\",\n  \"releaseReady\": false,\n  \"issues\": [\n    \"389 image references still point outside the verified owned asset mapping\",\n    // … 3245 more\n  ]\n}"
+    },
+    "deck-parse": {
+      "code": "const deck = parseDecklist(text);",
+      "input": "Pokémon: 4\n3 Ethan's Cyndaquil DRI 32\n2 Ethan's Quilava DRI 33\n3 Ethan's Typhlosion DRI 34\n\nTrainer: 3\n4 Ethan's Adventure DRI 165\n4 Ultra Ball MEG 131\n4 Rare Candy MEG 125\n\nEnergy: 1\n8 Basic Fire Energy\n\nTotal Cards: 28",
+      "kind": "returns",
+      "output": "{\n  \"format\": \"ptcgl\",\n  \"lines\": [\n    {\n      \"quantity\": 3,\n      \"name\": \"Ethan's Cyndaquil\",\n      \"section\": \"pokemon\",\n      \"setCode\": \"DRI\",\n      \"number\": \"32\",\n      \"regulationMark\": null,\n      \"tags\": [],\n      \"raw\": \"3 Ethan's Cyndaquil DRI 32\"\n    },\n    {\n      \"quantity\": 2,\n      \"name\": \"Ethan's Quilava\",\n      \"section\": \"pokemon\",\n      \"setCode\": \"DRI\",\n      \"number\": \"33\",\n      \"regulationMark\": null,\n      \"tags\": [],\n      \"raw\": \"2 Ethan's Quilava DRI 33\"\n    },\n    // … 5 more\n  ],\n  \"unparsed\": []\n}"
+    },
+    "deck-resolve": {
+      "code": "const resolver = new DecklistResolver(tcg);\nconst resolved = await resolver.resolve(parseDecklist(text).lines);",
+      "input": "Pokémon: 4\n3 Ethan's Cyndaquil DRI 32\n2 Ethan's Quilava DRI 33\n3 Ethan's Typhlosion DRI 34\n\nTrainer: 3\n4 Ethan's Adventure DRI 165\n4 Ultra Ball MEG 131\n4 Rare Candy MEG 125\n\nEnergy: 1\n8 Basic Fire Energy\n\nTotal Cards: 28",
+      "kind": "returns",
+      "output": "[\n  {\n    \"quantity\": 3,\n    \"name\": \"Ethan's Cyndaquil\",\n    \"cardId\": \"sv10-32\",\n    \"legalPrintings\": [\n      \"sv10-32\"\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 2,\n    \"name\": \"Ethan's Quilava\",\n    \"cardId\": \"sv10-33\",\n    \"legalPrintings\": [\n      \"sv10-33\"\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 3,\n    \"name\": \"Ethan's Typhlosion\",\n    \"cardId\": \"sv10-34\",\n    \"legalPrintings\": [\n      \"sv10-34\",\n      \"sv10-190\"\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 4,\n    \"name\": \"Ethan's Adventure\",\n    \"cardId\": \"sv10-165\",\n    \"legalPrintings\": [\n      \"sv10-165\",\n      \"sv10-221\",\n      // … 1 more\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 4,\n    \"name\": \"Ultra Ball\",\n    \"cardId\": \"me1-131\",\n    \"legalPrintings\": [\n      \"me55-128\",\n      \"me2pt5-213\",\n      // … 2 more\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 4,\n    \"name\": \"Rare Candy\",\n    \"cardId\": \"me1-125\",\n    \"legalPrintings\": [\n      \"me1-125\",\n      \"me1-175\"\n    ],\n    \"problem\": null\n  },\n  {\n    \"quantity\": 8,\n    \"name\": \"Basic Fire Energy\",\n    \"cardId\": \"sv3-230\",\n    \"legalPrintings\": [],\n    \"problem\": null\n  }\n]"
+    },
+    "deck-validate": {
+      "code": "const resolver = new DecklistResolver(tcg);\nconst resolved = await resolver.resolve(parseDecklist(text).lines);\nconst result = validateDeck(resolved);",
+      "input": "Pokémon: 4\n3 Ethan's Cyndaquil DRI 32\n2 Ethan's Quilava DRI 33\n3 Ethan's Typhlosion DRI 34\n\nTrainer: 3\n4 Ethan's Adventure DRI 165\n4 Ultra Ball MEG 131\n4 Rare Candy MEG 125\n\nEnergy: 1\n8 Basic Fire Energy\n\nTotal Cards: 28",
+      "kind": "returns",
+      "output": "{\n  \"valid\": false,\n  \"total\": 28,\n  \"errors\": [\n    \"Deck has 28 cards (must be 60)\"\n  ],\n  \"warnings\": []\n}"
+    }
+  }
+}

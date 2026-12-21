@@ -1,0 +1,13 @@
+{
+  "name": "tcg-guide-deck-manager",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "deck": "deck.ts"
+  },
+  "dependencies": {
+    "@johto-ai/decklist": "0.1.0-preview.2",
+    "@johto-ai/tcg-client": "0.1.0-preview.2",
+    "@johto-ai/tcg-data": "0.1.0-preview.3"
+  }
+}
