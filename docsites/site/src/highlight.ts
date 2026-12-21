@@ -6,7 +6,16 @@
 import Prism from "prismjs";
 import loadLanguages from "prismjs/components/index.js";
 
-loadLanguages(["typescript", "tsx", "json", "bash", "sql"]);
+loadLanguages([
+  "typescript",
+  "tsx",
+  "json",
+  "bash",
+  "sql",
+  "rust",
+  "toml",
+  "css",
+]);
 
 const ALIASES: Record<string, string> = {
   ts: "typescript",
@@ -20,6 +29,10 @@ const ALIASES: Record<string, string> = {
   shell: "bash",
   bash: "bash",
   sql: "sql",
+  rs: "rust",
+  rust: "rust",
+  toml: "toml",
+  css: "css",
   html: "markup",
   xml: "markup",
 };
@@ -34,6 +47,9 @@ export const LABELS: Record<string, string> = {
   bash: "Shell",
   sql: "SQL",
   html: "HTML",
+  rs: "Rust",
+  toml: "TOML",
+  css: "CSS",
   text: "Text",
 };
 

@@ -15,6 +15,10 @@
  *   :::sample cards-get          → a real call and what it returned (see samples.ts);
  *                                  one line, no closing :::
  *
+ *   :::file examples/guides/x/server.ts  → that file from the repo, labeled with its
+ *                                  path; one line, no closing :::. Guides show the code
+ *                                  their example projects actually run
+ *
  *   :::cards                     → a grid of cards; the link is optional
  *   - [Title](/path) — description
  *   - **Title** — description
@@ -46,6 +50,7 @@ import {
   type ReactNode,
 } from "react";
 import { resolveHref, type SiteConfig, slugify } from "./content";
+import { exampleFile } from "./examples";
 import { highlight, LABELS } from "./highlight";
 import { sprite } from "./pokemon";
 import { sampleOf } from "./samples";
@@ -190,7 +195,8 @@ type Segment =
   | { kind: "md"; text: string }
   | { kind: "tabs"; tabs: { label: string; text: string }[] }
   | { kind: "cards"; text: string }
-  | { kind: "sample"; id: string };
+  | { kind: "sample"; id: string }
+  | { kind: "file"; path: string };
 
 /** Split a page into plain Markdown and ::: directive blocks (ignoring fenced code). */
 export function segments(body: string): Segment[] {
@@ -209,6 +215,12 @@ export function segments(body: string): Segment[] {
       if (sample?.[1]) {
         flush();
         out.push({ kind: "sample", id: sample[1] });
+        continue;
+      }
+      const file = /^:::file\s+(\S+)\s*$/.exec(line);
+      if (file?.[1]) {
+        flush();
+        out.push({ kind: "file", path: file[1] });
         continue;
       }
       const open = /^:::(tabs|cards)\s*$/.exec(line);
@@ -299,6 +311,19 @@ export function SampleBlock({ id }: { id: string }) {
         className="docs-sample__output"
       />
     </figure>
+  );
+}
+
+/** A file from the repo's example projects, labeled with its path inside the example. */
+export function FileBlock({ path }: { path: string }) {
+  const file = exampleFile(path);
+  return (
+    <CodeBlock
+      text={file.text}
+      language={file.language}
+      label={file.label}
+      className="docs-file"
+    />
   );
 }
 
@@ -414,6 +439,8 @@ export function renderMarkdown(body: string, ctx: RenderContext): ReactElement {
             <Tabs tabs={s.tabs} ctx={ctx} />
           ) : s.kind === "sample" ? (
             <SampleBlock id={s.id} />
+          ) : s.kind === "file" ? (
+            <FileBlock path={s.path} />
           ) : (
             <Cards text={s.text} ctx={ctx} />
           )}

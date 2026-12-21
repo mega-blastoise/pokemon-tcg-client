@@ -1,5 +1,5 @@
 ---
 title: Cards
 type: fire
-order: 2
+order: 3
 ---

@@ -1,5 +1,5 @@
 ---
 title: Decklists
 type: grass
-order: 4
+order: 5
 ---

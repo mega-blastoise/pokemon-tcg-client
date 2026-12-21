@@ -1,0 +1,20 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "tcg-guide-rust-worker",
+      "dependencies": {
+        "@johto-ai/tcg-client": "0.1.0-preview.2",
+        "@johto-ai/tcg-data": "0.1.0-preview.3",
+      },
+    },
+  },
+  "packages": {
+    "@johto-ai/tcg-client": ["@johto-ai/tcg-client@0.1.0-preview.2", "", { "dependencies": { "zod": "^4.1.0" }, "peerDependencies": { "@johto-ai/tcg-data": "^0.1.0-preview.2" }, "optionalPeers": ["@johto-ai/tcg-data"] }, "sha512-f/QVYxJIz1/m/2LibdLTw7JFfLLBWTA1F9gsksr2L4Ndz1PndVQAp+kT+tMnLJCX4BLDqKGX2wZOGhJRF4UpLg=="],
+
+    "@johto-ai/tcg-data": ["@johto-ai/tcg-data@0.1.0-preview.3", "", { "peerDependencies": { "@johto-ai/tcg-client": "^0.1.0-preview.2" }, "optionalPeers": ["@johto-ai/tcg-client"] }, "sha512-b6kRyXbBlxYelv+gdOJbUxRIQd+09WnSiVWA14nsKSF9IOFIbHCTKVUxrxxhl6odUWDQ5QxnRi+u1QX7M/M0XQ=="],
+
+    "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+  }
+}

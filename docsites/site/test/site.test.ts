@@ -160,3 +160,46 @@ describe("samples", async () => {
     expect(html).not.toContain("{{");
   });
 });
+
+describe("guide examples", async () => {
+  const { exampleFile } = await import("../src/examples");
+  const root = join(import.meta.dir, "../../../examples/guides");
+  const pins = (
+    JSON.parse(
+      readFileSync(join(import.meta.dir, "../../samples/package.json"), "utf8"),
+    ) as { dependencies: Record<string, string> }
+  ).dependencies;
+
+  test("each example pins the same package versions as the samples", () => {
+    const glob = new Bun.Glob("**/package.json");
+    let checked = 0;
+    for (const file of glob.scanSync({ cwd: root })) {
+      if (file.includes("node_modules")) continue;
+      const deps =
+        (
+          JSON.parse(readFileSync(join(root, file), "utf8")) as {
+            dependencies?: Record<string, string>;
+          }
+        ).dependencies ?? {};
+      for (const [name, version] of Object.entries(deps))
+        if (name in pins) {
+          expect(`${file}: ${name}@${version}`).toBe(
+            `${file}: ${name}@${pins[name]}`,
+          );
+          checked++;
+        }
+    }
+    expect(checked).toBeGreaterThan(5);
+  });
+
+  test(":::file only reads files under examples/guides", () => {
+    expect(exampleFile("examples/guides/bun-server/server.ts").label).toBe(
+      "server.ts",
+    );
+    expect(
+      exampleFile("examples/guides/rust-server/src/main.rs").language,
+    ).toBe("rs");
+    expect(() => exampleFile("package.json")).toThrow(/examples\/guides/);
+    expect(() => exampleFile("examples/guides/../../package.json")).toThrow();
+  });
+});

@@ -22,7 +22,7 @@ async function rebuild() {
   await pending;
 }
 await rebuild();
-for (const dir of ["src", "../guide/content"])
+for (const dir of ["src", "../guide/content", "../../examples/guides"])
   watch(here(dir), { recursive: true }, () => void rebuild());
 
 Bun.serve({

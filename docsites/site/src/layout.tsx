@@ -255,6 +255,17 @@ function Header({
                 {s.home.meta.label ?? s.title}
               </NavLink>
             ))}
+          {site.sections
+            .filter((s) => s.id === "guides")
+            .map((s) => (
+              <NavLink
+                key={s.id}
+                href={s.pages[0]?.url ?? "/"}
+                active={page.section === s.id}
+              >
+                {s.title}
+              </NavLink>
+            ))}
           {site.extras.map((p) => (
             <NavLink key={p.url} href={p.url} active={p.url === page.url}>
               {p.meta.navTitle ?? p.title}

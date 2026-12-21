@@ -4,6 +4,9 @@ description: Supplying a descriptor, bundling, lazy loading, caching, custom fet
 order: 3
 ---
 
+> [!WARNING]
+> **The browser path doesn't work with data {{dataVersion}} yet.** Its descriptor points at browser files that haven't been published to the data repository, so the client fails with `FETCH_FAILED` (404) for `generated/v1/manifest.json`. Until a data release includes them, query the catalog on a server and call your own endpoint, as in [Build a React App with a Bun Backend](/guides/react-app).
+
 The browser client reads the same catalog as static JSON, served from the data repository at an **exact Git commit**. Every file is SHA-256 checked before use. No SQLite or Node code enters your bundle.
 
 ## 1. Get a Snapshot Descriptor

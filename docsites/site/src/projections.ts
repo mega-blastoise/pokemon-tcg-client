@@ -5,9 +5,16 @@
  *   llms-full.txt    every page of a site, concatenated
  */
 import type { Page, Site } from "./content";
+import { exampleFile } from "./examples";
 import { mdPathOf } from "./layout";
 import { segments } from "./markdown";
 import { sampleOf } from "./samples";
+
+/** An example file as a fenced block under its path. */
+function fileMarkdown(path: string): string {
+  const f = exampleFile(path);
+  return `\`${f.label}\`:\n\n\`\`\`${f.language}\n${f.text}\n\`\`\``;
+}
 
 /** A sample as fenced blocks: input, the call, and its real result. */
 function sampleMarkdown(id: string): string {
@@ -33,9 +40,11 @@ export function pageMarkdown(page: Page): string {
           ? s.text
           : s.kind === "sample"
             ? sampleMarkdown(s.id)
-            : s.tabs
-                .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
-                .join("\n\n"),
+            : s.kind === "file"
+              ? fileMarkdown(s.path)
+              : s.tabs
+                  .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
+                  .join("\n\n"),
     )
     .join("\n");
   const lede = page.description ? `> ${page.description}\n\n` : "";
