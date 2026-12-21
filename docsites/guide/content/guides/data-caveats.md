@@ -1,6 +1,6 @@
 ---
 title: Legality, Images & Data Caveats
-description: What the data does and does not promise — legality, Standard, images, nulls, dates, and variants.
+description: What the data does and doesn't promise about legality, Standard, images, nulls, dates and variants.
 order: 7
 ---
 
@@ -43,7 +43,7 @@ Most image URLs point at project-owned, immutable, content-addressed hosting (`h
 
 Images are **not** included in the npm packages. Always handle `null`.
 
-## Nulls mean "absent"
+## Nulls Mean "Absent"
 
 Nullable fields are `null` when the value is absent. They are never filled with a guess.
 
@@ -57,7 +57,7 @@ Nullable fields are `null` when the value is absent. They are never filled with 
 
 Lists (`types`, `subtypes`, `attacks`, `rules`, …) are `[]` rather than `null`.
 
-## Collector numbers are strings
+## Collector Numbers Are Strings
 
 `card.number` is always a string: `"3"`, `"182a"`, `"R"`, `"!"`, `"SV001"`. Sort with `sort: "number"` rather than parsing it yourself.
 
@@ -66,7 +66,7 @@ Lists (`types`, `subtypes`, `attacks`, `rules`, …) are `[]` rather than `null`
 - `set.releaseDate` is `"YYYY-MM-DD"` or `null`.
 - `set.updatedAt` is ISO date-time **without** a timezone when the source did not specify one, and `set.updatedAtTimezone` is `null` in that case. Do not assume UTC.
 
-## Prices and marketplaces
+## Prices and Marketplaces
 
 There are no prices. `card.marketplace` keeps TCGplayer and Cardmarket IDs and URLs when known, which you can use to link out or join with your own price data.
 

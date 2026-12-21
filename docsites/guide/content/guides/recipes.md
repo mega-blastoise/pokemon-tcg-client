@@ -1,10 +1,10 @@
 ---
 title: Recipes
-description: Copy-paste patterns for common tasks — servers, React, decklists, exports, and more.
+description: Copy-paste patterns for common tasks: servers, React, decklists, exports and more.
 order: 11
 ---
 
-## Share one client in a server
+## Share One Client in a Server
 
 ```ts
 // tcg.ts
@@ -43,7 +43,7 @@ Bun.serve({
 });
 ```
 
-## React: one client, a search box
+## React: One Client, a Search Box
 
 ```tsx
 import { PokemonTCGClient, type Card, type SnapshotManifest } from "@johto-ai/tcg-client/browser";
@@ -78,7 +78,7 @@ export function CardSearch() {
 }
 ```
 
-## Resolve a decklist and report missing cards
+## Resolve a Decklist and Report Missing Cards
 
 ```ts
 type Entry = { id: string; count: number };
@@ -93,7 +93,7 @@ async function resolveDeck(tcg: PokemonTCGClient, entries: Entry[]) {
 }
 ```
 
-## Every Standard Pokémon ex of a type
+## Every Standard Pokémon Ex of a Type
 
 ```ts
 const fireEx = [];
@@ -102,7 +102,7 @@ for await (const c of tcg.cards.iterate({
 })) fireEx.push(c);
 ```
 
-## Filter by HP or attack damage (client-side)
+## Filter by HP or Attack Damage (client-side)
 
 ```ts
 const bigHitters = [];
@@ -114,7 +114,7 @@ for await (const c of tcg.cards.iterate({ supertype: "Pokémon", format: "standa
 
 `damage` is a printed string, such as `"20×"` or `"10+"`, so parse it deliberately.
 
-## Build a set checklist
+## Build a Set Checklist
 
 ```ts
 const set = await tcg.sets.get("me1");
@@ -123,7 +123,7 @@ for await (const c of tcg.cards.iterate({ setId: "me1", sort: "number", limit: 2
   checklist.push(`${c.number.padStart(3, " ")}/${set?.printedTotal ?? "?"}  ${c.name}  (${c.rarity ?? "—"})`);
 ```
 
-## Discover exact filter values
+## Discover Exact Filter Values
 
 There is no facets API yet. To find the exact rarity or subtype spellings in your snapshot:
 
@@ -136,12 +136,12 @@ console.log([...rarities].sort((a, b) => b[1] - a[1]));
 
 On Bun and Node, iterating the whole catalog takes about half a second.
 
-## Record which data produced a result
+## Record Which Data Produced a Result
 
 ```ts
 await db.insert({ cardId: card.id, dataCommit: tcg.snapshot.source.commit, dataVersion: tcg.snapshot.dataVersion });
 ```
 
-## Testing your code without the real catalog
+## Testing Your Code Without the Real Catalog
 
 Point the client at a small fixture snapshot built by `tcg-tools build-snapshot` from a tiny fork, and set `allowDraft: true`. In the browser, pass a `fetch` that serves fixture files. The client still hash-checks them.

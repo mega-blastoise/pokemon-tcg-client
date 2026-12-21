@@ -1,6 +1,6 @@
 ---
 title: "@johto-ai/tcg-data"
-navTitle: Data package
+navTitle: Data Package
 description: The SQLite database and snapshot manifest, versioned separately from the client.
 order: 9
 ---
@@ -52,7 +52,7 @@ const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true, snapsho
 
 See [`SnapshotManifest`](/reference/snapshot) for every field.
 
-## In the browser
+## In the Browser
 
 Don't import the package root into a browser bundle: it uses `node:fs`. Import only the manifest, and the browser client fetches hash-checked JSON for the same commit:
 
@@ -65,7 +65,7 @@ const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true, snapsho
 
 See [Using in the Browser](/guides/browser).
 
-## What's inside
+## What's Inside
 
 - **Complete sets only.** The data is built from a pinned commit of `mega-blastoise/pokemon-tcg-data` and keeps canonical card IDs, such as `me1-3`.
 - **No artwork.** Images are served from separate immutable hosting, and the `images` fields on each card point there. See [Data Caveats](/guides/data-caveats).

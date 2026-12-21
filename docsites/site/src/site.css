@@ -1,4 +1,4 @@
-/* pokemon-tcg-client docs chrome, adapted from the Void DS docs site. Layout only: every colour, font, radius and space is a Void sys
+/* pokemon-tcg-client docs chrome, adapted from the Void DS docs site. Layout only: every color, font, radius and space is a Void sys
  * token, so the whole site re-themes with data-void-brand / data-void-mode.
  * Unlayered on purpose (consumer CSS sits above the void.* layers). */
 
@@ -699,7 +699,7 @@ html[data-starter] {
   gap: 0.5rem;
 }
 
-/* ── Code: Prism tokens coloured from Void ramps ─────────────────────────── */
+/* ── Code: Prism tokens colored from Void ramps ─────────────────────────── */
 .docs-body pre.docs-code {
   background: color-mix(
     in oklab,

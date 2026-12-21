@@ -6,7 +6,7 @@ order: 9
 
 This page is the shortest route from an empty directory on a remote machine to a working script. It was written against a fresh install on Node.js 24 with the packages from npm.
 
-## Set up a project
+## Set up a Project
 
 ```sh
 mkdir tcg-scripts && cd tcg-scripts
@@ -19,7 +19,7 @@ npm install @johto-ai/tcg-client @johto-ai/tcg-data
 - **`type=module` is required.** The packages are ESM-only.
 - **The data package is about 88 MB unpacked.** Install it once per project, or share one copy by passing `databasePath` (see [Choosing a Snapshot](/guides/snapshots)).
 
-## Write a script in TypeScript
+## Write a Script in TypeScript
 
 Node.js 24 runs TypeScript files directly, as long as they use only erasable syntax (types, not enums). Bun runs them too.
 
@@ -52,7 +52,7 @@ bun lopunny.ts
 Bun needs version 1.4.3 or later; older versions throw `UNSUPPORTED_RUNTIME`.
 :::
 
-## Things that trip people up
+## Things That Trip People Up
 
 | Symptom | Cause and fix |
 | --- | --- |
@@ -62,7 +62,7 @@ Bun needs version 1.4.3 or later; older versions throw `UNSUPPORTED_RUNTIME`.
 | The script never exits | Call `await tcg.close()`, ideally in `finally` as above. |
 | `ExperimentalWarning: SQLite is an experimental feature` | Expected on Node.js 24; see the flag above. |
 
-## Print which data you're on
+## Print Which Data You're On
 
 Log this at the start of long-running jobs so the output says which catalog produced it:
 
@@ -70,6 +70,6 @@ Log this at the start of long-running jobs so the output says which catalog prod
 console.log(tcg.snapshot.dataVersion, tcg.snapshot.source.commit);
 ```
 
-## Working with decklists
+## Working with Decklists
 
 Add `@johto-ai/decklist` to parse TCG Live exports and check them against Standard construction rules. See [Decklists](/guides/decklists) and the [decklist reference](/reference/decklist).

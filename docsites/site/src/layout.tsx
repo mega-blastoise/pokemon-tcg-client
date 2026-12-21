@@ -90,7 +90,7 @@ function Wordmark({ site }: { site: Site }) {
   );
 }
 
-/** A small pill in the colour of a section's energy type. */
+/** A small pill in the color of a section's energy type. */
 export function TypePill({ section }: { section: Section }) {
   return (
     <span className="docs-type" data-type={section.type}>
@@ -207,8 +207,8 @@ function ThemeControls() {
         type="button"
         className="docs-mode"
         data-theme-toggle=""
-        aria-label="Colour mode: auto"
-        title="Colour mode"
+        aria-label="Color mode: auto"
+        title="Color mode"
       >
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <circle

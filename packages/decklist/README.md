@@ -34,7 +34,7 @@ npm install @johto-ai/decklist @johto-ai/tcg-client @johto-ai/tcg-data
 
 The package has no dependencies of its own. `DecklistResolver` accepts anything shaped like a `PokemonTCGClient`, so it works on every runtime the client supports and with test stubs.
 
-## What it does
+## What It Does
 
 - **Parses** TCG Live exports and RK9 decklist PDFs. Run the PDF through `pdftotext -layout` first. Player details on the left-hand side are cut off before parsing. Lines it doesn't understand are reported, never dropped.
 - **Resolves** each line to its exact printing, lists every same-name printing, and reports problems on the line instead of throwing.

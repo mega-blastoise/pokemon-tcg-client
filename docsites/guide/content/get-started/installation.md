@@ -49,7 +49,7 @@ Browsers do not use the SQLite file. They need only the snapshot **descriptor**.
 
 `@johto-ai/tcg-data` is an *optional peer* of the client. If you would rather ship the database yourself, skip it and pass `manifestPath` / `databasePath`. See [Choosing a Snapshot](/guides/snapshots).
 
-## Code and data versions are independent
+## Code and Data Versions Are Independent
 
 - `@johto-ai/tcg-client` versions follow API changes.
 - `@johto-ai/tcg-data` versions follow catalog changes, such as new sets or corrections.
@@ -78,7 +78,7 @@ const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true });
 | `0.1.0-preview.2` | 176, through 30th Celebration | 20,635 | Owned hosting, except 105 gone upstream |
 | `0.1.0-preview.1` | 176 | 20,635 | Upstream URLs |
 
-## Building a snapshot yourself
+## Building a Snapshot Yourself
 
 To work against unreleased catalog changes, build a development snapshot from the workspace. You need the [client repository](https://github.com/mega-blastoise/pokemon-tcg-client) and a checkout of [`pokemon-tcg-data`](https://github.com/mega-blastoise/pokemon-tcg-data) at the pinned commit in `dataset-source.json`.
 

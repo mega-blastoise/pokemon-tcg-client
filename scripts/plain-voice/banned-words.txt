@@ -1,0 +1,37 @@
+# One word or regex per line (case-insensitive, matched as whole words).
+# Nick adds to this list; the scanner reads it. Lines starting with # are comments.
+
+# hype
+seamless(ly)?
+robust
+powerful
+effortless(ly)?
+blazing(ly)?
+delightful
+cutting-edge
+game-?changer
+supercharge\w*
+revolutioni[sz]\w*
+world-class
+best-in-class
+next-gen\w*
+comprehensive
+intuitive
+hassle-free
+out of the box
+
+# corporate verbs
+elevate\w*
+leverag\w+
+empower\w*
+unlock\w*
+streamlin\w+
+harness\w*
+utiliz\w+
+
+# AI favorites
+delve\w*
+tapestry
+testament to
+navigate the (complexities|landscape)
+in the realm of

@@ -30,7 +30,7 @@ All filters are optional and combine with **AND**. An empty query returns every 
 | `subtype` | One of the card's `subtypes` | **exact** | `"Stage 2"`, `"ex"`, `"Supporter"`, `"ACE SPEC"` |
 | `rarity` | Exact rarity | **exact** | `"Rare Holo"`, `"Illustration Rare"` |
 | `regulationMark` | Exact regulation mark | exact | `"H"` |
-| `format` | `"standard"`: regulation mark H, I, or J | — | `"standard"` |
+| `format` | `"standard"`: regulation mark H, I, or J | n/a | `"standard"` |
 | `text` | Every word appears in name, attacks, abilities, or rules | Ignores case and accents | `"draw 2 cards"` |
 
 > [!WARNING]
@@ -42,7 +42,7 @@ All filters are optional and combine with **AND**. An empty query returns every 
 
 **Common subtypes:** Basic, Stage 1, Stage 2, ex, EX, GX, V, VMAX, VSTAR, MEGA, Tera, Item, Supporter, Stadium, Pokémon Tool, ACE SPEC, Special, Radiant, TAG TEAM, BREAK, LEGEND, and more.
 
-## Text search
+## Text Search
 
 Text search is **literal**:
 
@@ -57,7 +57,7 @@ await tcg.cards.search({ text: "draw cards" });      // 1,181 cards in the basel
 await tcg.cards.search({ text: "Draw 2 cards" });     // 550 — "2" is also required
 ```
 
-## Standard format
+## Standard Format
 
 `format: "standard"` keeps cards whose printed regulation mark is in `STANDARD_REGULATION_MARKS`, currently `["H", "I", "J"]`:
 
@@ -105,7 +105,7 @@ for (;;) {
 
 `total` counts **all** matches, not just the page. Because the snapshot never changes, offset pagination is stable.
 
-## Iterating all matches
+## Iterating All Matches
 
 `cards.iterate(query)` is an async iterator that pages for you. `limit` becomes the internal page size:
 
@@ -117,7 +117,7 @@ for await (const card of tcg.cards.iterate({ subtype: "VSTAR", limit: 250 })) {
 
 You can `break` at any time. Iteration stops if the client is closed or the signal is aborted.
 
-## Invalid queries
+## Invalid Queries
 
 These throw `TCGError` with code `INVALID_QUERY`:
 
@@ -128,7 +128,7 @@ These throw `TCGError` with code `INVALID_QUERY`:
 
 A valid query with no matches **does not throw**. It returns `{ items: [], total: 0, hasMore: false }`.
 
-## What you cannot filter on (yet)
+## What You Cannot Filter on (yet)
 
 HP, retreat cost, attack damage or cost, artist, weakness or resistance, and OR or multi-value filters such as "Fire or Water". Fetch a broader page and filter in your own code:
 

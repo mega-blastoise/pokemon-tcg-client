@@ -34,7 +34,7 @@ The Zod schema is available as `cardSchema` from `@johto-ai/tcg-client/schema`. 
 | `regulationMark` | `string \| null` | `"D"` … `"J"` |
 | `rarity` | `string \| null` | |
 
-## Game text
+## Game Text
 
 | Field | Type |
 | --- | --- |
@@ -47,7 +47,7 @@ The Zod schema is available as `cardSchema` from `@johto-ai/tcg-client/schema`. 
 | `retreatCost` | `string[]`, such as `["Colorless", "Colorless"]` |
 | `convertedRetreatCost` | `number \| null` |
 
-## Print details
+## Print Details
 
 | Field | Type |
 | --- | --- |

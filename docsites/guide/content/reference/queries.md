@@ -74,7 +74,7 @@ STANDARD_REGULATION_MARKS;  // readonly ["H", "I", "J"]
 type CardFormat = "standard";
 ```
 
-## Text normalization
+## Text Normalization
 
 The rule used for `name`, `text`, and name sorting:
 

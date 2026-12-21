@@ -45,7 +45,7 @@ for await (const set of tcg.sets.iterate({ sort: "releaseDate", direction: "asc"
 }
 ```
 
-## Counts: which total to use
+## Counts: Which Total to Use
 
 | Field | Meaning |
 | --- | --- |

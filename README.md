@@ -71,7 +71,7 @@ The four published packages have separate responsibilities:
 
 Until 1.0, packages are published as previews: `npm install @johto-ai/tcg-client@preview @johto-ai/tcg-data@preview`. Preview data is a draft snapshot, so pass `allowDraft: true` to `createClientAsync()`; see [releases](docs/releases.md#preview-releases).
 
-## Conversational verification apps
+## Conversational Verification Apps
 
 Two private apps search the catalog conversationally through Claude and double as a hands-on check that each runtime's client works. Both share `@johto-ai/tcg-agent`, which runs Claude through the [Agent Client Protocol](https://agentclientprotocol.com) adapter (`@agentclientprotocol/claude-agent-acp`) using your Claude Code login, and exposes the card tools to Claude as a per-session MCP server. Claude gets no built-in tools, user settings, or other MCP servers.
 
@@ -89,7 +89,7 @@ All three use the newest `.local/catalog-check-*` snapshot (or `TCG_SNAPSHOT_DIR
 
 Start with [the source review guide](docs/review.md) for a short reading order and the main checks to review. See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the implementation/validation handoff, [SPEC.md](SPEC.md) for approved decisions, and [docs/maintainers.md](docs/maintainers.md) / [docs/releases.md](docs/releases.md) for operation.
 
-## Initial release status
+## Initial Release Status
 
 This is a local implementation, not a published dataset. The entire 176-set baseline is required. First publication remains gated on reviewed inventories/printed-field receipts, accepted content-addressed assets, committed generated browser views, and configured release infrastructure. Ollama support does not imply that a model has been qualified on the DGX Spark. Johto/Deckvault migrations are deliberately deferred.
 

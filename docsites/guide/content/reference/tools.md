@@ -1,6 +1,6 @@
 ---
 title: "@johto-ai/tcg-tools"
-navTitle: Tools package
+navTitle: Tools Package
 description: The Bun-only maintainer CLI and library that build, verify and extend snapshots. Most consumers never need it.
 order: 10
 ---
@@ -19,7 +19,7 @@ The tools need **Bun ≥ 1.4.3**; they don't run on Node.js. Every source build 
 
 | Command | What it does |
 | --- | --- |
-| `audit` | Load a `pokemon-tcg-data` checkout, normalise it and write inventories and receipts |
+| `audit` | Load a `pokemon-tcg-data` checkout, normalize it and write inventories and receipts |
 | `build-snapshot` | Build the SQLite database, generated JSON and manifest from reviewed data |
 | `verify-snapshot` | Re-hash a built snapshot and check it against its manifest |
 | `assets` | Prepare content-hashed image assets |

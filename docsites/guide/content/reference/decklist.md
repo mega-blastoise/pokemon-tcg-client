@@ -1,6 +1,6 @@
 ---
 title: "@johto-ai/decklist"
-navTitle: Decklist package
+navTitle: Decklist Package
 description: Parse TCG Live exports and RK9 lists, resolve each line against the catalog, and check Standard deck construction.
 order: 8
 ---
@@ -131,7 +131,7 @@ It checks Play! Pokémon Standard construction:
 > [!WARNING]
 > This is a construction check, not a full legality engine. It doesn't know about bans, and it uses the regulation marks you configure. See [Data Caveats](/guides/data-caveats).
 
-## Names and constants
+## Names and Constants
 
 ### `STANDARD_REGULATION_MARKS`
 

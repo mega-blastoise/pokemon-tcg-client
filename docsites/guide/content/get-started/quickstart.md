@@ -1,6 +1,6 @@
 ---
 title: Quickstart
-description: Create a client, look up a card, search, iterate, and close — on every runtime.
+description: Create a client, look up a card, search, iterate, and close it, on every runtime.
 order: 2
 ---
 
@@ -67,7 +67,7 @@ const card = await tcg.cards.get("me1-3");   // downloads sets.json + cards/me1.
 
 The first `search` downloads the search index (about 1.3 MB gzipped). Single lookups never need it. See [Using in the Browser](/guides/browser).
 
-## Typing your code
+## Typing Your Code
 
 ```ts
 import type { Card, CardSet, CardQuery, Page } from "@johto-ai/tcg-client";
@@ -77,7 +77,7 @@ function summarize(card: Card): string {
 }
 ```
 
-## What to read next
+## What to Read Next
 
 - [Choosing a Snapshot](/guides/snapshots): explicit paths, pinning, and drafts.
 - [Searching Cards](/guides/searching): exact rules for every filter.

@@ -16,7 +16,7 @@ order: 7
 
 All entries are ESM with `.d.ts` types. `/schema`, `/query`, and `/sqlite-schema` never import native modules and are safe anywhere.
 
-### Exports from the main entries
+### Exports from the Main Entries
 
 ```ts
 // values
@@ -38,6 +38,6 @@ The Bun, Node, and browser entries export the **same names**, so code is portabl
 
 You rarely import `@johto-ai/tcg-data` directly on native runtimes, because the client finds it automatically.
 
-## Runtime guarantee
+## Runtime Guarantee
 
 Browser bundles built from these entries contain **no** `bun:sqlite`, `node:sqlite`, Node built-ins, or the 87 MB database. This is checked in the release smoke test.

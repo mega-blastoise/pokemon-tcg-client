@@ -1,5 +1,5 @@
 /**
- * @module content Content catalogue for one docsite: every page is a Markdown file.
+ * @module content Content catalog for one docsite: every page is a Markdown file.
  *
  *   <root>/index.md                    → <mount>
  *   <root>/<section>/_section.md       → section title + order (frontmatter only)
@@ -194,15 +194,15 @@ export function resolveHref(
   if (cross) {
     const target = sites.find((s) => s.id === cross[1]);
     if (!target) throw new Error(`unknown site in link ${href}`);
-    return normalise(join2(target.mount, cross[2] ?? "/"));
+    return normalize(join2(target.mount, cross[2] ?? "/"));
   }
   if (href.startsWith("/") && !href.startsWith("//"))
-    return normalise(join2(site.mount, href));
+    return normalize(join2(site.mount, href));
   return href;
 }
 
 /** Give page links a trailing slash ("/guides/sets#x" → "/guides/sets/#x"); leave files alone. */
-function normalise(href: string): string {
+function normalize(href: string): string {
   const [path = "", hash] = href.split("#");
   const withSlash =
     path.endsWith("/") || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;

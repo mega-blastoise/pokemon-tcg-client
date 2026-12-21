@@ -1,10 +1,10 @@
 ---
 title: Errors, Cancellation & Lifecycle
-description: Handling TCGError, cancelling with AbortSignal, and closing clients correctly.
+description: Handling TCGError, canceling with AbortSignal, and closing clients correctly.
 order: 6
 ---
 
-## Three outcomes, never confused
+## Three Outcomes, Never Confused
 
 | Outcome | Example | You get |
 | --- | --- | --- |
@@ -51,10 +51,10 @@ const page = await tcg.cards.search({ text: "heal" }, { signal: controller.signa
 ```
 
 - An aborted call rejects with `TCGError` code `ABORTED`. The reason is in `cause`.
-- **Browser:** aborting stops *your* wait. If another caller is waiting on the same download, the download continues for them. It is cancelled only when nobody needs it.
+- **Browser:** aborting stops *your* wait. If another caller is waiting on the same download, the download continues for them. It is canceled only when nobody needs it.
 - **Bun and Node:** the signal is checked *before* the query runs. A SQLite query that has started runs to completion.
 
-### The creation signal applies for the client's lifetime
+### The Creation Signal Applies for the Client's Lifetime
 
 A signal passed to `createClientAsync` cancels creation **and every later call** on that client:
 
@@ -81,6 +81,6 @@ try {
 - `close()` is idempotent. Any call afterwards throws `CLIENT_CLOSED`.
 - Iterators stop with `CLIENT_CLOSED` if the client closes mid-iteration.
 
-## Long-lived servers
+## Long-Lived Servers
 
 Create one client at startup and share it. It is safe for concurrent use. On Bun and Node, queries are **synchronous under the hood**, so a broad text search can block the event loop for tens of milliseconds (about 20–30 ms typical, about 100 ms worst case observed on the full catalog). For latency-sensitive servers, run the client in a worker thread.

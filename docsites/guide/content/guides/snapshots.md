@@ -6,7 +6,7 @@ order: 1
 
 A **snapshot** is one immutable version of the catalog. Each client instance is bound to exactly one snapshot for its whole life. Paging through results can never switch versions under you.
 
-## How the client resolves data
+## How the Client Resolves Data
 
 :::tabs
 @tab Bun / Node
@@ -48,7 +48,7 @@ import manifest from "./manifest.json" with { type: "json" };
 await PokemonTCGClient.createClientAsync({ allowDraft: true, snapshot: manifest, databasePath: "./pokemon-data.sqlite3.db" });
 ```
 
-## Release snapshots vs drafts
+## Release Snapshots vs Drafts
 
 Every manifest has `releaseReady`. From 1.0, published `@johto-ai/tcg-data` releases are `true`. Previews and locally built snapshots are drafts (`false`), and the client refuses them unless you opt in:
 
@@ -58,7 +58,7 @@ await PokemonTCGClient.createClientAsync({ manifestPath, allowDraft: true });
 
 `allowDraft` does not make a draft reviewed. Until 1.0 it is needed to use the published preview data; after 1.0 it is for development and maintenance only.
 
-## Inspecting the active snapshot
+## Inspecting the Active Snapshot
 
 ```ts
 const { dataVersion, source, counts, releaseReady } = tcg.snapshot;
@@ -69,6 +69,6 @@ const { dataVersion, source, counts, releaseReady } = tcg.snapshot;
 
 Log `source.commit` alongside results you store. It fully identifies the data you saw. The full shape is in [SnapshotManifest](/reference/snapshot).
 
-## Upgrading the catalog
+## Upgrading the Catalog
 
 Upgrades are always explicit. Install a newer `@johto-ai/tcg-data`, or point at a newer manifest, then create a **new** client. Existing clients keep serving their original snapshot until closed.

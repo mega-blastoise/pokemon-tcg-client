@@ -11,7 +11,7 @@ I'm Nick Galante, a certified Play! Pokémon judge and organizer. I run league n
 
 I build this client and its data packages as someone in that community. The code is on [GitHub](https://github.com/mega-blastoise/pokemon-tcg-client).
 
-## What I'm playing
+## What I'm Playing
 
 Mega Lopunny ex with Dudunsparce and a 1-1 Mega Froslass ex line.
 

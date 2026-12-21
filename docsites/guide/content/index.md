@@ -1,5 +1,5 @@
 ---
-title: Pokémon card data for TypeScript
+title: Pokémon Card Data for TypeScript
 eyebrow: Pokémon TCG Client
 navTitle: Introduction
 label: Guide
@@ -32,7 +32,7 @@ try {
 
 Built by [Nick Galante](/about/), a Play! Pokémon judge and organizer.
 
-## How it works
+## How It Works
 
 Each data release is built from one commit of the card dataset, and its manifest records a SHA-256 hash for every file. The client checks the snapshot when it opens and validates records against Zod schemas as it reads them. Bun, Node.js and the browser share one implementation of filtering, sorting and paging, so the same query on the same data version returns the same cards in the same order everywhere.
 
@@ -44,11 +44,14 @@ Each data release is built from one commit of the card dataset, and its manifest
 
 Package export conditions pick the right build for each runtime, so browser bundles never include SQLite code.
 
-## What it doesn't do
+## What It Doesn't Do
 
-There are no prices: cards carry marketplace IDs and links, and you look prices up yourself. Format legality comes from the source data and stays `unknown` unless it was verified, though `format: "standard"` filters by regulation mark (see [data caveats](/guides/data-caveats)). The data never updates on its own; you get new sets by installing a newer `@johto-ai/tcg-data`. And this isn't the deprecated pokemontcg.io SDK. The API is different, and text search matches literal words rather than Lucene queries.
+- **No prices.** Cards carry marketplace IDs and links; use those to look prices up.
+- **No legality engine.** Format legality comes from the source data and stays `unknown` unless verified. `format: "standard"` filters by regulation mark instead (see [data caveats](/guides/data-caveats)).
+- **No live updates.** The catalog changes only when you install a newer `@johto-ai/tcg-data`.
+- **Not the pokemontcg.io SDK.** That SDK is deprecated and this API is different: text search matches literal words, not Lucene queries.
 
-## Next steps
+## Next Steps
 
 :::cards
 - [Installation](/get-started/installation) — Which packages each runtime needs. #172

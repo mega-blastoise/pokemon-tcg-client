@@ -31,12 +31,15 @@ npm install @johto-ai/tcg-client @johto-ai/tcg-data
 
 > **Preview.** Until 1.0, releases are previews (`latest` and `preview` point at the same version). Preview data is a draft snapshot, so pass `allowDraft: true` (without it the client throws `CONFIGURATION`). The packages are ESM-only: set `"type": "module"`.
 
-## Features
+## How It Works
 
-- **Pinned, reproducible data.** Each dataset is identified by a Git commit and SHA-256 hashes, so results change only when you upgrade `@johto-ai/tcg-data`.
-- **No service to depend on.** Bun and Node.js query a local read-only SQLite file. Browsers fetch static, hash-checked JSON. There are no API keys and no rate limits.
-- **The same answers on every runtime.** Filters, ordering and pagination are shared code.
-- **Strictly typed.** Records are validated with Zod, and `Card`, `CardSet` and query types are exported.
+| | |
+| --- | --- |
+| Data | One Git commit of the card dataset, with a SHA-256 hash for every file. Results change only when you upgrade `@johto-ai/tcg-data`. |
+| Bun and Node.js | Query a local, read-only SQLite file. There's no API key and no server to call. |
+| Browsers | Fetch static JSON on demand and check each file's hash. |
+| Queries | Filtering, ordering and pagination are one shared implementation, so every runtime returns the same results. |
+| Types | Records are validated with Zod; `Card`, `CardSet` and the query types are exported. |
 
 ## Runtimes
 
@@ -48,7 +51,7 @@ npm install @johto-ai/tcg-client @johto-ai/tcg-data
 
 `@johto-ai/tcg-client/schema` exports the Zod schemas and types without any native imports.
 
-## Related packages
+## Related Packages
 
 - [`@johto-ai/tcg-data`](https://www.npmjs.com/package/@johto-ai/tcg-data): the SQLite snapshot, versioned separately
 - [`@johto-ai/decklist`](https://www.npmjs.com/package/@johto-ai/decklist): parse, resolve and validate decklists

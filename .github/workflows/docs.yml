@@ -6,10 +6,10 @@ name: Docs
 
 on:
   pull_request:
-    paths: ["docsites/**", ".github/workflows/docs.yml"]
+    paths: ["docsites/**", "README.md", "packages/*/README.md", "scripts/plain-voice/**", ".github/workflows/docs.yml"]
   push:
     branches: [main]
-    paths: ["docsites/**", ".github/workflows/docs.yml"]
+    paths: ["docsites/**", "README.md", "packages/*/README.md", "scripts/plain-voice/**", ".github/workflows/docs.yml"]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.3
+      - name: Plain voice check
+        working-directory: .
+        run: python3 scripts/plain-voice/scan.py docsites/guide/content README.md packages/*/README.md
       - run: bun install --frozen-lockfile
       - run: bun x tsc -p tsconfig.json
       - run: bun test

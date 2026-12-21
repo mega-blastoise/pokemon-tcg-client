@@ -6,7 +6,7 @@ order: 5
 
 The browser client reads the same catalog as static JSON, served from the data repository at an **exact Git commit**. Every file is SHA-256 checked before use. No SQLite or Node code enters your bundle.
 
-## 1. Get a snapshot descriptor
+## 1. Get a Snapshot Descriptor
 
 The descriptor is the release's `manifest.json`. Two options:
 
@@ -29,7 +29,7 @@ Host the manifest yourself. It is small and safe to serve publicly. The client v
 
 :::
 
-## 2. Create the client
+## 2. Create the Client
 
 ```ts
 import { PokemonTCGClient, type SnapshotManifest } from "@johto-ai/tcg-client/browser";
@@ -41,7 +41,7 @@ TypeScript infers JSON imports with widened types, such as `schemaVersion: numbe
 
 Importing the package root `@johto-ai/tcg-client` also works in bundlers: the `browser` and `default` export conditions resolve to the same file. The explicit `/browser` subpath makes intent clear and works with plain ESM import maps.
 
-## Bundlers and import maps
+## Bundlers and Import Maps
 
 Bundlers such as Vite, esbuild, Bun, and webpack resolve everything automatically. `zod` is the only runtime dependency. The minified client is about 108 KB (about 31 KB gzipped), including Zod.
 
@@ -58,7 +58,7 @@ For no-build ESM, map the bare specifiers yourself. This example is illustrative
 </script>
 ```
 
-## What gets downloaded, and when
+## What Gets Downloaded, and When
 
 | Action | Downloads (first time) | Approximate size |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Everything is cached **in memory for the life of the client**. Concurrent identi
 > [!TIP]
 > Create **one** client per page or app and reuse it. A new client starts with an empty cache. In React, create it once at the app root, for example in a module-level promise or a context provider.
 
-## Secure context required
+## Secure Context Required
 
 The client uses `crypto.subtle` to verify hashes. Browsers expose it only on **HTTPS** pages and `localhost`. On plain HTTP the client throws `UNSUPPORTED_RUNTIME`.
 
@@ -92,17 +92,17 @@ const tcg = await PokemonTCGClient.createClientAsync({
 });
 ```
 
-## Network failures
+## Network Failures
 
 | Situation | Error code |
 | --- | --- |
 | Non-2xx response (404, 429 rate limit, …) | `FETCH_FAILED`, with `error.status` set |
 | Network or CORS failure | `FETCH_FAILED` |
 | Bytes do not match the pinned hash | `SNAPSHOT_MISMATCH` |
-| Request cancelled | `ABORTED` |
+| Request canceled | `ABORTED` |
 
 A failed download is not cached, so retrying the call retries the download.
 
-## Web Workers, Deno, and other runtimes
+## Web Workers, Deno, and Other Runtimes
 
 Anything with `fetch` and `crypto.subtle` can use the browser client. Runtimes without a dedicated export condition, such as Deno and edge workers, resolve the `default` condition, which is the browser client.

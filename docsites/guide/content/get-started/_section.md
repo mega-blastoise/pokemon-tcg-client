@@ -1,5 +1,5 @@
 ---
-title: Get started
+title: Get Started
 type: colorless
 order: 1
 ---

@@ -1,5 +1,5 @@
 ---
-title: Looking Up Cards
+title: Looking up Cards
 description: Fetching cards by canonical ID, batch lookups, and how IDs work.
 order: 2
 ---
@@ -52,11 +52,11 @@ const cards = await tcg.cards.getMany(deck.map((d) => d.id));
 const missing = deck.filter((_, i) => cards[i] === null);
 ```
 
-## Records are yours
+## Records Are Yours
 
 Every returned record is a fresh copy, so you can mutate it freely. The client's internal cache is not affected.
 
-## Performance notes
+## Performance Notes
 
 - **Bun and Node:** a lookup is one indexed SQLite query, typically well under 0.1 ms warm.
 - **Browser:** the first lookup in a set downloads that set's JSON file, up to about 870 KB uncompressed, plus the set list. Later lookups in the same set are served from memory. Single lookups never download the search index.

@@ -1,6 +1,6 @@
 /**
  * @module highlight Build-time syntax highlighting with Prism. Pages ship
- * pre-tokenised HTML (`<span class="token keyword">`) and site.css colours the
+ * pre-tokenised HTML (`<span class="token keyword">`) and site.css colors the
  * tokens from Void DS roles, so no highlighter runs in the browser.
  */
 import Prism from "prismjs";

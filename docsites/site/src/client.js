@@ -4,7 +4,7 @@
 const KEY = "tcg-docs-mode";
 const root = document.documentElement;
 
-// ── Colour mode: auto → light → dark ───────────────────────────────────────
+// ── Color mode: auto → light → dark ───────────────────────────────────────
 const MODES = ["system", "light", "dark"];
 const MODE_LABEL = { system: "Auto", light: "Light", dark: "Dark" };
 function applyMode(mode) {
@@ -14,7 +14,7 @@ function applyMode(mode) {
   for (const label of document.querySelectorAll("[data-theme-label]"))
     label.textContent = MODE_LABEL[mode];
   for (const button of document.querySelectorAll("[data-theme-toggle]"))
-    button.setAttribute("aria-label", `Colour mode: ${MODE_LABEL[mode]}`);
+    button.setAttribute("aria-label", `Color mode: ${MODE_LABEL[mode]}`);
 }
 let mode = "system";
 try {

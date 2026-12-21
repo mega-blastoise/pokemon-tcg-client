@@ -31,7 +31,7 @@ class TCGError extends Error {
 | `DATABASE_FAILED` | Native SQLite or file error | Check file permissions and disk |
 | `CLIENT_CLOSED` | Call after `close()` | Do not reuse closed clients |
 
-## Not errors
+## Not Errors
 
 - A missing card or set returns `null`.
 - A search with no matches returns an empty page (`total: 0`).
