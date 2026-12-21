@@ -1,7 +1,7 @@
 ---
 title: Entry Points
 description: Package exports, conditional resolution, and the browser-safe subpaths.
-order: 7
+order: 3
 ---
 
 ## `@johto-ai/tcg-client`

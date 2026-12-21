@@ -24,13 +24,16 @@ import {
 import type { ReactNode } from "react";
 import type { Page, Section, Site } from "./content";
 import { highlight } from "./highlight";
+import { SampleBlock } from "./markdown";
 import {
   type CardArt,
+  cardArt,
   DEFAULT_STARTER,
   FANS,
   STARTERS,
   sprite,
 } from "./pokemon";
+import { FACTS } from "./samples";
 
 export interface Assets {
   css: string[];
@@ -484,7 +487,13 @@ export function HomePage({
       ? site.mount.replace(/\/$/, "") + h
       : h;
   const installHtml = install ? highlight(install, "sh") : null;
-  const fan = fanOf(page);
+  const hero = page.meta.heroCard ? cardArt(page.meta.heroCard) : null;
+  const stats: [string, string][] = [
+    [FACTS.cards ?? "", "cards"],
+    [FACTS.sets ?? "", "sets"],
+    [FACTS.standardCards ?? "", "in Standard"],
+    [FACTS.newestSet ?? "", `newest set, ${FACTS.newestSetMonth}`],
+  ];
   return (
     <Shell site={site} page={page} assets={assets}>
       <main id="main" className="docs-home">
@@ -526,8 +535,35 @@ export function HomePage({
                 )}
               </div>
             </div>
-            {fan && <CardFan cards={fan} caption={page.meta.fanCaption} />}
+            <dl className="docs-stats">
+              {stats.map(([value, label]) => (
+                <div key={label} className="docs-stats__item">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+              <p className="docs-stats__source">
+                Data <code>{FACTS.dataVersion}</code>, built from commit{" "}
+                <code>{FACTS.commit}</code>
+              </p>
+            </dl>
           </Container>
+          {hero && page.meta.heroSample && (
+            <Container size="lg" className="docs-showcase">
+              <figure className="docs-showcase__card">
+                <img
+                  src={hero.src}
+                  alt={`${hero.name} (${hero.id})`}
+                  width={490}
+                  height={684}
+                />
+                <figcaption>
+                  {hero.name} <code>{hero.id}</code>
+                </figcaption>
+              </figure>
+              <SampleBlock id={page.meta.heroSample} />
+            </Container>
+          )}
         </section>
         <Container size="lg" className="docs-home__body">
           <Prose className="docs-prose">{body}</Prose>

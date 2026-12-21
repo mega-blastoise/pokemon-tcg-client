@@ -1,7 +1,7 @@
 ---
 title: Card
 description: Every field of the Card record, with types and meaning.
-order: 3
+order: 1
 ---
 
 ```ts
@@ -79,24 +79,36 @@ interface SourceReference {
 }
 ```
 
+## Images
+
+```ts
+card.images; // { small: string | null, large: string | null }
+set.images;  // { symbol: string | null, logo: string | null }
+```
+
+Most image URLs point at the project's own content-addressed hosting (`https://…cloudfront.net/assets/sha256/<hash>.<ext>`). The bytes behind each URL never change, so caching them forever is safe. In data `{{dataVersion}}`, Delta Reign's images and 105 images that are gone upstream still use their original upstream URLs; 1.0 requires every image to be on the owned host.
+
+Images aren't included in the npm packages. Always handle `null`.
+
+## Field Notes
+
+**`null` means absent.** Nullable fields are never filled with a guess:
+
+| Field | Why it might be `null` |
+| --- | --- |
+| `hp` | Trainers and Energy; sometimes unknown on old Pokémon cards |
+| `artist`, `rarity` | Missing from the source for some cards (about 1,600 and about 300) |
+| `regulationMark` | Cards printed before marks existed |
+| `attacks[].damage` | Attacks with no damage. Damage is a **string**, such as `"20×"` or `"40+"` |
+| `evolvesFrom`, `level`, `ancientTrait`, `flavorText` | Doesn't apply to that card |
+
+Lists such as `types`, `subtypes`, `attacks` and `rules` are `[]`, never `null`.
+
+- **Collector numbers are strings:** `"3"`, `"182a"`, `"R"`, `"!"`, `"SV001"`. Sort with `sort: "number"` instead of parsing them.
+- **No prices.** `marketplace` keeps TCGplayer and Cardmarket IDs and URLs when known, so you can link out or join your own price data.
+- **Variants** (reverse holo, stamped promos) are metadata on one canonical card, never separate cards in search. The list is empty for every card in the current data.
+- **`sources`** records where each record came from (kind, file, content hash). It's there for auditing; most code can ignore it.
+
 ## Example
 
-```json
-{
-  "id": "me1-3", "setId": "me1", "language": "en",
-  "name": "Mega Venusaur ex", "number": "3",
-  "supertype": "Pokémon", "subtypes": ["Stage 2", "MEGA", "ex"], "types": ["Grass"], "hp": 380,
-  "evolvesFrom": "Ivysaur", "evolvesTo": [], "level": null, "ancientTrait": null,
-  "abilities": [{ "name": "Solar Transfer", "type": "Ability",
-    "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon." }],
-  "attacks": [{ "name": "Jungle Dump", "cost": ["Grass","Grass","Grass","Grass"],
-    "convertedEnergyCost": 4, "damage": "240", "text": "Heal 30 damage from this Pokémon." }],
-  "retreatCost": ["Colorless","Colorless","Colorless","Colorless"], "convertedRetreatCost": 4,
-  "rarity": "Double Rare", "regulationMark": "I", "artist": null, "flavorText": null,
-  "nationalPokedexNumbers": [3],
-  "legalities": { "standard": { "status": "unknown", "reportedStatus": "Legal", "verifiedAt": null, "source": { "kind": "baseline", "id": "cards/en/me1.json", "sha256": "cc8b…" } }, "…": "…" },
-  "images": { "small": "https://…/me1/3.png", "large": "https://…/me1/3_hires.png" },
-  "marketplace": { "tcgplayerId": null, "tcgplayerUrl": null, "cardmarketId": null, "cardmarketUrl": null },
-  "variants": [], "sources": [{ "kind": "baseline", "id": "cards/en/me1.json", "sha256": "cc8b…" }]
-}
-```
+:::sample cards-get

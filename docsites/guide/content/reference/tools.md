@@ -2,7 +2,7 @@
 title: "@johto-ai/tcg-tools"
 navTitle: Tools Package
 description: The Bun-only maintainer CLI and library that build, verify and extend snapshots. Most consumers never need it.
-order: 10
+order: 6
 ---
 
 > [!NOTE]

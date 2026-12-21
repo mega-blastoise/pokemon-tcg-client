@@ -81,7 +81,7 @@ Returns an array the same length as `ids`, in the same order. Duplicates are rep
 search(query?: CardQuery, options?: RequestOptions): Promise<Page<Card>>
 ```
 
-Returns one page of matching cards. See [Queries & Pages](/reference/queries).
+Returns one page of matching cards. See [Queries & Pages](/objects/queries).
 
 ### `cards.iterate(query?, options?)`
 

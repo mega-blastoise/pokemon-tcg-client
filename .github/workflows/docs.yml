@@ -46,9 +46,28 @@ jobs:
         with:
           path: docsites/site/dist
 
+  # Every sample on the site is the real result of running its call. Regenerate them
+  # from the pinned packages and fail if the committed samples.json differs.
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docsites/samples
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.6.0
+      - run: npm ci --no-audit --no-fund
+      - run: npm run generate
+      - name: Samples match the committed file
+        working-directory: .
+        run: git diff --exit-code -- docsites/site/src/samples.json
+
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, samples]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

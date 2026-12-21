@@ -7,6 +7,21 @@
 import type { Page, Site } from "./content";
 import { mdPathOf } from "./layout";
 import { segments } from "./markdown";
+import { sampleOf } from "./samples";
+
+/** A sample as fenced blocks: input, the call, and its real result. */
+function sampleMarkdown(id: string): string {
+  const s = sampleOf(id);
+  const fence = (lang: string, text: string) =>
+    `\`\`\`${lang}\n${text}\n\`\`\``;
+  return [
+    s.input ? `Input:\n\n${fence("text", s.input)}` : null,
+    fence("ts", s.code),
+    `${s.kind === "throws" ? "Throws" : "Returns"}:\n\n${fence("js", s.output)}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 
 /** A page's Markdown with ::: blocks flattened to plain Markdown. */
 export function pageMarkdown(page: Page): string {
@@ -16,9 +31,11 @@ export function pageMarkdown(page: Page): string {
         ? s.text
         : s.kind === "cards"
           ? s.text
-          : s.tabs
-              .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
-              .join("\n\n"),
+          : s.kind === "sample"
+            ? sampleMarkdown(s.id)
+            : s.tabs
+                .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
+                .join("\n\n"),
     )
     .join("\n");
   const lede = page.description ? `> ${page.description}\n\n` : "";

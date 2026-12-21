@@ -30,15 +30,15 @@ The page is not a secure context, so `crypto.subtle` is missing. Serve over HTTP
 
 ## Browser: `FETCH_FAILED` with Status 429 Or 403
 
-GitHub raw content rate-limited the request. Reuse one client per page so files download once. For high traffic, mirror the files on your own origin with a custom `fetch` (see [Using in the Browser](/guides/browser#custom-fetch)). Hashes still guarantee the bytes.
+GitHub raw content rate-limited the request. Reuse one client per page so files download once. For high traffic, mirror the files on your own origin with a custom `fetch` (see [Using in the Browser](/get-started/browser#custom-fetch)). Hashes still guarantee the bytes.
 
 ## Why Are Legalities All `"unknown"`?
 
-Source flags are not verified rulings, so they are kept in `reportedStatus` and `status` stays `unknown`. Use `format: "standard"` for a regulation-mark approximation. See [Data Caveats](/guides/data-caveats).
+Source flags are not verified rulings, so they are kept in `reportedStatus` and `status` stays `unknown`. Use `format: "standard"` for a regulation-mark approximation. See [Standard Format](/cards/standard-format).
 
 ## Can I Filter by HP or Damage?
 
-Not yet. Iterate a narrowed query and filter in code; see [Recipes](/guides/recipes#filter-by-hp-or-attack-damage-client-side).
+Not yet. Iterate a narrowed query and filter in code; see [Filtering on Anything Else](/cards/search-cards#filtering-on-anything-else).
 
 ## Can I Use pokemontcg.io-style Queries Like `name:char* types:fire`?
 
@@ -50,7 +50,7 @@ Upgrade `@johto-ai/tcg-data` when a new release ships, then create a new client.
 
 ## Is It Safe to Cache Image URLs Forever?
 
-Yes, for URLs on the project's own image host (`…cloudfront.net/assets/sha256/…`): they are content-addressed and immutable. A few images still point at upstream hosts (see [Images](/guides/data-caveats#images)); don't assume those never change.
+Yes, for URLs on the project's own image host (`…cloudfront.net/assets/sha256/…`): they are content-addressed and immutable. A few images still point at upstream hosts (see [Images](/objects/card#images)); don't assume those never change.
 
 ## Does Search Block My Server?
 
@@ -58,4 +58,8 @@ On Bun and Node, each query runs synchronously, typically a few ms, while broad 
 
 ## Is There a REST API?
 
-No hosted API. The [Recipes](/guides/recipes#share-one-client-in-a-server) page shows a small server you can run yourself.
+No hosted API. [Long-Lived Servers](/reference/errors#long-lived-servers) shows a small server you can run yourself.
+
+## How Do I Test My Code Without the Real Catalog?
+
+Point the client at a small fixture snapshot built with `tcg-tools build-snapshot` from a tiny fork of the data, and pass `allowDraft: true`. In the browser, pass a `fetch` that serves fixture files; the client still checks their hashes. For `@johto-ai/decklist`, pass a stub [`Catalog`](/reference/decklist#catalog) to the resolver.

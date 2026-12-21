@@ -56,7 +56,7 @@ npm install @johto-ai/tcg-client @johto-ai/tcg-data
 - [`@johto-ai/tcg-data`](https://www.npmjs.com/package/@johto-ai/tcg-data): the SQLite snapshot, versioned separately
 - [`@johto-ai/decklist`](https://www.npmjs.com/package/@johto-ai/decklist): parse, resolve and validate decklists
 
-This is not a price API or a full legality engine. See [Data Caveats](https://mega-blastoise.github.io/pokemon-tcg-client/guides/data-caveats/).
+This is not a price API or a full legality engine. See [Standard Format](https://mega-blastoise.github.io/pokemon-tcg-client/cards/standard-format/).
 
 ## License
 

@@ -20,7 +20,7 @@ The packages are ESM-only.
 | --- | --- |
 | `@johto-ai/tcg-client` | Always. The API, types, and runtime adapters |
 | `@johto-ai/tcg-data` | On Bun and Node, for zero-config use. It contains the SQLite database (about 88 MB) and its manifest. It is versioned **separately** from the client |
-| `@johto-ai/decklist` | Optional. Parse, resolve and validate decklists; see [Decklists](/guides/decklists) |
+| `@johto-ai/decklist` | Optional. Parse, resolve and validate decklists; see [Decklists](/decklists/parse) |
 
 :::tabs
 @tab Bun
@@ -43,11 +43,11 @@ npm install @johto-ai/tcg-client
 npm install --save-dev @johto-ai/tcg-data
 ```
 
-Browsers do not use the SQLite file. They need only the snapshot **descriptor**. See [Using in the Browser](/guides/browser).
+Browsers do not use the SQLite file. They need only the snapshot **descriptor**. See [Using in the Browser](/get-started/browser).
 
 :::
 
-`@johto-ai/tcg-data` is an *optional peer* of the client. If you would rather ship the database yourself, skip it and pass `manifestPath` / `databasePath`. See [Choosing a Snapshot](/guides/snapshots).
+`@johto-ai/tcg-data` is an *optional peer* of the client. If you would rather ship the database yourself, skip it and pass `manifestPath` / `databasePath`. See [Choosing a Snapshot](/get-started/snapshots).
 
 ## Code and Data Versions Are Independent
 
@@ -57,7 +57,7 @@ Browsers do not use the SQLite file. They need only the snapshot **descriptor**.
 Upgrading one never silently upgrades the other. Pin `@johto-ai/tcg-data` exactly if you need fully reproducible results across deploys:
 
 ```json
-{ "dependencies": { "@johto-ai/tcg-data": "0.1.0-preview.3" } }
+{ "dependencies": { "@johto-ai/tcg-data": "{{dataVersion}}" } }
 ```
 
 At runtime the client checks that the data's `schemaVersion` is one it understands. Otherwise it throws `UNSUPPORTED_SCHEMA`.

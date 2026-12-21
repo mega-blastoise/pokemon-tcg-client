@@ -1,7 +1,7 @@
 ---
-title: Queries & Pages
+title: Queries and Pages
 description: CardQuery, SetQuery, Page, and exported query constants.
-order: 2
+order: 3
 ---
 
 ## `CardQuery`
@@ -24,7 +24,7 @@ interface CardQuery {
 }
 ```
 
-Unknown keys are rejected with `INVALID_QUERY`. Matching rules are explained in [Searching Cards](/guides/searching).
+Unknown keys are rejected with `INVALID_QUERY`. Matching rules are explained in [Searching Cards](/cards/search-cards).
 
 ## `SetQuery`
 
@@ -83,3 +83,7 @@ NFKD → strip combining accents → ’ ‘ → ' → lowercase → collapse wh
 ```
 
 `"Flabébé"` becomes `"flabebe"`, and `"Professor’s Research"` becomes `"professor's research"`.
+
+## Example
+
+:::sample cards-sort-page

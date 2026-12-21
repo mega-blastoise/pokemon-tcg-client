@@ -2,7 +2,7 @@
 title: "@johto-ai/tcg-data"
 navTitle: Data Package
 description: The SQLite database and snapshot manifest, versioned separately from the client.
-order: 9
+order: 4
 ---
 
 ```sh
@@ -12,7 +12,7 @@ npm install @johto-ai/tcg-data
 The data package holds one read-only SQLite file (about 88 MB unpacked) and the `manifest.json` that describes it. It has no runtime dependencies. With it installed, `PokemonTCGClient.createClientAsync()` finds the data on Bun and Node.js without any configuration.
 
 > [!IMPORTANT]
-> The data package is versioned **separately** from the client. Its `-preview.N` numbers don't line up with the client's. Upgrading data is something you do on purpose: the catalog changes only when you install a different `@johto-ai/tcg-data`. See [Choosing a Snapshot](/guides/snapshots).
+> The data package is versioned **separately** from the client. Its `-preview.N` numbers don't line up with the client's. Upgrading data is something you do on purpose: the catalog changes only when you install a different `@johto-ai/tcg-data`. See [Choosing a Snapshot](/get-started/snapshots).
 
 ## Exports
 
@@ -50,7 +50,7 @@ console.log(snapshot.dataVersion, snapshot.source.commit, snapshot.releaseReady)
 const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true, snapshot, databasePath });
 ```
 
-See [`SnapshotManifest`](/reference/snapshot) for every field.
+See [`SnapshotManifest`](/objects/snapshot) for every field.
 
 ## In the Browser
 
@@ -63,10 +63,10 @@ import snapshot from "@johto-ai/tcg-data/manifest" with { type: "json" };
 const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true, snapshot: snapshot as SnapshotManifest });
 ```
 
-See [Using in the Browser](/guides/browser).
+See [Using in the Browser](/get-started/browser).
 
 ## What's Inside
 
 - **Complete sets only.** The data is built from a pinned commit of `mega-blastoise/pokemon-tcg-data` and keeps canonical card IDs, such as `me1-3`.
-- **No artwork.** Images are served from separate immutable hosting, and the `images` fields on each card point there. See [Data Caveats](/guides/data-caveats).
+- **No artwork.** Images are served from separate immutable hosting, and the `images` fields on each card point there. See [Images](/objects/card#images).
 - **Draft until 1.0.** Preview snapshots have `releaseReady: false`, so the client refuses to open them unless you pass `allowDraft: true`.

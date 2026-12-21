@@ -120,3 +120,43 @@ test("code blocks are highlighted at build time and plain text is left alone", a
   expect(highlight("plain words", "text")).toBeNull();
   expect(highlight("no language")).toBeNull();
 });
+
+describe("samples", async () => {
+  const { SAMPLES, VERSIONS, interpolate } = await import("../src/samples");
+  const sites = SITES.map(loadSite);
+  const used = new Set(
+    sites.flatMap((s) =>
+      s.pages.flatMap((p) => [
+        ...segments(p.body).flatMap((g) => (g.kind === "sample" ? [g.id] : [])),
+        ...(p.meta.heroSample ? [p.meta.heroSample] : []),
+      ]),
+    ),
+  );
+
+  test(":::sample is a one-line directive", () => {
+    expect(segments("a\n:::sample cards-get\nb")).toEqual([
+      { kind: "md", text: "a" },
+      { kind: "sample", id: "cards-get" },
+      { kind: "md", text: "b" },
+    ]);
+  });
+
+  test("every sample a page uses exists, and every sample is used", () => {
+    for (const id of used) expect(SAMPLES[id]).toBeDefined();
+    for (const id of Object.keys(SAMPLES)) expect(used.has(id)).toBe(true);
+  });
+
+  test("samples were generated from the versions docsites/samples pins", () => {
+    const pkg = JSON.parse(
+      readFileSync(join(import.meta.dir, "../../samples/package.json"), "utf8"),
+    ) as { dependencies: Record<string, string> };
+    expect(VERSIONS).toEqual(pkg.dependencies);
+  });
+
+  test("placeholders are filled, and an unknown one fails the build", () => {
+    expect(interpolate("{{cards}} cards", "t")).toMatch(/^[\d,]+ cards$/);
+    expect(() => interpolate("{{nope}}", "t")).toThrow(/unknown placeholder/);
+    const html = readFileSync(join(dist, "index.html"), "utf8");
+    expect(html).not.toContain("{{");
+  });
+});

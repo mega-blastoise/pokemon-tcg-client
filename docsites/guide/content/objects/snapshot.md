@@ -1,7 +1,7 @@
 ---
 title: SnapshotManifest
 description: The descriptor that identifies one immutable dataset.
-order: 5
+order: 4
 ---
 
 ```ts
@@ -27,24 +27,6 @@ Available as `tcg.snapshot`, shipped as `@johto-ai/tcg-data/manifest`, and requi
 
 ## Example
 
-```json
-{
-  "schemaVersion": 1,
-  "dataVersion": "1.0.0",
-  "source": { "repository": "mega-blastoise/pokemon-tcg-data", "commit": "39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11" },
-  "builder": { "version": "1.0.0", "commit": "<40-hex>", "bunVersion": "1.4.3", "sqliteVersion": "3.51.0" },
-  "counts": { "sets": 176, "cards": 20635 },
-  "inventoryHash": "<64-hex>",
-  "database": { "path": "pokemon-data.sqlite3.db", "sha256": "<64-hex>", "requiredFeatures": ["json", "strict"] },
-  "browser": {
-    "baseUrl": "https://raw.githubusercontent.com/mega-blastoise/pokemon-tcg-data/39a26a144c8b6ef6c2fb17b2c29d0bb7121e3a11/",
-    "manifestPath": "generated/v1/manifest.json",
-    "manifestSha256": "<64-hex>"
-  },
-  "assets": { "origin": "https://assets.example.com", "manifestPath": "assets/manifest.json", "manifestSha256": "<64-hex>" },
-  "releaseReady": true,
-  "issues": []
-}
-```
+:::sample snapshot
 
 The Zod schema is `snapshotManifestSchema` in `@johto-ai/tcg-client/schema`.

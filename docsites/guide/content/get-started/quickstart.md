@@ -65,7 +65,7 @@ const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true, snapsho
 const card = await tcg.cards.get("me1-3");   // downloads sets.json + cards/me1.json only
 ```
 
-The first `search` downloads the search index (about 1.3 MB gzipped). Single lookups never need it. See [Using in the Browser](/guides/browser).
+The first `search` downloads the search index (about 1.3 MB gzipped). Single lookups never need it. See [Using in the Browser](/get-started/browser).
 
 ## Typing Your Code
 
@@ -79,6 +79,6 @@ function summarize(card: Card): string {
 
 ## What to Read Next
 
-- [Choosing a Snapshot](/guides/snapshots): explicit paths, pinning, and drafts.
-- [Searching Cards](/guides/searching): exact rules for every filter.
-- [Errors, Cancellation & Lifecycle](/guides/errors): `TCGError` codes and `AbortSignal`.
+- [Choosing a Snapshot](/get-started/snapshots): explicit paths, pinning, and drafts.
+- [Search Cards](/cards/search-cards): exact rules for every filter.
+- [Errors and Lifecycle](/reference/errors): `TCGError` codes and `AbortSignal`.

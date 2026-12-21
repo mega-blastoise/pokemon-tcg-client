@@ -2,14 +2,14 @@
 title: "@johto-ai/decklist"
 navTitle: Decklist Package
 description: Parse TCG Live exports and RK9 lists, resolve each line against the catalog, and check Standard deck construction.
-order: 8
+order: 5
 ---
 
 ```sh
 npm install @johto-ai/decklist
 ```
 
-The package has no dependencies and never imports the client. `DecklistResolver` takes anything shaped like a `PokemonTCGClient` (see [`Catalog`](#catalog)), so the same code runs on Bun, Node.js and in the browser. For a walkthrough, see [Decklists](/guides/decklists).
+The package has no dependencies and never imports the client. `DecklistResolver` takes anything shaped like a `PokemonTCGClient` (see [`Catalog`](#catalog)), so the same code runs on Bun, Node.js and in the browser. For a walkthrough, see [Decklists](/decklists/parse).
 
 ```ts
 import { PokemonTCGClient } from "@johto-ai/tcg-client";
@@ -129,7 +129,7 @@ It checks Play! Pokémon Standard construction:
 `valid` means there are no errors; warnings are allowed.
 
 > [!WARNING]
-> This is a construction check, not a full legality engine. It doesn't know about bans, and it uses the regulation marks you configure. See [Data Caveats](/guides/data-caveats).
+> This is a construction check, not a full legality engine. It doesn't know about bans, and it uses the regulation marks you configure. See [Standard Format](/cards/standard-format#what-it-doesnt-do).
 
 ## Names and Constants
 

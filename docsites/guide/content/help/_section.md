@@ -1,5 +1,5 @@
 ---
 title: Help
-type: water
-order: 4
+type: lightning
+order: 7
 ---

@@ -1,7 +1,7 @@
 ---
 title: Using in the Browser
 description: Supplying a descriptor, bundling, lazy loading, caching, custom fetch, and payload sizes.
-order: 5
+order: 3
 ---
 
 The browser client reads the same catalog as static JSON, served from the data repository at an **exact Git commit**. Every file is SHA-256 checked before use. No SQLite or Node code enters your bundle.
@@ -102,6 +102,55 @@ const tcg = await PokemonTCGClient.createClientAsync({
 | Request canceled | `ABORTED` |
 
 A failed download is not cached, so retrying the call retries the download.
+
+## React: One Client and a Search Box
+
+Create the client once at module scope and cancel stale searches as the user types:
+
+```tsx
+import { PokemonTCGClient, type Card, type SnapshotManifest } from "@johto-ai/tcg-client/browser";
+import snapshot from "@johto-ai/tcg-data/manifest" with { type: "json" };
+import { use, useEffect, useState } from "react";
+
+const clientPromise = PokemonTCGClient.createClientAsync({
+  allowDraft: true,
+  snapshot: snapshot as SnapshotManifest,
+});
+
+export function CardSearch() {
+  const tcg = use(clientPromise);
+  const [q, setQ] = useState("");
+  const [cards, setCards] = useState<readonly Card[]>([]);
+
+  useEffect(() => {
+    if (!q.trim()) return setCards([]);
+    const controller = new AbortController();
+    const t = setTimeout(() => {
+      tcg.cards
+        .search({ name: q, limit: 24 }, { signal: controller.signal })
+        .then((p) => setCards(p.items))
+        .catch(() => {}); // ABORTED while typing fast
+    }, 150);
+    return () => {
+      clearTimeout(t);
+      controller.abort();
+    };
+  }, [q, tcg]);
+
+  return (
+    <>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search cards" />
+      <ul>
+        {cards.map((c) => (
+          <li key={c.id}>
+            <img src={c.images.small ?? ""} alt="" /> {c.name}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+```
 
 ## Web Workers, Deno, and Other Runtimes
 

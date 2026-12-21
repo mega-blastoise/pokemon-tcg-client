@@ -55,6 +55,15 @@ export const HERO_CARDS: readonly CardArt[] = [
   card("sv5-41", "Feraligatr"),
 ];
 
+/** A vendored card by ID, for frontmatter like `heroCard: sv10-34`. */
+export function cardArt(id: string): CardArt {
+  const art = Object.values(FANS)
+    .flat()
+    .find((c) => c.id === id);
+  if (!art) throw new Error(`docs: no vendored card art for ${id}`);
+  return art;
+}
+
 /** Named card fans usable from Markdown frontmatter (`fan: <name>`). */
 export const FANS: Record<string, readonly CardArt[]> = {
   johto: HERO_CARDS,

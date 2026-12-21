@@ -4,7 +4,7 @@ Parse, resolve and validate Pokémon TCG decklists, from TCG Live exports or RK9
 
 [![npm (preview)](https://img.shields.io/npm/v/@johto-ai/decklist/preview?label=npm%40preview)](https://www.npmjs.com/package/@johto-ai/decklist?activeTab=versions)
 
-**[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/decklist/)**  ·  [Guide](https://mega-blastoise.github.io/pokemon-tcg-client/guides/decklists/)
+**[Read the docs →](https://mega-blastoise.github.io/pokemon-tcg-client/reference/decklist/)**  ·  [Guide](https://mega-blastoise.github.io/pokemon-tcg-client/decklists/parse/)
 
 ```ts
 import { PokemonTCGClient } from "@johto-ai/tcg-client";

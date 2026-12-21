@@ -1,5 +1,5 @@
 ---
-title: API Reference
-type: psychic
-order: 3
+title: Reference
+type: metal
+order: 6
 ---

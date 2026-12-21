@@ -1,7 +1,7 @@
 ---
 title: Scripts on a Server
 description: Run small Node.js or Bun scripts against the catalog on a Linux box or over SSH, with no build step.
-order: 9
+order: 4
 ---
 
 This page is the shortest route from an empty directory on a remote machine to a working script. It was written against a fresh install on Node.js 24 with the packages from npm.
@@ -17,7 +17,7 @@ npm install @johto-ai/tcg-client @johto-ai/tcg-data
 
 - **Check your data version.** `npm ls @johto-ai/tcg-data` shows which snapshot you have; the catalog changes only when you install a newer one.
 - **`type=module` is required.** The packages are ESM-only.
-- **The data package is about 88 MB unpacked.** Install it once per project, or share one copy by passing `databasePath` (see [Choosing a Snapshot](/guides/snapshots)).
+- **The data package is about 88 MB unpacked.** Install it once per project, or share one copy by passing `databasePath` (see [Choosing a Snapshot](/get-started/snapshots)).
 
 ## Write a Script in TypeScript
 
@@ -72,4 +72,4 @@ console.log(tcg.snapshot.dataVersion, tcg.snapshot.source.commit);
 
 ## Working with Decklists
 
-Add `@johto-ai/decklist` to parse TCG Live exports and check them against Standard construction rules. See [Decklists](/guides/decklists) and the [decklist reference](/reference/decklist).
+Add `@johto-ai/decklist` to parse TCG Live exports and check them against Standard construction rules. See [Decklists](/decklists/parse) and the [decklist reference](/reference/decklist).

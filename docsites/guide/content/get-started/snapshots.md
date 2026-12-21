@@ -1,7 +1,7 @@
 ---
 title: Choosing a Snapshot
 description: How the client finds its data, how to point it elsewhere, and how versions are pinned.
-order: 1
+order: 5
 ---
 
 A **snapshot** is one immutable version of the catalog. Each client instance is bound to exactly one snapshot for its whole life. Paging through results can never switch versions under you.
@@ -60,14 +60,19 @@ await PokemonTCGClient.createClientAsync({ manifestPath, allowDraft: true });
 
 ## Inspecting the Active Snapshot
 
+:::sample snapshot
+
+Store `source.commit` and `dataVersion` next to any results you save. Together they identify exactly which data you saw:
+
 ```ts
-const { dataVersion, source, counts, releaseReady } = tcg.snapshot;
-// dataVersion: "0.1.0-preview.3"
-// source: { repository: "mega-blastoise/pokemon-tcg-data", commit: "90f27d0e…" }
-// counts: { sets: 177, cards: 20776 }
+await db.insert({
+  cardId: card.id,
+  dataCommit: tcg.snapshot.source.commit,
+  dataVersion: tcg.snapshot.dataVersion,
+});
 ```
 
-Log `source.commit` alongside results you store. It fully identifies the data you saw. The full shape is in [SnapshotManifest](/reference/snapshot).
+The full shape is in [SnapshotManifest](/objects/snapshot).
 
 ## Upgrading the Catalog
 

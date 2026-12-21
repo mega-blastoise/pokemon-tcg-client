@@ -7,9 +7,11 @@
  *
  * Frontmatter keys: title (required), description, order, eyebrow, layout (page | home),
  * and for home pages primary / secondary ("Label|/href") calls to action.
+ * {{name}} placeholders anywhere in the file become catalog facts (see samples.ts).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { interpolate } from "./samples";
 
 export interface Heading {
   id: string;
@@ -119,7 +121,9 @@ function load(
   slug: string,
   section: string | null,
 ): Page {
-  const { meta, body } = parseFrontmatter(readFileSync(file, "utf8"));
+  const { meta, body } = parseFrontmatter(
+    interpolate(readFileSync(file, "utf8"), file),
+  );
   if (!meta.title) throw new Error(`${file}: frontmatter needs a title`);
   const path = slug === "" ? "/" : `/${slug}/`;
   return {

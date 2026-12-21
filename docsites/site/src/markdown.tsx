@@ -12,6 +12,9 @@
  *   ...markdown...
  *   :::
  *
+ *   :::sample cards-get          → a real call and what it returned (see samples.ts);
+ *                                  one line, no closing :::
+ *
  *   :::cards                     → a grid of cards; the link is optional
  *   - [Title](/path) — description
  *   - **Title** — description
@@ -45,6 +48,7 @@ import {
 import { resolveHref, type SiteConfig, slugify } from "./content";
 import { highlight, LABELS } from "./highlight";
 import { sprite } from "./pokemon";
+import { sampleOf } from "./samples";
 
 type P = {
   children?: ReactNode;
@@ -185,7 +189,8 @@ function markdown(body: string, ctx: RenderContext): ReactElement {
 type Segment =
   | { kind: "md"; text: string }
   | { kind: "tabs"; tabs: { label: string; text: string }[] }
-  | { kind: "cards"; text: string };
+  | { kind: "cards"; text: string }
+  | { kind: "sample"; id: string };
 
 /** Split a page into plain Markdown and ::: directive blocks (ignoring fenced code). */
 export function segments(body: string): Segment[] {
@@ -200,6 +205,12 @@ export function segments(body: string): Segment[] {
   for (const line of body.split("\n")) {
     if (/^\s*```/.test(line)) fenced = !fenced;
     if (!fenced && !block) {
+      const sample = /^:::sample\s+([\w-]+)\s*$/.exec(line);
+      if (sample?.[1]) {
+        flush();
+        out.push({ kind: "sample", id: sample[1] });
+        continue;
+      }
       const open = /^:::(tabs|cards)\s*$/.exec(line);
       if (open) {
         flush();
@@ -231,6 +242,64 @@ export function segments(body: string): Segment[] {
   if (block) throw new Error(`unclosed :::${block.kind} block`);
   flush();
   return out;
+}
+
+/** One highlighted block with a label in its corner (the same chrome as fenced code). */
+function CodeBlock({
+  text,
+  language,
+  label,
+  className,
+}: {
+  text: string;
+  language: string;
+  label: string;
+  className?: string;
+}) {
+  const html = highlight(text, language);
+  return (
+    <Pre
+      data-language={language}
+      data-label={label}
+      className={className ? `docs-code ${className}` : "docs-code"}
+    >
+      {html === null ? (
+        <code>{text}</code>
+      ) : (
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: Prism output for generated samples
+        <code dangerouslySetInnerHTML={{ __html: html }} />
+      )}
+    </Pre>
+  );
+}
+
+/** A documented call, its input if any, and the real value it returned or threw. */
+export function SampleBlock({ id }: { id: string }) {
+  const sample = sampleOf(id);
+  return (
+    <figure className="docs-sample" data-sample={id} data-kind={sample.kind}>
+      {sample.input && (
+        <CodeBlock
+          text={sample.input}
+          language="text"
+          label="Input"
+          className="docs-sample__input"
+        />
+      )}
+      <CodeBlock
+        text={sample.code}
+        language="ts"
+        label="Call"
+        className="docs-sample__call"
+      />
+      <CodeBlock
+        text={sample.output}
+        language="js"
+        label={sample.kind === "throws" ? "Throws" : "Returns"}
+        className="docs-sample__output"
+      />
+    </figure>
+  );
 }
 
 function Tabs({
@@ -343,6 +412,8 @@ export function renderMarkdown(body: string, ctx: RenderContext): ReactElement {
             markdown(s.text, ctx)
           ) : s.kind === "tabs" ? (
             <Tabs tabs={s.tabs} ctx={ctx} />
+          ) : s.kind === "sample" ? (
+            <SampleBlock id={s.id} />
           ) : (
             <Cards text={s.text} ctx={ctx} />
           )}
