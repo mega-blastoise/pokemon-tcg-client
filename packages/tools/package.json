@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Reviewed Pokémon TCG ingestion and reproducible snapshot tools.",
+  "homepage": "https://mega-blastoise.github.io/pokemon-tcg-client/reference/tools/",
   "license": "MIT",
   "repository": {
     "type": "git",

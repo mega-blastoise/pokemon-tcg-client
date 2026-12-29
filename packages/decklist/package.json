@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Parse, resolve and validate Pokémon TCG decklists (TCG Live exports and RK9 lists).",
+  "homepage": "https://mega-blastoise.github.io/pokemon-tcg-client/reference/decklist/",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -1,0 +1,100 @@
+# Build the documentation site on every PR that touches it, and deploy it to GitHub
+# Pages from main. Served at https://mega-blastoise.github.io/pokemon-tcg-client/,
+# a sub-path, hence DOCS_BASE. Maintainer docs stay in docs/ and aren't published.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+name: Docs
+
+on:
+  pull_request:
+    paths: ["examples/guides/**", "docsites/**", "README.md", "packages/*/README.md", "scripts/plain-voice/**", ".github/workflows/docs.yml"]
+  push:
+    branches: [main]
+    paths: ["examples/guides/**", "docsites/**", "README.md", "packages/*/README.md", "scripts/plain-voice/**", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docsites/site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Plain voice check
+        working-directory: .
+        run: python3 scripts/plain-voice/scan.py docsites/guide/content README.md packages/*/README.md
+      - run: bun install --frozen-lockfile
+      - run: bun x tsc -p tsconfig.json
+      - run: bun test
+      - run: bun build.tsx
+        env:
+          DOCS_BASE: /pokemon-tcg-client/
+          DOCS_ORIGIN: https://mega-blastoise.github.io
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docsites/site/dist
+
+  # Every sample on the site is the real result of running its call. Regenerate them
+  # from the pinned packages and fail if the committed samples.json differs.
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docsites/samples
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.6.0
+      - run: npm ci --no-audit --no-fund
+      - run: npm run generate
+      - name: Samples match the committed file
+        working-directory: .
+        run: git diff --exit-code -- docsites/site/src/samples.json
+
+  # Every guide has a project in examples/guides. Run each one the way its page says to.
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.6.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: examples/guides/rust-server
+      - run: examples/guides/smoke.sh
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, samples, examples]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

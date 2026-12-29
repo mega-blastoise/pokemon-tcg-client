@@ -21,9 +21,8 @@
     "chat": "bun apps/cli/dist/bun.js",
     "chat:node": "node apps/cli/dist/node.js",
     "web": "bun apps/web/dist/server.js",
-    "docs:engineering": "cd docsites/engineering && bun install && bun run dev",
-    "docs:guide": "cd docsites/guide && bun install && bun run dev",
-    "docs:build": "(cd docsites/engineering && bun install && bun run build) && (cd docsites/guide && bun install && bun run build)"
+    "docs": "cd docsites/site && bun install && bun dev.ts",
+    "docs:build": "cd docsites/site && bun install --frozen-lockfile && bun build.tsx"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.0",

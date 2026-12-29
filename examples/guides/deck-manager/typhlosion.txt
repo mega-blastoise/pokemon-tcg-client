@@ -1,0 +1,14 @@
+Pokémon: 4
+3 Ethan's Cyndaquil DRI 32
+2 Ethan's Quilava DRI 33
+3 Ethan's Typhlosion DRI 34
+
+Trainer: 3
+4 Ethan's Adventure DRI 165
+4 Ultra Ball MEG 131
+4 Rare Candy MEG 125
+
+Energy: 1
+8 Basic Fire Energy
+
+Total Cards: 28

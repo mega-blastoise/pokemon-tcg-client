@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "type": "module",
   "description": "Versioned Pokémon TCG SQLite snapshot and portable snapshot descriptor.",
+  "homepage": "https://mega-blastoise.github.io/pokemon-tcg-client/reference/data/",
   "license": "MIT",
   "repository": {
     "type": "git",
