@@ -8,7 +8,8 @@
     "node": ">=24.6.0"
   },
   "scripts": {
-    "generate": "node --disable-warning=ExperimentalWarning generate.mjs"
+    "generate": "node --disable-warning=ExperimentalWarning generate.mjs",
+    "deck-images": "node deck-images.mjs"
   },
   "dependencies": {
     "@johto-ai/decklist": "0.1.0-preview.2",

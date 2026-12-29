@@ -15,6 +15,6 @@ I build this client and its data packages as someone in that community. The code
 
 Mega Lopunny ex with Dudunsparce and a 1-1 Mega Froslass ex line.
 
-At the Lovo Games League Cup on December 19, 2026, it went 4-0-2 in Swiss as the second seed out of 36 players, then lost 1-2 to Basic Box in Top 8.
+:::deck lopunny-froslass-hero
 
-*Last updated December 21, 2026.*
+*Last updated December 29, 2026.*

@@ -1135,3 +1135,71 @@ pre.docs-code[data-label]::after {
     transition: none;
   }
 }
+
+/* ── Decklists: :::deck renders cards grouped by supertype ───────────────── */
+.docs-deck {
+  margin: var(--void-sys-space-5) 0 var(--void-sys-space-6);
+  display: grid;
+  gap: var(--void-sys-space-6);
+}
+.docs-deck__title {
+  margin: 0 0 var(--void-sys-space-3);
+  font: 600 0.95rem / 1.3 var(--void-sys-font-ui);
+  color: var(--void-sys-color-text-strong);
+}
+.docs-deck__title span {
+  margin-left: var(--void-sys-space-1);
+  font-family: var(--void-sys-font-mono);
+  font-weight: 500;
+  color: var(--void-sys-color-text-subtle);
+}
+.docs-deck__cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--void-sys-space-4) var(--void-sys-space-3);
+}
+.docs-deck__card {
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--void-sys-space-2);
+}
+.docs-deck__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 245 / 342;
+  border-radius: 4.5% / 3.2%;
+  box-shadow: var(--void-sys-shadow-sm);
+}
+.docs-deck__count {
+  position: absolute;
+  top: var(--void-sys-space-2);
+  right: var(--void-sys-space-2);
+  min-width: 2rem;
+  padding: 0.1rem var(--void-sys-space-2);
+  border-radius: var(--void-sys-radius-full);
+  background: var(--void-sys-color-text-strong);
+  color: var(--void-sys-color-surface-0);
+  font: 700 0.85rem / 1.4 var(--void-sys-font-mono);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.docs-deck__name {
+  display: flex;
+  flex-direction: column;
+  font: 500 0.8rem / 1.3 var(--void-sys-font-ui);
+  color: var(--void-sys-color-text);
+}
+.docs-deck__name small {
+  font: 0.72rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+}
+.docs-deck__total {
+  font: 0.8rem var(--void-sys-font-mono);
+  color: var(--void-sys-color-text-subtle);
+}

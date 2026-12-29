@@ -8,7 +8,7 @@ import type { Page, Site } from "./content";
 import { exampleFile } from "./examples";
 import { mdPathOf } from "./layout";
 import { segments } from "./markdown";
-import { sampleOf } from "./samples";
+import { deckOf, sampleOf } from "./samples";
 
 /** An example file as a fenced block under its path. */
 function fileMarkdown(path: string): string {
@@ -30,6 +30,11 @@ function sampleMarkdown(id: string): string {
     .join("\n\n");
 }
 
+/** A deck as its list, in Pokémon TCG Live format. */
+function deckMarkdown(id: string): string {
+  return `\`\`\`text\n${deckOf(id).text}\n\`\`\``;
+}
+
 /** A page's Markdown with ::: blocks flattened to plain Markdown. */
 export function pageMarkdown(page: Page): string {
   const body = segments(page.body)
@@ -40,11 +45,13 @@ export function pageMarkdown(page: Page): string {
           ? s.text
           : s.kind === "sample"
             ? sampleMarkdown(s.id)
-            : s.kind === "file"
-              ? fileMarkdown(s.path)
-              : s.tabs
-                  .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
-                  .join("\n\n"),
+            : s.kind === "deck"
+              ? deckMarkdown(s.id)
+              : s.kind === "file"
+                ? fileMarkdown(s.path)
+                : s.tabs
+                    .map((t) => `**${t.label}**\n\n${t.text.trim()}`)
+                    .join("\n\n"),
     )
     .join("\n");
   const lede = page.description ? `> ${page.description}\n\n` : "";

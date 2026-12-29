@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { build, checkLinks, rebase, SITES } from "../build";
 import { loadSite, resolveHref } from "../src/content";
@@ -158,6 +158,52 @@ describe("samples", async () => {
     expect(() => interpolate("{{nope}}", "t")).toThrow(/unknown placeholder/);
     const html = readFileSync(join(dist, "index.html"), "utf8");
     expect(html).not.toContain("{{");
+  });
+});
+
+describe("decks", async () => {
+  const { DECKS } = await import("../src/samples");
+  const sites = SITES.map(loadSite);
+  const used = new Set(
+    sites.flatMap((s) =>
+      s.pages.flatMap((p) =>
+        segments(p.body).flatMap((g) => (g.kind === "deck" ? [g.id] : [])),
+      ),
+    ),
+  );
+
+  test(":::deck is a one-line directive", () => {
+    expect(segments("a\n:::deck my-deck\nb")).toEqual([
+      { kind: "md", text: "a" },
+      { kind: "deck", id: "my-deck" },
+      { kind: "md", text: "b" },
+    ]);
+  });
+
+  test("every deck file is resolved and used, and adds up", () => {
+    const files = readdirSync(join(import.meta.dir, "../../samples/decks"))
+      .filter((f) => f.endsWith(".txt"))
+      .map((f) => f.slice(0, -4))
+      .sort();
+    expect(Object.keys(DECKS).sort()).toEqual(files);
+    expect([...used].sort()).toEqual(files);
+    for (const deck of Object.values(DECKS)) {
+      const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
+      for (const section of deck.sections)
+        expect(sum(section.cards.map((c) => c.quantity))).toBe(section.count);
+      expect(sum(deck.sections.map((s) => s.count))).toBe(deck.total);
+    }
+  });
+
+  test("every deck card has a vendored thumbnail", () => {
+    for (const deck of Object.values(DECKS))
+      for (const section of deck.sections)
+        for (const card of section.cards)
+          expect(
+            existsSync(
+              join(import.meta.dir, `../src/images/thumb-${card.id}.webp`),
+            ),
+          ).toBe(true);
   });
 });
 

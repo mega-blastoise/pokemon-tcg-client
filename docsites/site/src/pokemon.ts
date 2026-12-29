@@ -5,6 +5,8 @@
  * site has no third-party image hosts:
  *   - sprite-<dex>.svg: PokeAPI's Dream World artwork (the set deckvault.gg uses)
  *   - card-<id>.webp: `images.large` from data 0.1.0-preview.3, resized to 490px wide
+ *   - thumb-<id>.webp: `images.small` (245px) for deck cards, written by
+ *     `npm run deck-images` in docsites/samples
  * To add one, download it into src/images; the build fails on a missing file.
  */
 import { existsSync } from "node:fs";
@@ -33,6 +35,9 @@ function asset(file: string): string {
     throw new Error(`docs: missing image src/images/${file}`);
   return `/assets/images/${file}`;
 }
+
+/** Root-absolute URL of a deck card's vendored thumbnail. */
+export const thumb = (id: string): string => asset(`thumb-${id}.webp`);
 
 /** Root-absolute URL of a vendored Dream World sprite. */
 export const sprite = (dex: number): string => asset(`sprite-${dex}.svg`);

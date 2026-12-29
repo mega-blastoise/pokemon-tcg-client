@@ -4,7 +4,8 @@
  * samples.json is written by `npm run generate` in docsites/samples, which runs each
  * documented call against the published packages. Pages embed one with
  * `:::sample <id>` and quote catalog numbers with `{{cards}}`-style placeholders,
- * so neither can drift from the data. Never edit samples.json by hand.
+ * so neither can drift from the data. Decks in docsites/samples/decks are resolved
+ * the same way and embedded with `:::deck <id>`. Never edit samples.json by hand.
  */
 import data from "./samples.json" with { type: "json" };
 
@@ -20,6 +21,38 @@ export const SAMPLES: Record<string, Sample> = data.samples as Record<
   Sample
 >;
 export const VERSIONS: Record<string, string> = data.versions;
+
+export interface DeckCard {
+  quantity: number;
+  name: string;
+  id: string;
+  set: string;
+  code: string | null;
+  number: string;
+  image: string;
+}
+export interface DeckSection {
+  title: string;
+  count: number;
+  cards: DeckCard[];
+}
+export interface Deck {
+  total: number;
+  /** The list as written, in Pokémon TCG Live format. */
+  text: string;
+  sections: DeckSection[];
+}
+
+export const DECKS: Record<string, Deck> = data.decks as Record<string, Deck>;
+
+export function deckOf(id: string): Deck {
+  const deck = DECKS[id];
+  if (!deck)
+    throw new Error(
+      `unknown deck "${id}": add docsites/samples/decks/${id}.txt and regenerate`,
+    );
+  return deck;
+}
 
 export function sampleOf(id: string): Sample {
   const sample = SAMPLES[id];

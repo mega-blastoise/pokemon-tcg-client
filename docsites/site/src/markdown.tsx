@@ -15,6 +15,9 @@
  *   :::sample cards-get          → a real call and what it returned (see samples.ts);
  *                                  one line, no closing :::
  *
+ *   :::deck lopunny-froslass-hero  → a decklist as a grid of cards, resolved from
+ *                                  docsites/samples/decks; one line, no closing :::
+ *
  *   :::file examples/guides/x/server.ts  → that file from the repo, labeled with its
  *                                  path; one line, no closing :::. Guides show the code
  *                                  their example projects actually run
@@ -52,8 +55,8 @@ import {
 import { resolveHref, type SiteConfig, slugify } from "./content";
 import { exampleFile } from "./examples";
 import { highlight, LABELS } from "./highlight";
-import { sprite } from "./pokemon";
-import { sampleOf } from "./samples";
+import { sprite, thumb } from "./pokemon";
+import { deckOf, sampleOf } from "./samples";
 
 type P = {
   children?: ReactNode;
@@ -196,6 +199,7 @@ type Segment =
   | { kind: "tabs"; tabs: { label: string; text: string }[] }
   | { kind: "cards"; text: string }
   | { kind: "sample"; id: string }
+  | { kind: "deck"; id: string }
   | { kind: "file"; path: string };
 
 /** Split a page into plain Markdown and ::: directive blocks (ignoring fenced code). */
@@ -215,6 +219,12 @@ export function segments(body: string): Segment[] {
       if (sample?.[1]) {
         flush();
         out.push({ kind: "sample", id: sample[1] });
+        continue;
+      }
+      const deck = /^:::deck\s+([\w-]+)\s*$/.exec(line);
+      if (deck?.[1]) {
+        flush();
+        out.push({ kind: "deck", id: deck[1] });
         continue;
       }
       const file = /^:::file\s+(\S+)\s*$/.exec(line);
@@ -310,6 +320,53 @@ export function SampleBlock({ id }: { id: string }) {
         label={sample.kind === "throws" ? "Throws" : "Returns"}
         className="docs-sample__output"
       />
+    </figure>
+  );
+}
+
+/** A decklist as card images, one group per supertype, with each card's count. */
+export function DeckBlock({ id }: { id: string }) {
+  const deck = deckOf(id);
+  return (
+    <figure className="docs-deck" data-deck={id}>
+      {deck.sections
+        .filter((s) => s.cards.length)
+        .map((section) => (
+          <section key={section.title} className="docs-deck__section">
+            <h3 className="docs-deck__title">
+              {section.title} <span>{section.count}</span>
+            </h3>
+            <ul className="docs-deck__cards">
+              {section.cards.map((card) => {
+                const where = `${card.code ?? card.set} ${card.number}`;
+                return (
+                  <li key={card.id} className="docs-deck__card">
+                    <img
+                      className="docs-deck__img"
+                      src={thumb(card.id)}
+                      alt=""
+                      width={245}
+                      height={342}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="docs-deck__count" aria-hidden="true">
+                      ×{card.quantity}
+                    </span>
+                    <span className="docs-deck__name">
+                      <span className="void-visually-hidden">
+                        {card.quantity} ×{" "}
+                      </span>
+                      {card.name}
+                      <small title={card.set}>{where}</small>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      <figcaption className="docs-deck__total">{deck.total} cards</figcaption>
     </figure>
   );
 }
@@ -439,6 +496,8 @@ export function renderMarkdown(body: string, ctx: RenderContext): ReactElement {
             <Tabs tabs={s.tabs} ctx={ctx} />
           ) : s.kind === "sample" ? (
             <SampleBlock id={s.id} />
+          ) : s.kind === "deck" ? (
+            <DeckBlock id={s.id} />
           ) : s.kind === "file" ? (
             <FileBlock path={s.path} />
           ) : (

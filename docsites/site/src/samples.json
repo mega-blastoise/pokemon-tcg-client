@@ -140,5 +140,319 @@
       "kind": "returns",
       "output": "{\n  \"valid\": false,\n  \"total\": 28,\n  \"errors\": [\n    \"Deck has 28 cards (must be 60)\"\n  ],\n  \"warnings\": []\n}"
     }
+  },
+  "decks": {
+    "lopunny-froslass-hero": {
+      "total": 60,
+      "text": "Pokémon: 19\n1 Snorunt ASC 46\n1 Lillie's Clefairy ex JTG 184\n2 Dudunsparce PRE 80\n2 Buneary PFL 83\n2 Dunsparce JTG 120\n1 Dudunsparce ex JTG 121\n2 Fan Rotom ASC 250\n1 Dunsparce PRE 79\n1 Mega Lopunny ex PFL 115\n1 Shaymin DRI 10\n1 Psyduck ASC 39\n1 Genesect SFA 40\n1 Mega Froslass ex ASC 265\n1 Mew ex 30C 152\n1 Mega Lopunny ex PFL 128\n\nTrainer: 34\n4 Lillie's Determination\n4 Buddy-Buddy Poffin\n3 Battle Cage\n1 Hero's Cape\n1 Switch\n2 Pokégear 3.0\n1 Night Stretcher\n3 Boss's Orders\n3 Hilda\n4 Poké Pad\n1 Special Red Card\n2 Wally's Compassion\n2 Air Balloon\n3 Ultra Ball\n\nEnergy: 7\n2 Basic Water Energy\n4 Mist Energy\n1 Telepathic Psychic Energy",
+      "sections": [
+        {
+          "title": "Pokémon",
+          "count": 19,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Snorunt",
+              "id": "me2pt5-46",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "46",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/2e88dd86c9747691824ef1f818d2c64c91f844cfc8637fcad20526905dd5aa80.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Lillie's Clefairy ex",
+              "id": "sv9-184",
+              "set": "Journey Together",
+              "code": "JTG",
+              "number": "184",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/703654e24bd195f192df99ac63aeeb495e57f77760c5c1f1857c00917de474be.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Dudunsparce",
+              "id": "sv8pt5-80",
+              "set": "Prismatic Evolutions",
+              "code": "PRE",
+              "number": "80",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/9ff01d84c1c7a3889ae3224c99caba55fa490177616e14dce85924996bff0d8e.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Buneary",
+              "id": "me2-83",
+              "set": "Phantasmal Flames",
+              "code": "PFL",
+              "number": "83",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/f12e0d670cb321108fb31a369fbd3567264b70c0a499390bacf5113a470e445f.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Dunsparce",
+              "id": "sv9-120",
+              "set": "Journey Together",
+              "code": "JTG",
+              "number": "120",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/d9063a1f84825a64dc951056853d81882abcdf2374954c55300cdf54d17dd8a2.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Dudunsparce ex",
+              "id": "sv9-121",
+              "set": "Journey Together",
+              "code": "JTG",
+              "number": "121",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/ced3cd7e2bcf55e9ab32453aed1a43128ae769872979bdd838b4f18abe1d7df7.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Fan Rotom",
+              "id": "me2pt5-250",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "250",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/c700ee3008c4c8f579c3910d33cbc956c5f75b8bb990af40efc0dc4909e643de.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Dunsparce",
+              "id": "sv8pt5-79",
+              "set": "Prismatic Evolutions",
+              "code": "PRE",
+              "number": "79",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/7a741e495e2e86bc0008af073780424162d362bc25b2db2ecb5c6fc243d5cc6a.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Mega Lopunny ex",
+              "id": "me2-115",
+              "set": "Phantasmal Flames",
+              "code": "PFL",
+              "number": "115",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/3cbb0039e53b3bc9eabbf5144e4145083a63696d643b7a781073ce1da493070b.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Shaymin",
+              "id": "sv10-10",
+              "set": "Destined Rivals",
+              "code": "DRI",
+              "number": "10",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/b891bcbf602faf020995be40047ccb419c55f7d17499abd2781e5cbeb0630a3f.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Psyduck",
+              "id": "me2pt5-39",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "39",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/3eded453c5c93e8a7e6237c95af5e8578c4c061504acddeedce2c2bbc024e195.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Genesect",
+              "id": "sv6pt5-40",
+              "set": "Shrouded Fable",
+              "code": "SFA",
+              "number": "40",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/7223b6d9255b675d38bba2dbf97c88a00a47b0cbca579c512d8b1feba2ba94a5.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Mega Froslass ex",
+              "id": "me2pt5-265",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "265",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/283a9bccb92e458275b75969535921bb8b7ca9fee43c1ba450018cd6571c4ccb.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Mew ex",
+              "id": "me55-152",
+              "set": "30th Celebration",
+              "code": "30C",
+              "number": "152",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/15f64acbbf2caf152a90d3838e1df9a0f0f831d60726545d2819bb627b89d4d0.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Mega Lopunny ex",
+              "id": "me2-128",
+              "set": "Phantasmal Flames",
+              "code": "PFL",
+              "number": "128",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/45e0ca714dfbf2d3aa5e669ef52cb618e4793014062da0e0ffb257af900d53d8.png"
+            }
+          ]
+        },
+        {
+          "title": "Trainer",
+          "count": 34,
+          "cards": [
+            {
+              "quantity": 4,
+              "name": "Lillie's Determination",
+              "id": "me2pt5-192",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "192",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/777fb95f277bfab85a21f0049762595d67e6f973e39df2fc7fbac3625072668a.png"
+            },
+            {
+              "quantity": 4,
+              "name": "Buddy-Buddy Poffin",
+              "id": "me2pt5-184",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "184",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/8d6e21579839bf975651ba12ebf41db0a73fd5a419773827e6fcf265e7660cca.png"
+            },
+            {
+              "quantity": 3,
+              "name": "Battle Cage",
+              "id": "me2-85",
+              "set": "Phantasmal Flames",
+              "code": "PFL",
+              "number": "85",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/7842dcea273396f409c69b7d92dbfe462d0dce327e69a2a41c065bcf2dc93bcd.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Hero's Cape",
+              "id": "sv5-152",
+              "set": "Temporal Forces",
+              "code": "TEF",
+              "number": "152",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/13a169a8ad68365894358527404b67010388bdef3e9e13e389f43cafcf589055.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Switch",
+              "id": "me55-127",
+              "set": "30th Celebration",
+              "code": "30C",
+              "number": "127",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/dc50d05649b4603630f171f55564afe021a9f637ec6348762e52513dc644f2cf.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Pokégear 3.0",
+              "id": "zsv10pt5-84",
+              "set": "Black Bolt",
+              "code": "BLK",
+              "number": "84",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/9e77d57cd3002895acf2e1df76ae28af2a53c51de58d475d02ef56c1b39eb997.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Night Stretcher",
+              "id": "me2pt5-196",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "196",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/780b00a96bb73b0496d02702747a185e872cfb75fe059ab5789f8d8221e10e0a.png"
+            },
+            {
+              "quantity": 3,
+              "name": "Boss's Orders",
+              "id": "me2pt5-183",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "183",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/eec8cf235bfd1fda1be748f1b53cba99129cfaaca979bbedab24b31d7d80af9f.png"
+            },
+            {
+              "quantity": 3,
+              "name": "Hilda",
+              "id": "rsv10pt5-84",
+              "set": "White Flare",
+              "code": "WHT",
+              "number": "84",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/445a71cc2e3075a204b4d6c63d3d0c2b2d12bd7ac3d7f51cc43afc14e12acb71.png"
+            },
+            {
+              "quantity": 4,
+              "name": "Poké Pad",
+              "id": "me55-126",
+              "set": "30th Celebration",
+              "code": "30C",
+              "number": "126",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/eda1a6ad99271bf6cba512a23ae8c1e58f9be5ddb4a5df4aa52ef2fd4f96e177.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Special Red Card",
+              "id": "me4-82",
+              "set": "Chaos Rising",
+              "code": "CRI",
+              "number": "82",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/c40c9f3cb83c30861ed71a992b56bfb0183773804590b6aaa6d668b8c7647dc0.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Wally's Compassion",
+              "id": "me1-132",
+              "set": "Mega Evolution",
+              "code": "MEG",
+              "number": "132",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/e69f498ad29b9762642432d4326fed4412872014bda68e8aec3476bd659e51d5.png"
+            },
+            {
+              "quantity": 2,
+              "name": "Air Balloon",
+              "id": "me2pt5-181",
+              "set": "Ascended Heroes",
+              "code": "ASC",
+              "number": "181",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/cda83367e37b0809be96a6212e345f533dbe0c8789260f127e081c2521bbc42d.png"
+            },
+            {
+              "quantity": 3,
+              "name": "Ultra Ball",
+              "id": "me55-128",
+              "set": "30th Celebration",
+              "code": "30C",
+              "number": "128",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/edbc5c39df6c2260e6f9687ccaaef03f62140d42e398590e907aa66d02211743.png"
+            }
+          ]
+        },
+        {
+          "title": "Energy",
+          "count": 7,
+          "cards": [
+            {
+              "quantity": 2,
+              "name": "Basic Water Energy",
+              "id": "sv2-279",
+              "set": "Paldea Evolved",
+              "code": "PAL",
+              "number": "279",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/d0fb2ef9d29f0fabe5cee6fb5fd1011f29567d0c9f9b7755df2c35d412782988.png"
+            },
+            {
+              "quantity": 4,
+              "name": "Mist Energy",
+              "id": "sv5-161",
+              "set": "Temporal Forces",
+              "code": "TEF",
+              "number": "161",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/ba4097866909101aec2f15ce52a0c50bfda3b3a2f02cb194fb7279a0351f457c.png"
+            },
+            {
+              "quantity": 1,
+              "name": "Telepathic Psychic Energy",
+              "id": "me3-88",
+              "set": "Perfect Order",
+              "code": "POR",
+              "number": "88",
+              "image": "https://d2kesyvtrjuwhe.cloudfront.net/assets/sha256/906bd4556d50f44b2252c34af6160fe9ff9f6fcba0261987b3546b9d83355407.png"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
