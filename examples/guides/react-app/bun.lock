@@ -6,7 +6,7 @@
       "name": "tcg-guide-react-app",
       "dependencies": {
         "@johto-ai/tcg-client": "0.1.0-preview.2",
-        "@johto-ai/tcg-data": "0.1.0-preview.3",
+        "@johto-ai/tcg-data": "0.1.0-preview.4",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -19,7 +19,7 @@
   "packages": {
     "@johto-ai/tcg-client": ["@johto-ai/tcg-client@0.1.0-preview.2", "", { "dependencies": { "zod": "^4.1.0" }, "peerDependencies": { "@johto-ai/tcg-data": "^0.1.0-preview.2" }, "optionalPeers": ["@johto-ai/tcg-data"] }, "sha512-f/QVYxJIz1/m/2LibdLTw7JFfLLBWTA1F9gsksr2L4Ndz1PndVQAp+kT+tMnLJCX4BLDqKGX2wZOGhJRF4UpLg=="],
 
-    "@johto-ai/tcg-data": ["@johto-ai/tcg-data@0.1.0-preview.3", "", { "peerDependencies": { "@johto-ai/tcg-client": "^0.1.0-preview.2" }, "optionalPeers": ["@johto-ai/tcg-client"] }, "sha512-b6kRyXbBlxYelv+gdOJbUxRIQd+09WnSiVWA14nsKSF9IOFIbHCTKVUxrxxhl6odUWDQ5QxnRi+u1QX7M/M0XQ=="],
+    "@johto-ai/tcg-data": ["@johto-ai/tcg-data@0.1.0-preview.4", "", { "peerDependencies": { "@johto-ai/tcg-client": "^0.1.0-preview.2" }, "optionalPeers": ["@johto-ai/tcg-client"] }, "sha512-94o95hamSbmDGn7viL9Rv7WNxUR+NXC7CFA5NKnFC8W75qtHU6eSCjj4UBbZZ7Qzi7O/h2oLP1MedWmHCK8HGQ=="],
 
     "@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
 

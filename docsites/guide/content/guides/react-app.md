@@ -35,4 +35,4 @@ NODE_ENV=production bun server.ts         # production
 Open `http://localhost:3000/?q=typhlosion`. Searching "typhlosion" returns 27 cards in data {{dataVersion}}.
 
 > [!NOTE]
-> The client can also run in the browser by itself, reading hash-checked JSON straight from the data repository. That path doesn't work with the preview data yet; see [Using in the Browser](/get-started/browser).
+> The client can also run in the browser by itself, reading hash-checked JSON straight from the data repository. See [Using in the Browser](/get-started/browser).

@@ -74,6 +74,7 @@ const tcg = await PokemonTCGClient.createClientAsync({ allowDraft: true });
 
 | Data version | Sets | Cards | Images |
 | --- | --- | --- | --- |
+| `0.1.0-preview.4` | 177, through Delta Reign | 20,776 | Same as preview.3; the browser files are published, so the browser client works |
 | `0.1.0-preview.3` | 177, through Delta Reign | 20,776 | Owned hosting, except Delta Reign and 105 images that are gone upstream |
 | `0.1.0-preview.2` | 176, through 30th Celebration | 20,635 | Owned hosting, except 105 gone upstream |
 | `0.1.0-preview.1` | 176 | 20,635 | Upstream URLs |

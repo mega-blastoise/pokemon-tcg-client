@@ -1,7 +1,7 @@
 {
   "versions": {
     "@johto-ai/tcg-client": "0.1.0-preview.2",
-    "@johto-ai/tcg-data": "0.1.0-preview.3",
+    "@johto-ai/tcg-data": "0.1.0-preview.4",
     "@johto-ai/decklist": "0.1.0-preview.2"
   },
   "facts": {
@@ -14,7 +14,7 @@
       "name": "Delta Reign",
       "date": "2026-11-06"
     },
-    "commit": "90f27d0e14cefe48ccb2b8922a7a356b2fcf0072"
+    "commit": "0f472dea3279c20721934537a681f633db4a3c98"
   },
   "samples": {
     "home": {
@@ -120,7 +120,7 @@
     "snapshot": {
       "code": "const snapshot = tcg.snapshot;",
       "kind": "returns",
-      "output": "{\n  \"schemaVersion\": 1,\n  \"dataVersion\": \"0.1.0-preview.3\",\n  \"source\": {\n    \"repository\": \"mega-blastoise/pokemon-tcg-data\",\n    \"commit\": \"90f27d0e14cefe48ccb2b8922a7a356b2fcf0072\"\n  },\n  \"counts\": {\n    \"sets\": 177,\n    \"cards\": 20776\n  },\n  \"inventoryHash\": \"b18919cc4c6b84545081d0262eaeaf08a6c170804b43fa5a153be4e7c666ffa2\",\n  \"releaseReady\": false,\n  \"issues\": [\n    \"389 image references still point outside the verified owned asset mapping\",\n    // … 3245 more\n  ]\n}"
+      "output": "{\n  \"schemaVersion\": 1,\n  \"dataVersion\": \"0.1.0-preview.4\",\n  \"source\": {\n    \"repository\": \"mega-blastoise/pokemon-tcg-data\",\n    \"commit\": \"0f472dea3279c20721934537a681f633db4a3c98\"\n  },\n  \"counts\": {\n    \"sets\": 177,\n    \"cards\": 20776\n  },\n  \"inventoryHash\": \"b18919cc4c6b84545081d0262eaeaf08a6c170804b43fa5a153be4e7c666ffa2\",\n  \"releaseReady\": false,\n  \"issues\": [\n    \"389 image references still point outside the verified owned asset mapping\",\n    // … 3064 more\n  ]\n}"
     },
     "deck-parse": {
       "code": "const deck = parseDecklist(text);",

@@ -27,6 +27,7 @@ Until 1.0, releases are previews: `tcg/v0.Y.Z-preview.N` and `tcg/data-v0.Y.Z-pr
 | 2026-12-15 | | `0.1.0-preview.2` | Same data, images from the owned CloudFront origin |
 | 2026-12-17 | `0.1.0-preview.2` | | Decklist: `30C` lines, name-only TCG Live lines, `unparsed`, `parsePtcglLine`; tools skip 404/410 images |
 | 2026-12-18 | | `0.1.0-preview.3` | Adds Delta Reign (`me6`): 177 sets, 20,776 cards |
+| 2026-12-29 | | `0.1.0-preview.4` | Same cards; pins fork commit `0f472de`, whose browser files are published |
 
 `release-pairing.json` records which code and data versions belong together. Stamping uses it for the cross-stream peer ranges, and `prepare` refuses a tag that doesn't match it.
 

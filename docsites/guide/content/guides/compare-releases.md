@@ -18,7 +18,7 @@ node --disable-warning=ExperimentalWarning diff-releases.ts
 ```
 
 ```text
-0.1.0-preview.2 → 0.1.0-preview.3
+0.1.0-preview.2 → 0.1.0-preview.4
 cards: 20635 → 20776
 + me6 Delta Reign (141 cards)
 sv10-34 changed fields: none
