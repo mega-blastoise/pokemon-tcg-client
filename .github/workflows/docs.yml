@@ -42,7 +42,7 @@ jobs:
           DOCS_BASE: /pokemon-tcg-client/
           DOCS_ORIGIN: https://mega-blastoise.github.io
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docsites/site/dist
 
